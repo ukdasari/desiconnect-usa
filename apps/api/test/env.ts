@@ -25,6 +25,7 @@ Object.assign(process.env, {
   X_CLIENT_ID: "x-client-id",
   X_CLIENT_SECRET: "x-secret",
   CONTACT_EMAIL: "team@desiconnect.test",
+  STRIPE_WEBHOOK_SECRET: "whsec_test_secret",
 });
 
 export {};

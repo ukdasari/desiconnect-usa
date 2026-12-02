@@ -169,6 +169,7 @@ export class EngagementService {
     });
     if (!event) throw notFound("Event");
     if (event.startAt.getTime() < Date.now() - 3600_000) throw badRequest("This event has already started");
+    if (event.ticketsEnabled) throw badRequest("This event sells tickets. Buy them on the event page.");
 
     const registration = await this.prisma.$transaction(async (tx) => {
       const taken = await tx.eventRegistration.aggregate({

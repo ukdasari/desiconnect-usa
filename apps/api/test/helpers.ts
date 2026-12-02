@@ -16,7 +16,7 @@ export interface TestContext {
 
 export async function createTestApp(): Promise<TestContext> {
   const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
-  const app = moduleRef.createNestApplication({ logger: false });
+  const app = moduleRef.createNestApplication({ logger: false, rawBody: true });
   configureApp(app, loadEnv());
   await app.init();
   return { app, http: request(app.getHttpServer()), prisma: app.get(PrismaService), storage: app.get(StorageService) };

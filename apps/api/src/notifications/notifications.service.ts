@@ -32,7 +32,10 @@ export interface NotificationJob {
     | "appointment.confirmed"
     | "appointment.cancelled"
     | "appointment.cancelled_by_customer"
-    | "review.request";
+    | "review.request"
+    | "partner_ad.review"
+    | "partner_ad.approved"
+    | "partner_ad.rejected";
   title: string;
   body: string;
   payload?: Record<string, string>;
@@ -49,6 +52,9 @@ const LINKS: Record<string, { path: string; label: string }> = {
   "inquiry.responded": { path: "/account/requests", label: "Read the reply" },
   "inquiry.message.to_requester": { path: "/account/requests", label: "Read and reply" },
   "inquiry.message.to_provider": { path: "/provider/inquiries", label: "Read and reply" },
+  "partner_ad.review": { path: "/admin/partners", label: "Review partner ads" },
+  "partner_ad.approved": { path: "/provider/partner", label: "See your partner ad" },
+  "partner_ad.rejected": { path: "/provider/partner", label: "See your partner ad" },
   "appointment.requested": { path: "/provider/appointments", label: "Confirm the booking" },
   "appointment.confirmed": { path: "/account", label: "See your bookings" },
   "appointment.cancelled": { path: "/account", label: "Open your dashboard" },

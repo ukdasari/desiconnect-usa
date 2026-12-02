@@ -24,3 +24,4 @@ export const conflict = (message: string) => new AppException(HttpStatus.CONFLIC
 export const badRequest = (message: string, details?: Record<string, string[]>) =>
   new AppException(HttpStatus.BAD_REQUEST, ERROR_CODES.VALIDATION_FAILED, message, details);
 export const tooMany = (message: string) => new AppException(HttpStatus.TOO_MANY_REQUESTS, ERROR_CODES.RATE_LIMITED, message);
+export const unavailable = (message: string) => new AppException(HttpStatus.SERVICE_UNAVAILABLE, ERROR_CODES.UNAVAILABLE, message);

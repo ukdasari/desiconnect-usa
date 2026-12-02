@@ -23,7 +23,7 @@ export function SiteFooter() {
             { href: "/provider/listings/new", label: "Post an event, job or rental" },
             { href: "/provider", label: "Provider dashboard" },
             { href: "/ai", label: "Ask Desi AI" },
-            { href: "/contact?topic=partner", label: "Partner with us" },
+            { href: "/provider/partner", label: "Partner with us" },
             { href: "/local", label: "Browse by city" },
           ]}
         />

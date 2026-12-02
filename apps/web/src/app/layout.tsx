@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import type { PartnerAdDto } from "@desiconnect/contracts";
 import { Analytics } from "@/components/analytics";
+import { apiOrNull } from "@/lib/api";
+import type { Partner } from "@/lib/partners";
 import { SiteFooter } from "@/components/site-footer";
 import { PartnerRail } from "@/components/partner-rail";
 import { SiteHeader } from "@/components/site-header";
@@ -22,7 +25,14 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+/** Paid partner ads that are live (cached for 5 minutes; the panel still works if the API is down). */
+async function partnerAds(): Promise<Partner[]> {
+  const ads = await apiOrNull<PartnerAdDto[]>("/partner-ads", { auth: false, revalidate: 300 }).then((r) => r?.data ?? []).catch(() => []);
+  return ads.map((a) => ({ name: a.name, kind: "Partner", href: a.url, logo: a.logoUrl, tile: a.tileColor ?? undefined }));
+}
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const extra = await partnerAds();
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-dvh">
@@ -30,9 +40,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <SiteHeader />
           <div className="page-with-rail">
             <main id="main" className="min-w-0 xl:flex-1">{children}</main>
-            <PartnerRail variant="rail" />
+            <PartnerRail variant="rail" extra={extra} />
           </div>
-          <PartnerRail variant="strip" />
+          <PartnerRail variant="strip" extra={extra} />
           <SiteFooter />
         </ThemeProvider>
         <Analytics />

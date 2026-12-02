@@ -4,10 +4,11 @@ import { notFound } from "next/navigation";
 import { BadgeCheck, Building2, CalendarDays, Globe, Languages, Mail, MapPin, Phone, Users } from "lucide-react";
 import { isUnclaimedListing, REGULATED_DISCLAIMER, type ListingDetailDto, type SlotsDto } from "@desiconnect/contracts";
 import { BookingPicker } from "@/components/booking";
+import { BuyTicketsForm } from "@/components/payments-ui";
 import { CategoryIcon } from "@/components/category-icon";
 import { InquiryForm, ReportForm, ReviewForm, RsvpForm } from "@/components/forms";
 import { FavoriteButton } from "@/components/listing";
-import { Alert, Badge, ButtonLink, DemoBadge, VerificationBadge } from "@/components/ui";
+import { Alert, Badge, ButtonLink, DemoBadge, FeaturedBadge, VerificationBadge } from "@/components/ui";
 import { apiOrNull } from "@/lib/api";
 import { enumText, formatDate, formatEventWhen, money, salary } from "@/lib/format";
 import { getMe } from "@/lib/session";
@@ -95,7 +96,8 @@ export default async function ListingPage({ params, searchParams }: Props) {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 {l.provider ? <VerificationBadge status={l.provider.verification} /> : null}
-                {l.isDemo ? <DemoBadge /> : null}
+                {l.featured ? <FeaturedBadge /> : null}
+          {l.isDemo ? <DemoBadge /> : null}
               </div>
               <h1 className="mt-2 text-3xl font-bold md:text-4xl">{l.title}</h1>
               {l.provider ? (
@@ -247,11 +249,17 @@ export default async function ListingPage({ params, searchParams }: Props) {
           ) : null}
           {l.kind === "EVENT" && !isOwner && l.status === "PUBLISHED" ? (
             <div className="rounded-3xl border border-line bg-surface p-6">
-              <h2 className="text-lg font-bold">{full ? "This event is full" : "Save your spot"}</h2>
+              <h2 className="text-lg font-bold">{full ? "This event is full" : l.event?.ticketsEnabled ? "Get tickets" : "Save your spot"}</h2>
               {l.event?.ticketUrl ? (
                 <p className="mt-1 text-sm text-ink-2">Tickets are sold by the organizer. <a href={l.event.ticketUrl} rel="noopener noreferrer nofollow" target="_blank" className="font-semibold text-ink underline">Buy tickets</a></p>
               ) : null}
-              <div className="mt-4"><RsvpForm listingId={l.id} back={back} signedIn={!!me} full={full} /></div>
+              {l.event?.ticketsEnabled && l.event.ticketPriceCents && !full ? (
+                <div className="mt-4">
+                  <BuyTicketsForm listingId={l.id} priceCents={l.event.ticketPriceCents} left={l.event.capacity ? l.event.capacity - l.event.registeredCount : null} back={back} signedIn={!!me} />
+                </div>
+              ) : (
+                <div className="mt-4"><RsvpForm listingId={l.id} back={back} signedIn={!!me} full={full} /></div>
+              )}
             </div>
           ) : null}
 

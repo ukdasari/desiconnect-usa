@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { APPLICATION_STATUSES, type ApplicationDto, type InquiryDto, type ListingDetailDto } from "@desiconnect/contracts";
+import { APPLICATION_STATUSES, type ApplicationDto, type InquiryDto, type ListingDetailDto, type PricesDto } from "@desiconnect/contracts";
+import { FeatureForm } from "@/components/payments-ui";
 import { listingAction, setApplicationStatus } from "@/app/actions/provider";
 import { RespondForm } from "@/components/provider-forms";
 import { Alert, Badge, ButtonLink, EmptyState, PageHeader } from "@/components/ui";
@@ -13,7 +14,7 @@ export const metadata: Metadata = { title: "Manage listing" };
 
 interface Attendee { id: string; status: string; guests: number; createdAt: string; attendee: { name: string | null; email: string } }
 
-export default async function ManageListingPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string; updated?: string }> }) {
+export default async function ManageListingPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ created?: string; updated?: string; checkout?: string }> }) {
   const [{ id }, sp, me] = await Promise.all([params, searchParams, getMe()]);
   if (!me) redirect(`/login?next=/provider/listings/${id}`);
   const listing = (await apiOrNull<ListingDetailDto>(`/listings/${id}`))?.data;
@@ -25,6 +26,7 @@ export default async function ManageListingPage({ params, searchParams }: { para
     listing.kind === "EVENT" ? api<Attendee[]>(`/events/${id}/registrations`).then((r) => r.data) : Promise.resolve([]),
   ]);
   const API_PUBLIC = "/api/resume";
+  const prices = (await apiOrNull<PricesDto>("/payments/prices", { auth: false }).catch(() => null))?.data;
 
   return (
     <div className="container-page py-10">
@@ -43,6 +45,19 @@ export default async function ManageListingPage({ params, searchParams }: { para
       {sp.created ? <Alert className="mt-6" tone="success" title={listing.status === "DRAFT" ? "Draft saved" : "Submitted for review"}>{listing.status === "DRAFT" ? "Submit it when you're ready for it to go live." : "We'll notify you when it's approved."}</Alert> : null}
       {sp.updated ? <Alert className="mt-6" tone="success" title="Changes saved">{listing.status === "PENDING_REVIEW" ? "They'll be visible after review." : null}</Alert> : null}
       {listing.status === "REJECTED" && listing.rejectionReason ? <Alert className="mt-6" tone="danger" title="Changes requested">{listing.rejectionReason}</Alert> : null}
+
+      {listing.status === "PUBLISHED" && prices?.paymentsEnabled ? (
+        <section aria-labelledby="feature-h" className="mt-8 rounded-3xl border border-marigold/50 bg-surface p-6">
+          <h2 id="feature-h" className="text-xl font-bold">{listing.featured ? "Featured" : "Get seen first"}</h2>
+          <p className="mt-1 text-sm text-ink-2">
+            {listing.featured && listing.featuredUntil
+              ? `Your listing shows first in search with a Featured badge until ${new Date(listing.featuredUntil).toLocaleDateString("en-US", { month: "long", day: "numeric" })}. Extend it below.`
+              : "Featured listings appear at the top of search and category pages with a Featured badge."}
+            {sp.checkout === "cancelled" ? " Your last checkout was cancelled; nothing was charged." : ""}
+          </p>
+          <div className="mt-4 max-w-lg"><FeatureForm listingId={listing.id} options={prices.featured} /></div>
+        </section>
+      ) : null}
 
       {listing.kind === "JOB" ? (
         <section className="mt-10" aria-labelledby="apps-h">

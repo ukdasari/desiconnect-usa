@@ -5,7 +5,7 @@ import { toggleFavorite } from "@/app/actions/engagement";
 import { cn } from "@/lib/cn";
 import { dateBlock, enumText, formatEventWhen, listingHref, money, placeLabel, salary } from "@/lib/format";
 import { CategoryIcon } from "./category-icon";
-import { DemoBadge, VerificationBadge } from "./ui";
+import { DemoBadge, FeaturedBadge, VerificationBadge } from "./ui";
 
 export function FavoriteButton({ listing, back, signedIn }: { listing: Pick<ListingSummaryDto, "id" | "isFavorite" | "title">; back: string; signedIn: boolean }) {
   const on = !!listing.isFavorite;
@@ -50,6 +50,7 @@ export function ListingRow({ listing, back, signedIn }: { listing: ListingSummar
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           {l.provider ? <VerificationBadge status={l.provider.verification} /> : null}
+          {l.featured ? <FeaturedBadge /> : null}
           {l.isDemo ? <DemoBadge /> : null}
           <span className="text-xs font-medium text-ink-2">{l.subcategory?.name ?? l.category.name}</span>
         </div>

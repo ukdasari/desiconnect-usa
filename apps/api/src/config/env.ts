@@ -63,6 +63,13 @@ export const envSchema = z
     TWILIO_AUTH_TOKEN: z.string().optional().default(""),
     /** Twilio sender: a phone number like +12145550000, or a Messaging Service SID starting with MG. */
     TWILIO_FROM: z.string().optional().default(""),
+    /** Stripe (card payments). Empty = payments off (in development a test checkout is used instead). */
+    STRIPE_SECRET_KEY: z.string().optional().default(""),
+    STRIPE_WEBHOOK_SECRET: z.string().optional().default(""),
+    /** Prices in cents. */
+    FEATURED_30_CENTS: z.coerce.number().int().min(100).default(2900),
+    FEATURED_90_CENTS: z.coerce.number().int().min(100).default(6900),
+    PARTNER_AD_MONTH_CENTS: z.coerce.number().int().min(100).default(9900),
     /** Staff inbox for Contact us messages. Empty = email every admin. */
     CONTACT_EMAIL: z.string().optional().default(""),
     /** Public website address, used for links in emails (alerts, unsubscribe). */

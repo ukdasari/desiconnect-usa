@@ -81,7 +81,7 @@ function listingBody(fd: FormData) {
   const zone = (local?: string) => (local ? centralToIso(local) : undefined);
   const extra =
     kind === "EVENT"
-      ? { event: { startAt: zone(str(fd, "startAt")), endAt: zone(str(fd, "endAt")), venue: str(fd, "venue") ?? "", capacity: num(fd, "capacity"), isFree: fd.get("isFree") === "on", ticketUrl: str(fd, "ticketUrl") ?? "" } }
+      ? { event: { startAt: zone(str(fd, "startAt")), endAt: zone(str(fd, "endAt")), venue: str(fd, "venue") ?? "", capacity: num(fd, "capacity"), isFree: fd.get("isFree") === "on", ticketUrl: str(fd, "ticketUrl") ?? "", ticketsEnabled: fd.get("ticketsEnabled") === "on", ticketPrice: num(fd, "ticketPrice") } }
       : kind === "JOB"
         ? { job: { company: str(fd, "company") ?? "", employmentType: str(fd, "employmentType"), workArrangement: str(fd, "workArrangement"), salaryMin: num(fd, "salaryMin"), salaryMax: num(fd, "salaryMax"), salaryPeriod: str(fd, "salaryPeriod"), skills: (str(fd, "skills") ?? "").split(",").map((s) => s.trim()).filter(Boolean) } }
         : kind === "PROPERTY"

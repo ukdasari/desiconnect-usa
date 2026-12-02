@@ -217,6 +217,12 @@ export function ListingForm({ listing, defaultCategory, canPostServices }: { lis
             <div className="flex items-end pb-2">
               <Checkbox name="isFree" label="Free to attend" defaultChecked={listing ? listing.event?.isFree : true} />
             </div>
+            <div className="sm:col-span-2 rounded-2xl border border-line p-4">
+              <Checkbox name="ticketsEnabled" defaultChecked={!!listing?.event?.ticketsEnabled} label={<><span className="font-semibold">Sell tickets on 1StopDesi</span><span className="block text-ink-2">People pay by card when they sign up. We pay ticket money out to you after the event, minus card fees.</span></>} />
+              <Field label="Ticket price (USD)" htmlFor="lf-tprice" className="mt-3 max-w-48" error={e(state, "event.ticketPrice")}>
+                <Input id="lf-tprice" name="ticketPrice" type="number" min={1} max={1000} step="0.01" defaultValue={v(state, "ticketPrice", listing?.event?.ticketPriceCents ? (listing.event.ticketPriceCents / 100).toString() : "")} />
+              </Field>
+            </div>
           </div>
         </section>
       ) : null}

@@ -173,7 +173,11 @@ export const eventDetailsSchema = z
     capacity: z.coerce.number().int().min(1).max(100000).optional(),
     isFree: z.boolean().default(true),
     ticketUrl: optionalUrl,
+    /** Sell tickets on 1StopDesi by card. Price in whole dollars. */
+    ticketsEnabled: z.boolean().default(false),
+    ticketPrice: z.coerce.number().min(1, "Ticket price must be at least $1").max(1000).optional(),
   })
+  .refine((e) => !e.ticketsEnabled || !!e.ticketPrice, { message: "Set a ticket price", path: ["ticketPrice"] })
   .refine((e) => !e.endAt || e.endAt >= e.startAt, { message: "End must be after start", path: ["endAt"] });
 
 export const jobDetailsSchema = z
@@ -451,3 +455,23 @@ export type CreateAppointmentInput = z.infer<typeof createAppointmentSchema>;
 export const updateAppointmentSchema = z.object({
   status: z.enum(["CONFIRMED", "CANCELLED", "COMPLETED"]),
 });
+
+// ---------- payments ----------
+
+export const featureListingSchema = z.object({ listingId: z.uuid(), days: z.union([z.literal(30), z.literal(90)]) });
+export const buyTicketsSchema = z.object({ listingId: z.uuid(), quantity: z.coerce.number().int().min(1, "Choose at least 1 ticket").max(10, "Up to 10 tickets per order") });
+
+export const partnerAdSchema = z.object({
+  name: trimmed(2, 80),
+  url: z.url({ message: "Enter your website, like https://example.com", protocol: /^https?$/ }),
+  tileColor: z
+    .string()
+    .trim()
+    .regex(/^#[0-9a-fA-F]{6}$/, "Use a color like #0a0a0a")
+    .optional()
+    .or(z.literal("").transform(() => undefined)),
+  months: z.coerce.number().int().min(1).max(12),
+});
+export type PartnerAdInput = z.infer<typeof partnerAdSchema>;
+
+export const reviewPartnerAdSchema = z.object({ decision: z.enum(["APPROVE", "REJECT"]), note: optionalText(300) });

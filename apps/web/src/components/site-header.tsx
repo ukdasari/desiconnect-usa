@@ -14,6 +14,7 @@ const SERVICES = [
   { href: "/medical", label: "Medical", hint: "Doctors, dentists, therapists" },
   { href: "/event-management", label: "Event management", hint: "Planners, decor, catering, DJs" },
   { href: "/kids", label: "Kids & family", hint: "Sports, classes, camps, childcare" },
+  { href: "/community", label: "Community", hint: "Associations, temples, groups" },
 ];
 
 /** Desktop menu; Services sits after Restaurants as a dropdown. The mobile menu lists everything. */

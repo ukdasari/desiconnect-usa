@@ -2,7 +2,7 @@
 // environment). Variants are deliberately few so hierarchy comes from layout, not decoration.
 import Link from "next/link";
 import { forwardRef, type ComponentProps, type ReactNode } from "react";
-import { AlertTriangle, BadgeCheck, CheckCircle2, Clock, FlaskConical, Info } from "lucide-react";
+import { AlertTriangle, BadgeCheck, CheckCircle2, Clock, FlaskConical, Info, Star } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "inverse";
@@ -118,6 +118,15 @@ export function VerificationBadge({ status }: { status: string }) {
   if (status === "VERIFIED") return <Badge tone="leaf"><BadgeCheck className="size-3.5" aria-hidden />Verified</Badge>;
   if (status === "PENDING") return <Badge tone="marigold"><Clock className="size-3.5" aria-hidden />Verification pending</Badge>;
   return null;
+}
+
+export function FeaturedBadge() {
+  return (
+    <Badge tone="marigold">
+      <Star className="size-3.5 fill-current" aria-hidden />
+      Featured
+    </Badge>
+  );
 }
 
 export function DemoBadge() {

@@ -49,6 +49,7 @@ export const ERROR_CODES = {
   CONFLICT: "CONFLICT",
   RATE_LIMITED: "RATE_LIMITED",
   PAYLOAD_TOO_LARGE: "PAYLOAD_TOO_LARGE",
+  UNAVAILABLE: "UNAVAILABLE",
   INTERNAL: "INTERNAL_ERROR",
 } as const;
 
@@ -94,6 +95,9 @@ export interface EventDetailsDto {
   isFree: boolean;
   ticketUrl: string | null;
   registeredCount: number;
+  /** Tickets sold on 1StopDesi. */
+  ticketsEnabled?: boolean;
+  ticketPriceCents?: number | null;
 }
 
 export interface JobDetailsDto {
@@ -140,6 +144,9 @@ export interface ListingSummaryDto {
   publishedAt: string | null;
   /** Free-form labels (cuisine, "Halal", "Vegetarian"…). */
   tags: string[];
+  /** Paid placement is active. */
+  featured?: boolean;
+  featuredUntil?: string | null;
 }
 
 export interface CredentialDto {
@@ -413,4 +420,43 @@ export interface BookingSettingsDto {
   bookingEnabled: boolean;
   slotMinutes: number;
   hours: Partial<Record<"mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun", { open: string; close: string } | null>>;
+}
+
+export interface PaymentDto {
+  id: string;
+  kind: "FEATURED_LISTING" | "EVENT_TICKETS" | "PARTNER_AD";
+  status: "PENDING" | "PAID" | "CANCELLED" | "REFUNDED";
+  amountCents: number;
+  description: string;
+  createdAt: string;
+  paidAt: string | null;
+  /** Where to send the person after paying, e.g. the listing. */
+  returnPath: string;
+}
+
+export interface CheckoutDto {
+  paymentId: string;
+  /** Stripe Checkout page (or the test checkout in development). */
+  url: string;
+}
+
+export interface PricesDto {
+  paymentsEnabled: boolean;
+  testMode: boolean;
+  featured: { days: number; cents: number }[];
+  partnerAdMonthCents: number;
+}
+
+export interface PartnerAdDto {
+  id: string;
+  name: string;
+  url: string;
+  logoUrl: string;
+  tileColor: string | null;
+  status: "AWAITING_PAYMENT" | "IN_REVIEW" | "ACTIVE" | "REJECTED" | "EXPIRED";
+  months: number;
+  startsAt: string | null;
+  endsAt: string | null;
+  reviewNote: string | null;
+  owner?: { name: string | null; email: string };
 }

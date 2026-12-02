@@ -1159,6 +1159,15 @@
                             "format": "uri"
                           }
                         ]
+                      },
+                      "ticketsEnabled": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "ticketPrice": {
+                        "type": "number",
+                        "minimum": 1,
+                        "maximum": 1000
                       }
                     },
                     "required": [
@@ -2640,6 +2649,15 @@
                             "format": "uri"
                           }
                         ]
+                      },
+                      "ticketsEnabled": {
+                        "default": false,
+                        "type": "boolean"
+                      },
+                      "ticketPrice": {
+                        "type": "number",
+                        "minimum": 1,
+                        "maximum": 1000
                       }
                     },
                     "required": [
@@ -6075,6 +6093,397 @@
         "summary": "Send due review requests (scheduler only; needs x-internal-key)",
         "tags": [
           "internal"
+        ]
+      }
+    },
+    "/api/v1/payments/prices": {
+      "get": {
+        "operationId": "PaymentsController_prices",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Prices, and whether card payments are switched on",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/featured": {
+      "post": {
+        "operationId": "PaymentsController_feature",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "listingId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "days": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "const": 30
+                      },
+                      {
+                        "type": "number",
+                        "const": 90
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "listingId",
+                  "days"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Start checkout to feature one of my listings for 30 or 90 days",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/tickets": {
+      "post": {
+        "operationId": "PaymentsController_tickets",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "listingId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "listingId",
+                  "quantity"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Start checkout for event tickets",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/me/payments": {
+      "get": {
+        "operationId": "PaymentsController_mine",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "My payments",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/{id}": {
+      "get": {
+        "operationId": "PaymentsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "One of my payments (to show the result after checkout)",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/payments/{id}/test-complete": {
+      "post": {
+        "operationId": "PaymentsController_testComplete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Development only: finish a test checkout",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/partner-ads": {
+      "post": {
+        "operationId": "PaymentsController_createAd",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Submit a partner ad. Multipart form: logo (PNG/JPG/WebP ≤ 2 MB), name, url, tileColor, months",
+        "tags": [
+          "payments"
+        ]
+      },
+      "get": {
+        "operationId": "PaymentsController_activeAds",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Live partner ads for the panel",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/partner-ads/{id}/checkout": {
+      "post": {
+        "operationId": "PaymentsController_payAd",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Pay for my partner ad",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/me/partner-ads": {
+      "get": {
+        "operationId": "PaymentsController_myAds",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "My partner ads",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/partner-ads/{id}/logo": {
+      "get": {
+        "operationId": "PaymentsController_logo",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "A partner ad's logo image",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/admin/partner-ads": {
+      "get": {
+        "operationId": "PaymentsController_adminAds",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Paid partner ads (to review, live, expired)",
+        "tags": [
+          "payments"
+        ]
+      }
+    },
+    "/api/v1/admin/partner-ads/{id}": {
+      "patch": {
+        "operationId": "PaymentsController_reviewAd",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "enum": [
+                      "APPROVE",
+                      "REJECT"
+                    ]
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 300
+                  }
+                },
+                "required": [
+                  "decision"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Approve or reject a paid partner ad",
+        "tags": [
+          "payments"
         ]
       }
     },

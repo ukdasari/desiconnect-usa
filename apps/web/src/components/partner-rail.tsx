@@ -3,7 +3,7 @@
 import type { CSSProperties } from "react";
 
 import { usePathname } from "next/navigation";
-import { imageSrc, PARTNERS, PARTNERS_HEADING, type Partner } from "@/lib/partners";
+import { imageSrc, PARTNERS as BASE_PARTNERS, PARTNERS_HEADING, type Partner } from "@/lib/partners";
 import { cn } from "@/lib/cn";
 
 // Not shown in account, business, admin and sign-in areas.
@@ -35,9 +35,11 @@ function Tile({ p, compact }: { p: Partner; compact?: boolean }) {
 }
 
 /** "rail": sticky column beside the content on wide screens. "strip": scrolling row above the footer on smaller screens. */
-export function PartnerRail({ variant }: { variant: "rail" | "strip" }) {
+export function PartnerRail({ variant, extra = [] }: { variant: "rail" | "strip"; extra?: Partner[] }) {
   const pathname = usePathname();
   if (HIDDEN.some((re) => re.test(pathname))) return null;
+  // Hand-picked partners first, then paid self-serve partner ads.
+  const PARTNERS = [...BASE_PARTNERS, ...extra];
 
   if (variant === "rail") {
     return (

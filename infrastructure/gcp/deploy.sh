@@ -119,6 +119,9 @@ SMS_PROVIDER=${SMS_PROVIDER:-log}
 TWILIO_ACCOUNT_SID=${TWILIO_ACCOUNT_SID:-}
 TWILIO_FROM=${TWILIO_FROM:-}
 CONTACT_EMAIL=${CONTACT_EMAIL:-}
+FEATURED_30_CENTS=${FEATURED_30_CENTS:-2900}
+FEATURED_90_CENTS=${FEATURED_90_CENTS:-6900}
+PARTNER_AD_MONTH_CENTS=${PARTNER_AD_MONTH_CENTS:-9900}
 WEB_URL=${WEB_URL}
 GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID:-}
 FACEBOOK_APP_ID=${FACEBOOK_APP_ID:-}
@@ -128,7 +131,7 @@ ENV
 $(secret_block DATABASE_URL=database-url JWT_SECRET=jwt-secret INTERNAL_API_KEY=internal-api-key \
   ANTHROPIC_API_KEY=anthropic-api-key EXPO_ACCESS_TOKEN=expo-access-token RESEND_API_KEY=resend-api-key \
   GOOGLE_CLIENT_SECRET=google-client-secret FACEBOOK_APP_SECRET=facebook-app-secret X_CLIENT_SECRET=x-client-secret \
-  TWILIO_AUTH_TOKEN=twilio-auth-token)
+  TWILIO_AUTH_TOKEN=twilio-auth-token STRIPE_SECRET_KEY=stripe-secret-key STRIPE_WEBHOOK_SECRET=stripe-webhook-secret)
           volumeMounts:
             - name: uploads
               mountPath: /mnt/uploads

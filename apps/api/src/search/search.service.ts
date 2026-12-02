@@ -107,8 +107,8 @@ export class SearchService {
         case "start_date":
           return Prisma.sql`e."startAt" ASC NULLS LAST`;
         default:
-          // Relevance: keyword rank, then verified providers, then proximity, then recency.
-          return Prisma.sql`rank DESC, (p.verification = 'VERIFIED') DESC NULLS LAST, distance ASC NULLS LAST, l."publishedAt" DESC NULLS LAST`;
+          // Relevance: featured (paid) first, then keyword rank, verified providers, proximity, recency.
+          return Prisma.sql`(l."featuredUntil" > now()) DESC NULLS LAST, rank DESC, (p.verification = 'VERIFIED') DESC NULLS LAST, distance ASC NULLS LAST, l."publishedAt" DESC NULLS LAST`;
       }
     })();
 

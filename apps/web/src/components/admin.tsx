@@ -63,6 +63,7 @@ const ADMIN_LINKS = [
   { href: "/admin", label: "Review queue" },
   { href: "/admin/reports", label: "Reports" },
   { href: "/admin/messages", label: "Messages" },
+  { href: "/admin/partners", label: "Partner ads" },
   { href: "/admin/users", label: "Users" },
   { href: "/admin/audit", label: "Audit log" },
 ];

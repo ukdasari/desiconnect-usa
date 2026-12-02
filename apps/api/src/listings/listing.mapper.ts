@@ -77,6 +77,8 @@ export function toListingSummary(row: SummaryRow, extra: { distanceMiles?: numbe
       : null,
     isDemo: row.isDemo,
     tags: row.tags,
+    featured: !!row.featuredUntil && row.featuredUntil > new Date(),
+    featuredUntil: row.featuredUntil?.toISOString() ?? null,
     distanceMiles: extra.distanceMiles === undefined || extra.distanceMiles === null ? null : Math.round(extra.distanceMiles * 10) / 10,
     event: row.event
       ? {
@@ -86,6 +88,8 @@ export function toListingSummary(row: SummaryRow, extra: { distanceMiles?: numbe
           capacity: row.event.capacity,
           isFree: row.event.isFree,
           ticketUrl: row.event.ticketUrl,
+          ticketsEnabled: row.event.ticketsEnabled,
+          ticketPriceCents: row.event.ticketPriceCents,
           registeredCount: row.event._count.registrations,
         }
       : null,

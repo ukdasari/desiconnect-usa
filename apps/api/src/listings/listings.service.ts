@@ -18,6 +18,20 @@ type CreateReview = z.infer<typeof createReviewSchema>;
 /** Role granted the first time a user publishes each kind of listing. */
 const ROLE_FOR_KIND: Partial<Record<ListingKind, Role>> = { EVENT: "ORGANIZER", JOB: "EMPLOYER", PROPERTY: "ADVERTISER" };
 
+/** Event form fields to database columns (ticket price in dollars becomes cents). */
+function eventData<T extends { endAt?: Date; ticketUrl?: string; ticketsEnabled?: boolean; ticketPrice?: number }>(e: T) {
+  const { ticketPrice, ...rest } = e;
+  const selling = !!e.ticketsEnabled && !!ticketPrice;
+  return {
+    ...rest,
+    endAt: e.endAt ?? null,
+    ticketUrl: e.ticketUrl ?? null,
+    ticketsEnabled: selling,
+    ticketPriceCents: selling ? Math.round(ticketPrice! * 100) : null,
+    ...(selling ? { isFree: false } : {}),
+  };
+}
+
 @Injectable()
 export class ListingsService {
   constructor(
@@ -89,7 +103,7 @@ export class ListingsService {
           status,
           submittedAt: status === "PENDING_REVIEW" ? new Date() : null,
           source: "user",
-          event: input.event && kind === "EVENT" ? { create: { ...input.event, endAt: input.event.endAt ?? null, ticketUrl: input.event.ticketUrl ?? null, capacity: input.event.capacity ?? null } } : undefined,
+          event: input.event && kind === "EVENT" ? { create: { ...eventData(input.event), capacity: input.event.capacity ?? null } } : undefined,
           job: input.job && kind === "JOB" ? { create: { ...input.job, salaryMin: input.job.salaryMin ?? null, salaryMax: input.job.salaryMax ?? null, salaryPeriod: input.job.salaryPeriod ?? null } } : undefined,
           property: input.property && kind === "PROPERTY" ? { create: { ...input.property, beds: input.property.beds ?? null, baths: input.property.baths ?? null, sqft: input.property.sqft ?? null, availableFrom: input.property.availableFrom ?? null } } : undefined,
         },
@@ -160,7 +174,7 @@ export class ListingsService {
           rejectionReason: status === "PENDING_REVIEW" ? null : undefined,
           submittedAt: status === "PENDING_REVIEW" && listing.status !== "PENDING_REVIEW" ? new Date() : undefined,
           archivedAt: status === "ARCHIVED" ? new Date() : undefined,
-          event: event ? { update: { ...event, endAt: event.endAt ?? null, ticketUrl: event.ticketUrl ?? null } } : undefined,
+          event: event ? { update: eventData(event) } : undefined,
           job: job ? { update: { ...job } } : undefined,
           property: property ? { update: { ...property } } : undefined,
         },

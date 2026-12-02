@@ -199,6 +199,28 @@ enum AttachmentPurpose {
   CREDENTIAL_EVIDENCE
   LISTING_IMAGE
   EVENT_FLYER
+  PARTNER_LOGO
+}
+
+enum PaymentKind {
+  FEATURED_LISTING
+  EVENT_TICKETS
+  PARTNER_AD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  CANCELLED
+  REFUNDED
+}
+
+enum PartnerAdStatus {
+  AWAITING_PAYMENT
+  IN_REVIEW
+  ACTIVE
+  REJECTED
+  EXPIRED
 }
 
 enum AiMessageRole {
@@ -516,7 +538,9 @@ model Listing {
   appointments Appointment[]
   claims       ListingClaim[]
 
-  stats ListingStat[]
+  /// Paid placement: shown first with a Featured badge until this time.
+  featuredUntil DateTime?     @db.Timestamptz(3)
+  stats         ListingStat[]
 
   @@index([categoryId, status])
   @@index([status, kind, publishedAt])
@@ -528,13 +552,16 @@ model Listing {
 }
 
 model Event {
-  listingId String    @id @db.Uuid
-  startAt   DateTime  @db.Timestamptz(3)
-  endAt     DateTime? @db.Timestamptz(3)
-  venue     String
-  capacity  Int?
-  isFree    Boolean   @default(true)
-  ticketUrl String?
+  listingId        String    @id @db.Uuid
+  startAt          DateTime  @db.Timestamptz(3)
+  endAt            DateTime? @db.Timestamptz(3)
+  venue            String
+  capacity         Int?
+  isFree           Boolean   @default(true)
+  ticketUrl        String?
+  /// Tickets sold on 1StopDesi (card payment through Stripe). Price per ticket in cents.
+  ticketsEnabled   Boolean   @default(false)
+  ticketPriceCents Int?
 
   listing       Listing             @relation(fields: [listingId], references: [id], onDelete: Cascade)
   registrations EventRegistration[]
@@ -549,6 +576,9 @@ model EventRegistration {
   userId    String             @db.Uuid
   guests    Int                @default(1)
   status    RegistrationStatus @default(REGISTERED)
+  /// Amount paid for tickets, in cents (0 for free RSVPs).
+  paidCents Int                @default(0)
+  paymentId String?            @db.Uuid
   createdAt DateTime           @default(now()) @db.Timestamptz(3)
   updatedAt DateTime           @updatedAt @db.Timestamptz(3)
 
@@ -959,4 +989,45 @@ model InquiryMessage {
 
   @@index([inquiryId, createdAt])
   @@map("inquiry_messages")
+}
+
+/// A card payment through Stripe Checkout (featured listing, event tickets or a partner ad).
+model Payment {
+  id              String        @id @default(uuid()) @db.Uuid
+  userId          String        @db.Uuid
+  kind            PaymentKind
+  status          PaymentStatus @default(PENDING)
+  amountCents     Int
+  currency        String        @default("usd")
+  description     String
+  /// What it's for: { listingId, days } | { listingId, quantity } | { partnerAdId }
+  metadata        Json
+  stripeSessionId String?       @unique
+  stripePaymentId String?
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
+  paidAt          DateTime?     @db.Timestamptz(3)
+
+  @@index([userId, createdAt])
+  @@index([kind, status])
+  @@map("payments")
+}
+
+/// A self-serve sponsor tile in the "Proudly supported by" panel.
+model PartnerAd {
+  id         String          @id @default(uuid()) @db.Uuid
+  ownerId    String          @db.Uuid
+  name       String
+  url        String
+  logoKey    String
+  tileColor  String?
+  status     PartnerAdStatus @default(AWAITING_PAYMENT)
+  months     Int             @default(1)
+  startsAt   DateTime?       @db.Timestamptz(3)
+  endsAt     DateTime?       @db.Timestamptz(3)
+  reviewNote String?
+  createdAt  DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@index([status, endsAt])
+  @@map("partner_ads")
 }

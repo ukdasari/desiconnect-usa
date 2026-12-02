@@ -509,3 +509,48 @@ test.describe("conversations and bookings", () => {
     await biz.close();
   });
 });
+
+test.describe("payments, partners and community", () => {
+  test("a business features a listing through checkout and it gets a Featured badge", async ({ page }) => {
+    await signIn(page, "provider@1stopdesi.example", undefined, "/provider");
+    await page.getByRole("row").filter({ hasText: "AC repair" }).getByRole("link", { name: "Manage" }).click();
+    await expect(page.getByRole("heading", { name: /Get seen first|Featured/ })).toBeVisible();
+    await page.getByRole("button", { name: "Feature this listing" }).click();
+    await expect(page.getByRole("heading", { name: "Test checkout" })).toBeVisible();
+    await page.getByRole("button", { name: /^Pay \$29/ }).click();
+    await expect(page.getByRole("heading", { name: "Payment received" })).toBeVisible();
+    await page.getByRole("link", { name: "Continue" }).click();
+    await expect(page.getByRole("heading", { name: "Featured" })).toBeVisible();
+    await page.getByRole("link", { name: "View public page" }).click();
+    await expect(page.getByText("Featured", { exact: true }).first()).toBeVisible();
+  });
+
+  test("a sponsor pays for a partner tile, an admin approves it, and it shows in the panel", async ({ browser, page }) => {
+    await registerNewUser(page, "Sponsor Person");
+    await page.goto("/provider/partner");
+    const name = `Chai Corner ${Date.now()}`;
+    await page.getByLabel("Business name").fill(name);
+    await page.getByLabel("Website").fill("https://chaicorner.example");
+    await page.getByLabel("Logo").setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex") });
+    await page.getByRole("button", { name: "Continue to payment" }).click();
+    await page.getByRole("button", { name: /^Pay \$99/ }).click();
+    await expect(page.getByText(/We'll review your logo/)).toBeVisible();
+
+    const admin = await browser.newPage();
+    await signIn(admin, "admin@1stopdesi.example", undefined, "/admin/partners");
+    await admin.getByRole("listitem").filter({ hasText: name }).getByRole("button", { name: "Approve" }).click();
+    await expect(admin.getByRole("listitem").filter({ hasText: name })).toContainText("Live");
+    await admin.close();
+
+    await page.goto("/events");
+    await expect(page.getByRole("complementary", { name: "Proudly supported by" }).getByRole("link", { name: new RegExp(name) }).first()).toBeAttached();
+  });
+
+  test("the community hub lists groups and upcoming events", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("navigation", { name: "Main" }).getByText("Services", { exact: true }).click();
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /^Community/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Community" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Coming up" })).toBeVisible();
+  });
+});

@@ -7,7 +7,7 @@ import { citySlug, LOCAL_CITIES, siteUrl } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 export const revalidate = 3600;
 
-const STATIC = ["", "/search", "/restaurants", "/events", "/jobs", "/real-estate", "/attorneys", "/realtors", "/medical", "/event-management", "/kids", "/emergency", "/ai", "/contact", "/privacy", "/terms", "/local"];
+const STATIC = ["", "/search", "/community", "/restaurants", "/events", "/jobs", "/real-estate", "/attorneys", "/realtors", "/medical", "/event-management", "/kids", "/emergency", "/ai", "/contact", "/privacy", "/terms", "/local"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteUrl();

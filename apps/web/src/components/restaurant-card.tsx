@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 import { cuisineLabel, cuisineStyle, featureTags } from "@/lib/cuisine";
 import { listingHref } from "@/lib/format";
 import { FavoriteButton } from "./listing";
-import { DemoBadge, VerificationBadge } from "./ui";
+import { DemoBadge, FeaturedBadge, VerificationBadge } from "./ui";
 
 function directionsUrl(l: ListingSummaryDto) {
   const q = [l.title, l.location.addressLine, l.location.city, l.location.state].filter(Boolean).join(", ");
@@ -47,6 +47,7 @@ export function RestaurantCard({ listing: l, back, signedIn }: { listing: Listin
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-2">{label}</span>
           {l.provider ? <VerificationBadge status={l.provider.verification} /> : null}
+          {l.featured ? <FeaturedBadge /> : null}
           {l.isDemo ? <DemoBadge /> : null}
         </div>
         <h3 className="mt-0.5 text-[15px] font-bold leading-snug">
