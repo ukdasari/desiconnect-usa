@@ -137,13 +137,39 @@ export class ProvidersService {
       this.prisma.inquiry.count({ where: { listing: { ownerId: user.id }, status: "NEW" } }),
       this.prisma.inquiry.count({ where: { listing: { ownerId: user.id } } }),
     ]);
+    const since = new Date(Date.now() - 29 * 86_400_000);
+    since.setUTCHours(0, 0, 0, 0);
+    const rows = await this.prisma.listingStat.findMany({
+      where: { listingId: { in: listings.map((l) => l.id) }, day: { gte: since } },
+      select: { listingId: true, day: true, views: true, contacts: true, shares: true },
+    });
+    const byListing = new Map<string, { views: number; contacts: number }>();
+    const byDay = new Map<string, { views: number; contacts: number }>();
+    let shares30 = 0;
+    for (const r of rows) {
+      const l = byListing.get(r.listingId) ?? { views: 0, contacts: 0 };
+      l.views += r.views; l.contacts += r.contacts; byListing.set(r.listingId, l);
+      const key = r.day.toISOString().slice(0, 10);
+      const d = byDay.get(key) ?? { views: 0, contacts: 0 };
+      d.views += r.views; d.contacts += r.contacts; byDay.set(key, d);
+      shares30 += r.shares;
+    }
+    const daily = Array.from({ length: 30 }, (_, i) => {
+      const key = new Date(since.getTime() + i * 86_400_000).toISOString().slice(0, 10);
+      return { day: key, ...(byDay.get(key) ?? { views: 0, contacts: 0 }) };
+    });
     const stats = {
       activeListings: listings.filter((l) => l.status === "PUBLISHED").length,
       pendingListings: listings.filter((l) => l.status === "PENDING_REVIEW").length,
       newInquiries,
       totalInquiries,
+      views30: daily.reduce((n, d) => n + d.views, 0),
+      contacts30: daily.reduce((n, d) => n + d.contacts, 0),
+      shares30,
+      daily,
     };
-    return { provider: user.providerId ? await this.get(user.providerId) : null, listings, stats } as ProviderDashboardDto;
+    const withStats = listings.map((l) => ({ ...l, views30: byListing.get(l.id)?.views ?? 0, contacts30: byListing.get(l.id)?.contacts ?? 0 }));
+    return { provider: user.providerId ? await this.get(user.providerId) : null, listings: withStats, stats } as ProviderDashboardDto;
   }
 
   /** Helper for the web: which credential types a category expects. */

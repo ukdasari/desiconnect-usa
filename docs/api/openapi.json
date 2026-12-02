@@ -2332,6 +2332,21 @@
         ]
       }
     },
+    "/api/v1/sitemap": {
+      "get": {
+        "operationId": "SitemapController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Published listings and providers for sitemap.xml and city landing pages",
+        "tags": [
+          "sitemap"
+        ]
+      }
+    },
     "/api/v1/listings/{idOrSlug}": {
       "get": {
         "operationId": "ListingsController_get",
@@ -2356,6 +2371,59 @@
           }
         ],
         "summary": "Listing details (published listings; owners and admins also see drafts)",
+        "tags": [
+          "listings"
+        ]
+      }
+    },
+    "/api/v1/listings/{id}/track": {
+      "post": {
+        "operationId": "ListingsController_track",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "enum": [
+                      "view",
+                      "contact",
+                      "share"
+                    ]
+                  }
+                },
+                "required": [
+                  "event"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Count a page view, contact tap or share for the owner's dashboard (anonymous)",
         "tags": [
           "listings"
         ]

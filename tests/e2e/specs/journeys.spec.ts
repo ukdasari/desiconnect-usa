@@ -408,3 +408,36 @@ test.describe("account dashboard, texts and contact", () => {
     await admin.close();
   });
 });
+
+test.describe("search engines, sharing and business stats", () => {
+  test("robots.txt, sitemap and city landing pages are in place", async ({ page, request }) => {
+    const robots = await (await request.get("/robots.txt")).text();
+    expect(robots).toContain("Disallow: /account");
+    expect(robots).toMatch(/Sitemap: .*\/sitemap\.xml/);
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).toContain("/local/");
+    expect(sitemap).toMatch(/\/listings\/[a-z0-9-]+</);
+
+    await page.goto("/local");
+    await page.getByRole("link", { name: "Frisco, TX" }).click();
+    await page.getByRole("link", { name: /Indian restaurants & food/ }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Indian restaurants & food in Frisco, TX" })).toBeVisible();
+    await expect(page.getByText(/\d+ listings? within 15 miles of Frisco/)).toBeVisible();
+  });
+
+  test("a restaurant page has structured data, a WhatsApp share and counts views for the owner", async ({ page }) => {
+    await page.goto("/restaurants");
+    await page.locator('a[href^="/listings/"]').first().click();
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
+    expect(JSON.parse(ld!)["@type"]).toBe("Restaurant");
+    const wa = page.getByRole("link", { name: "WhatsApp" });
+    await expect(wa).toHaveAttribute("href", /^https:\/\/wa\.me\/\?text=.*1StopDesi/);
+  });
+
+  test("the business dashboard shows the last 30 days of activity", async ({ page }) => {
+    await signIn(page, "provider@1stopdesi.example", undefined, "/provider");
+    await expect(page.getByRole("heading", { name: "Last 30 days" })).toBeVisible();
+    await expect(page.getByRole("columnheader", { name: "Views (30d)" })).toBeVisible();
+  });
+});

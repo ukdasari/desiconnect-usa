@@ -10,6 +10,10 @@ import { Alert, Badge, ButtonLink, DemoBadge, VerificationBadge } from "@/compon
 import { apiOrNull } from "@/lib/api";
 import { enumText, formatDate, formatEventWhen, money, salary } from "@/lib/format";
 import { getMe } from "@/lib/session";
+import { JsonLd } from "@/components/json-ld";
+import { ContactLink, ShareButtons, TrackView } from "@/components/listing-activity";
+import { siteUrl } from "@/lib/seo";
+import { listingStructuredData } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -19,7 +23,16 @@ async function load(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const l = await load((await params).slug);
-  return l ? { title: l.title, description: l.excerpt } : { title: "Listing not found" };
+  if (!l) return { title: "Listing not found" };
+  const place = `${l.location.city}, ${l.location.state}`;
+  return {
+    title: l.event || l.job ? l.title : `${l.title} · ${place}`,
+    description: l.excerpt,
+    alternates: { canonical: `/listings/${l.slug}` },
+    openGraph: { title: l.title, description: l.excerpt, url: `/listings/${l.slug}`, type: "website" },
+    // Sample data and listings that aren't public shouldn't show up in search engines.
+    robots: l.isDemo || l.status !== "PUBLISHED" ? { index: false, follow: false } : undefined,
+  };
 }
 
 const CTA: Record<string, { heading: string; button: string; placeholder: string }> = {
@@ -41,8 +54,12 @@ export default async function ListingPage({ params }: Props) {
   const unclaimed = isUnclaimedListing(l);
   const full = !!(l.event?.capacity && l.event.registeredCount >= l.event.capacity);
 
+  const structured = !l.isDemo && l.status === "PUBLISHED" ? listingStructuredData(l, `${siteUrl()}${back}`) : null;
+
   return (
     <div className="container-page py-10">
+      {structured ? <JsonLd data={structured} /> : null}
+      {!isOwner && l.status === "PUBLISHED" && !l.isDemo ? <TrackView listingId={l.id} /> : null}
       <nav aria-label="Breadcrumb" className="text-sm text-ink-2">
         <Link href={`/c/${l.category.slug}`} className="hover:underline">{l.category.name}</Link>
         {l.subcategory ? (
@@ -85,6 +102,11 @@ export default async function ListingPage({ params }: Props) {
             </div>
             <FavoriteButton listing={l} back={back} signedIn={!!me} />
           </div>
+          {l.status === "PUBLISHED" ? (
+            <div className="mt-4">
+              <ShareButtons listingId={l.isDemo ? undefined : l.id} title={l.title} url={`${siteUrl()}${back}`} />
+            </div>
+          ) : null}
 
           <dl className="mt-8 grid gap-x-8 gap-y-4 rounded-3xl border border-line bg-surface p-6 sm:grid-cols-2">
             {l.event ? (
@@ -254,9 +276,9 @@ export default async function ListingPage({ params }: Props) {
             <div className="rounded-3xl border border-line p-6 text-sm">
               <h2 className="font-semibold">Direct contact</h2>
               <ul className="mt-2 space-y-1.5 text-ink-2">
-                {l.contactPhone ? <li className="flex items-center gap-2"><Phone className="size-4" aria-hidden /><a href={`tel:${l.contactPhone}`} className="hover:underline">{l.contactPhone}</a></li> : null}
-                {l.contactEmail ? <li className="flex items-center gap-2"><Mail className="size-4" aria-hidden /><a href={`mailto:${l.contactEmail}`} className="break-all hover:underline">{l.contactEmail}</a></li> : null}
-                {l.website ? <li className="flex items-center gap-2"><Globe className="size-4" aria-hidden /><a href={l.website} rel="noopener noreferrer nofollow" target="_blank" className="break-all hover:underline">{l.website.replace(/^https?:\/\//, "")}</a></li> : null}
+                {l.contactPhone ? <li className="flex items-center gap-2"><Phone className="size-4" aria-hidden /><ContactLink listingId={l.id} href={`tel:${l.contactPhone}`} className="hover:underline">{l.contactPhone}</ContactLink></li> : null}
+                {l.contactEmail ? <li className="flex items-center gap-2"><Mail className="size-4" aria-hidden /><ContactLink listingId={l.id} href={`mailto:${l.contactEmail}`} className="break-all hover:underline">{l.contactEmail}</ContactLink></li> : null}
+                {l.website ? <li className="flex items-center gap-2"><Globe className="size-4" aria-hidden /><ContactLink listingId={l.id} href={l.website} rel="noopener noreferrer nofollow" target="_blank" className="break-all hover:underline">{l.website.replace(/^https?:\/\//, "")}</ContactLink></li> : null}
               </ul>
             </div>
           ) : null}

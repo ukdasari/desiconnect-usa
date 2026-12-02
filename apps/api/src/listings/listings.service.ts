@@ -210,4 +210,18 @@ export class ListingsService {
     }
     return null;
   }
+
+  /** Bumps today's counter. Owners viewing their own listing aren't counted; unknown or unpublished listings are ignored. */
+  async track(listingId: string, event: "view" | "contact" | "share", user: AuthUser | null): Promise<void> {
+    const listing = await this.prisma.listing.findUnique({ where: { id: listingId }, select: { ownerId: true, status: true, deletedAt: true } });
+    if (!listing || listing.status !== "PUBLISHED" || listing.deletedAt || listing.ownerId === user?.id) return;
+    const day = new Date(new Date().toISOString().slice(0, 10));
+    const field = event === "view" ? "views" : event === "contact" ? "contacts" : "shares";
+    await this.prisma.listingStat.upsert({
+      where: { listingId_day: { listingId, day } },
+      create: { listingId, day, [field]: 1 },
+      update: { [field]: { increment: 1 } },
+    });
+  }
+
 }

@@ -328,8 +328,19 @@ export interface ClaimDto {
 
 export interface ProviderDashboardDto {
   provider: ProviderDto;
-  listings: (ListingSummaryDto & { status: ListingStatus; rejectionReason: string | null; inquiryCount: number })[];
-  stats: { activeListings: number; pendingListings: number; newInquiries: number; totalInquiries: number };
+  listings: (ListingSummaryDto & { status: ListingStatus; rejectionReason: string | null; inquiryCount: number; views30?: number; contacts30?: number })[];
+  stats: {
+    activeListings: number;
+    pendingListings: number;
+    newInquiries: number;
+    totalInquiries: number;
+    /** Last 30 days, across all listings. */
+    views30?: number;
+    contacts30?: number;
+    shares30?: number;
+    /** Page views per day for the last 30 days, oldest first. */
+    daily?: { day: string; views: number; contacts: number }[];
+  };
 }
 
 export type AiIntent = {
@@ -364,4 +375,11 @@ export interface AuthConfigDto {
   audience: string | null;
   /** Social sign-in buttons to show in local mode, with the public client IDs needed to start the flow. */
   social: { provider: "google" | "facebook" | "x"; clientId: string }[];
+}
+
+/** GET /sitemap: what search engines should index. */
+export interface SitemapDto {
+  listings: { slug: string; updatedAt: string; city: string; state: string; category: string }[];
+  providers: { id: string; updatedAt: string }[];
+  categories: string[];
 }

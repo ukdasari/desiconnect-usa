@@ -411,3 +411,7 @@ export const aiChatSchema = z.object({
     .optional(),
 });
 export type AiChatInput = z.input<typeof aiChatSchema>;
+
+/** Anonymous activity counted for the business dashboard. */
+export const trackListingSchema = z.object({ event: z.enum(["view", "contact", "share"]) });
+export type TrackListingInput = z.infer<typeof trackListingSchema>;

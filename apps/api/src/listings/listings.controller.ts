@@ -1,8 +1,10 @@
-import { Controller, Get, Param, ParseUUIDPipe, Patch, Post } from "@nestjs/common";
+import { Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post } from "@nestjs/common";
+import { Throttle } from "@nestjs/throttler";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import {
   createListingSchema,
   createReviewSchema,
+  trackListingSchema,
   updateListingSchema,
   type CreateListing,
 } from "@desiconnect/contracts";
@@ -23,6 +25,16 @@ export class ListingsController {
   @ApiOperation({ summary: "Listing details (published listings; owners and admins also see drafts)" })
   get(@Param("idOrSlug") idOrSlug: string, @CurrentUser() user: AuthUser | null) {
     return this.listings.findOne(idOrSlug, user);
+  }
+
+  @Public()
+  @Throttle({ default: { limit: 60, ttl: 60_000 } })
+  @Post(":id/track")
+  @HttpCode(204)
+  @ApiOperation({ summary: "Count a page view, contact tap or share for the owner's dashboard (anonymous)" })
+  @ApiZodBody(trackListingSchema)
+  async track(@Param("id", ParseUUIDPipe) id: string, @ZodBody(trackListingSchema) body: z.infer<typeof trackListingSchema>, @CurrentUser() user: AuthUser | null) {
+    await this.listings.track(id, body.event, user);
   }
 
   @Post()

@@ -23,7 +23,7 @@ export default function PrivacyPage() {
         </li>
         <li><strong>What you do on 1StopDesi:</strong> requests you send to providers, job applications and the resumes you upload, event RSVPs, saved listings, alerts, reviews, reports and Desi AI conversations.</li>
         <li><strong>Businesses:</strong> business profile details, listings, and license or credential documents you upload for verification.</li>
-        <li><strong>Technical data:</strong> IP address and basic request logs, used for security, rate limiting and fixing problems.</li>
+        <li><strong>Technical data:</strong> IP address and basic request logs, used for security, rate limiting and fixing problems. We count page views, contact taps and shares on each listing, without linking them to you, so businesses can see how their listing is doing. If site analytics is switched on, it measures visits in aggregate.</li>
       </ul>
 
       <h2>How we use it</h2>

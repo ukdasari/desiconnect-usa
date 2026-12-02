@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@/components/analytics";
 import { SiteFooter } from "@/components/site-footer";
 import { PartnerRail } from "@/components/partner-rail";
 import { SiteHeader } from "@/components/site-header";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PartnerRail variant="strip" />
           <SiteFooter />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );

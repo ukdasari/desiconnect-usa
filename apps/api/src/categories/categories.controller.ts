@@ -1,6 +1,6 @@
 import { Controller, Get, Module, Param } from "@nestjs/common";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
-import type { CategoryDto } from "@desiconnect/contracts";
+import type { CategoryDto, SitemapDto } from "@desiconnect/contracts";
 import { Public } from "../auth/decorators";
 import { notFound } from "../common/errors";
 import { PrismaService } from "../common/prisma.service";
@@ -48,5 +48,39 @@ export class CategoriesController {
   }
 }
 
-@Module({ controllers: [CategoriesController] })
+/** Everything search engines should index: published, real (non-demo) listings and providers. */
+@ApiTags("sitemap")
+@Controller("sitemap")
+export class SitemapController {
+  constructor(private readonly prisma: PrismaService) {}
+
+  @Public()
+  @Get()
+  @ApiOperation({ summary: "Published listings and providers for sitemap.xml and city landing pages" })
+  async get(): Promise<SitemapDto> {
+    const [listings, providers, categories] = await Promise.all([
+      this.prisma.listing.findMany({
+        where: { status: "PUBLISHED", deletedAt: null, isDemo: false },
+        select: { slug: true, updatedAt: true, location: { select: { city: true, state: true } }, category: { select: { slug: true, parent: { select: { slug: true } } } } },
+        orderBy: { updatedAt: "desc" },
+        take: 20_000,
+      }),
+      this.prisma.provider.findMany({ where: { deletedAt: null, isDemo: false }, select: { id: true, updatedAt: true }, take: 20_000 }),
+      this.prisma.category.findMany({ where: { isActive: true, parentId: null }, select: { slug: true } }),
+    ]);
+    return {
+      listings: listings.map((l) => ({
+        slug: l.slug,
+        updatedAt: l.updatedAt.toISOString(),
+        city: l.location.city,
+        state: l.location.state,
+        category: l.category.parent?.slug ?? l.category.slug,
+      })),
+      providers: providers.map((p) => ({ id: p.id, updatedAt: p.updatedAt.toISOString() })),
+      categories: categories.map((c) => c.slug),
+    };
+  }
+}
+
+@Module({ controllers: [CategoriesController, SitemapController] })
 export class CategoriesModule {}

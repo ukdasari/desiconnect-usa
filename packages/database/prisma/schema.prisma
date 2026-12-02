@@ -511,6 +511,8 @@ model Listing {
   appointments Appointment[]
   claims       ListingClaim[]
 
+  stats ListingStat[]
+
   @@index([categoryId, status])
   @@index([status, kind, publishedAt])
   @@index([ownerId])
@@ -916,4 +918,18 @@ model ContactMessage {
 
   @@index([status, createdAt])
   @@map("contact_messages")
+}
+
+/// Daily counters per listing for the business dashboard: page views, contact taps (call, email, website) and shares.
+model ListingStat {
+  listingId String   @db.Uuid
+  day       DateTime @db.Date
+  views     Int      @default(0)
+  contacts  Int      @default(0)
+  shares    Int      @default(0)
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([listingId, day])
+  @@map("listing_stats")
 }

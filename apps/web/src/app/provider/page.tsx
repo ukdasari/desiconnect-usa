@@ -61,6 +61,23 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
         <Stat label="All requests" value={stats.totalInquiries} />
       </div>
 
+      {stats.daily ? (
+        <section aria-labelledby="activity-h" className="mt-6 rounded-3xl border border-line bg-surface p-5">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 id="activity-h" className="text-lg font-bold">Last 30 days</h2>
+              <p className="text-sm text-ink-2">How many people saw your listings, and how many called, emailed, visited your website or shared them.</p>
+            </div>
+            <dl className="flex gap-6 text-sm">
+              <div><dt className="text-ink-2">Page views</dt><dd className="text-2xl font-bold" data-testid="views30">{stats.views30 ?? 0}</dd></div>
+              <div><dt className="text-ink-2">Contact taps</dt><dd className="text-2xl font-bold">{stats.contacts30 ?? 0}</dd></div>
+              <div><dt className="text-ink-2">Shares</dt><dd className="text-2xl font-bold">{stats.shares30 ?? 0}</dd></div>
+            </dl>
+          </div>
+          <ActivityBars daily={stats.daily} />
+        </section>
+      ) : null}
+
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_22rem]">
         <section aria-labelledby="listings-h" className="min-w-0">
           <h2 id="listings-h" className="text-xl font-bold">Listings</h2>
@@ -68,7 +85,7 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
             <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface">
               <table className="w-full min-w-[34rem] text-left text-sm">
                 <thead className="border-b border-line text-ink-2">
-                  <tr><th className="px-4 py-3 font-semibold">Listing</th><th className="px-4 py-3 font-semibold">Status</th><th className="px-4 py-3 font-semibold">Requests</th><th className="px-4 py-3"><span className="sr-only">Actions</span></th></tr>
+                  <tr><th className="px-4 py-3 font-semibold">Listing</th><th className="px-4 py-3 font-semibold">Status</th><th className="px-4 py-3 font-semibold">Views (30d)</th><th className="px-4 py-3 font-semibold">Requests</th><th className="px-4 py-3"><span className="sr-only">Actions</span></th></tr>
                 </thead>
                 <tbody className="divide-y divide-line">
                   {listings.map((l) => (
@@ -78,6 +95,7 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
                         <p className="text-ink-2">{l.subcategory?.name ?? l.category.name}{l.isDemo ? ", demo" : ""}</p>
                       </td>
                       <td className="px-4 py-3"><Badge tone={statusTone[l.status]}>{enumText(l.status)}</Badge></td>
+                      <td className="px-4 py-3">{l.views30 ?? 0}{l.contacts30 ? <span className="block text-xs text-ink-2">{l.contacts30} contact {l.contacts30 === 1 ? "tap" : "taps"}</span> : null}</td>
                       <td className="px-4 py-3">{l.inquiryCount}</td>
                       <td className="px-4 py-3 text-right"><Link href={`/provider/listings/${l.id}`} className="font-semibold underline">Manage</Link></td>
                     </tr>
@@ -147,5 +165,32 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
         )}
       </div>
     </div>
+  );
+}
+
+/** Simple bar chart of daily page views (contact taps as the darker part of each bar). */
+function ActivityBars({ daily }: { daily: { day: string; views: number; contacts: number }[] }) {
+  const max = Math.max(1, ...daily.map((d) => d.views));
+  const fmt = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  return (
+    <figure className="mt-5">
+      <div className="flex h-28 items-end gap-[3px]" role="img" aria-label={`Daily page views from ${fmt(daily[0]!.day)} to ${fmt(daily[daily.length - 1]!.day)}, peaking at ${max}`}>
+        {daily.map((d) => (
+          <div key={d.day} className="group relative flex h-full flex-1 flex-col justify-end" title={`${fmt(d.day)}: ${d.views} views, ${d.contacts} contact taps`}>
+            <div className="flex w-full flex-col justify-end rounded-t-[3px] bg-peacock-soft" style={{ height: `${(d.views / max) * 100}%`, minHeight: d.views ? 3 : 1 }}>
+              <div className="w-full rounded-t-[3px] bg-peacock-2" style={{ height: d.views ? `${(Math.min(d.contacts, d.views) / d.views) * 100}%` : 0 }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <figcaption className="mt-2 flex justify-between text-xs text-ink-2">
+        <span>{fmt(daily[0]!.day)}</span>
+        <span className="flex items-center gap-3">
+          <span className="flex items-center gap-1"><span className="inline-block size-2.5 rounded-sm bg-peacock-soft" />Views</span>
+          <span className="flex items-center gap-1"><span className="inline-block size-2.5 rounded-sm bg-peacock-2" />Contact taps</span>
+        </span>
+        <span>{fmt(daily[daily.length - 1]!.day)}</span>
+      </figcaption>
+    </figure>
   );
 }

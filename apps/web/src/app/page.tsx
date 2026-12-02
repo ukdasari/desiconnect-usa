@@ -9,6 +9,8 @@ import { ListingMini } from "@/components/listing";
 import { ButtonLink, EmptyState } from "@/components/ui";
 import { api } from "@/lib/api";
 import { getLocation } from "@/lib/session";
+import { JsonLd } from "@/components/json-ld";
+import { siteUrl } from "@/lib/seo";
 
 const POPULAR = [
   { label: "Immigration attorneys", href: "/c/immigration" },
@@ -39,8 +41,21 @@ export default async function HomePage() {
     safeList("/properties", { ...near, pageSize: 4, sort: "newest" }),
   ]);
 
+  const base = siteUrl();
   return (
     <>
+      <JsonLd
+        data={[
+          { "@context": "https://schema.org", "@type": "Organization", name: "1StopDesi", url: base, logo: `${base}/icon.png` },
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: "1StopDesi",
+            url: base,
+            potentialAction: { "@type": "SearchAction", target: `${base}/search?q={search_term_string}`, "query-input": "required name=search_term_string" },
+          },
+        ]}
+      />
       {/* Hero: the sentence search is the page's one bold element. */}
       <section className="relative isolate overflow-hidden bg-peacock text-white">
         <KolamPattern className="absolute inset-0 -z-10 h-full w-full text-[#7fb7b4]" />
