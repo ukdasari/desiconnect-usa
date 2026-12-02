@@ -11,13 +11,14 @@ import { api } from "@/lib/api";
 import { getLocation } from "@/lib/session";
 import { JsonLd } from "@/components/json-ld";
 import { siteUrl } from "@/lib/seo";
+import { getT, type MessageKey } from "@/lib/i18n";
 
-const POPULAR = [
-  { label: "Immigration attorneys", href: "/c/immigration" },
-  { label: "Tiffin services", href: "/search?category=tiffin" },
-  { label: "Tax preparers", href: "/search?category=tax-preparation" },
-  { label: "Rentals under $2,500", href: "/real-estate?transactionType=RENT&maxPrice=2500" },
-  { label: "This month's events", href: "/events" },
+const POPULAR: { key: MessageKey; href: string }[] = [
+  { key: "home.popular.immigration", href: "/c/immigration" },
+  { key: "home.popular.tiffin", href: "/search?category=tiffin" },
+  { key: "home.popular.tax", href: "/search?category=tax-preparation" },
+  { key: "home.popular.rentals", href: "/real-estate?transactionType=RENT&maxPrice=2500" },
+  { key: "home.popular.events", href: "/events" },
 ];
 
 async function safeList(path: string, query: Record<string, string | number | undefined>) {
@@ -32,7 +33,7 @@ async function safeList(path: string, query: Record<string, string | number | un
 const SECTION_PAGES: Record<string, string> = { lawyers: "/attorneys", healthcare: "/medical", realtors: "/realtors", "event-services": "/event-management", kids: "/kids" };
 
 export default async function HomePage() {
-  const loc = await getLocation();
+  const [loc, t] = await Promise.all([getLocation(), getT()]);
   const near = { city: loc.city, state: loc.state, zip: loc.zip, radiusMiles: 40 };
   const [categories, events, jobs, homes] = await Promise.all([
     api<CategoryDto[]>("/categories", { auth: false, revalidate: 300 }).then((r) => r.data).catch(() => null),
@@ -63,28 +64,28 @@ export default async function HomePage() {
         <div className="container-page py-7 md:py-9">
           <div className="animate-settle max-w-4xl">
             <h1 className="text-[1.6rem] font-bold leading-[1.1] sm:text-[2rem] md:text-[2.4rem]">
-              Find the people who get it, from your next tax preparer to tonight&rsquo;s garba.
+              {t("home.title")}
             </h1>
             <p className="mt-2.5 max-w-3xl text-base text-white/80">
-              Services, events, jobs and homes from the Desi community, with verified professionals and a way to reach them in one step.
+              {t("home.subtitle")}
             </p>
 
             <form action={smartSearch} className="mt-5 rounded-[1.4rem] bg-white p-1.5 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] dark:bg-surface">
               <div className="flex flex-col gap-1 md:flex-row md:items-center">
                 <label className="flex flex-1 items-center gap-3 px-4 py-1">
-                  <span className="shrink-0 font-display text-base font-semibold text-ink-2">I need</span>
+                  <span className="shrink-0 font-display text-base font-semibold text-ink-2">{t("home.need")}</span>
                   <input
                     name="q"
                     required
                     maxLength={160}
-                    placeholder="a Telugu-speaking immigration lawyer"
+                    placeholder={t("home.needPlaceholder")}
                     className="h-10 w-full bg-transparent text-base font-medium placeholder:text-ink-2/60 focus:outline-none"
                     aria-label="What do you need?"
                   />
                 </label>
                 <span className="hidden h-8 w-px bg-line md:block" aria-hidden />
                 <label className="flex items-center gap-3 px-4 py-1 md:w-72">
-                  <span className="shrink-0 font-display text-base font-semibold text-ink-2">near</span>
+                  <span className="shrink-0 font-display text-base font-semibold text-ink-2">{t("home.near")}</span>
                   <input
                     name="where"
                     maxLength={80}
@@ -96,16 +97,16 @@ export default async function HomePage() {
                 </label>
                 <button className="inline-flex h-11 items-center justify-center gap-2 rounded-[1.1rem] bg-marigold px-6 text-base font-bold text-[#1b1206] hover:bg-marigold-strong hover:text-white">
                   <Search className="size-5" aria-hidden />
-                  Search
+                  {t("home.search")}
                 </button>
               </div>
             </form>
 
             <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-white/70">Popular:</span>
+              <span className="text-white/70">{t("home.popular")}</span>
               {POPULAR.map((p) => (
                 <Link key={p.href} href={p.href} className="rounded-full border border-white/25 px-3 py-1 text-white/90 hover:border-white hover:text-white">
-                  {p.label}
+                  {t(p.key)}
                 </Link>
               ))}
             </div>
@@ -116,8 +117,8 @@ export default async function HomePage() {
       {/* Category index */}
       <section className="container-page mt-14" aria-labelledby="browse-heading">
         <div className="flex items-end justify-between gap-4">
-          <h2 id="browse-heading" className="text-2xl font-bold md:text-3xl">Browse by what you need</h2>
-          <Link href="/search" className="text-sm font-semibold text-peacock-2 hover:underline dark:text-marigold">Search everything</Link>
+          <h2 id="browse-heading" className="text-2xl font-bold md:text-3xl">{t("home.browse")}</h2>
+          <Link href="/search" className="text-sm font-semibold text-peacock-2 hover:underline dark:text-marigold">{t("home.searchEverything")}</Link>
         </div>
         {categories ? (
           <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3">
@@ -131,7 +132,7 @@ export default async function HomePage() {
                   <CategoryIcon icon={c.icon} slug={c.slug} />
                   <span className="min-w-0">
                     <span className="block font-semibold leading-tight group-hover:underline">{c.name}</span>
-                    <span className="block text-xs text-ink-2">{c.slug === "emergency" ? "911, 988 and help lines" : `${c.listingCount} listed`}</span>
+                    <span className="block text-xs text-ink-2">{c.slug === "emergency" ? "911, 988 and help lines" : `${c.listingCount} ${t("home.listed")}`}</span>
                   </span>
                 </Link>
               </li>

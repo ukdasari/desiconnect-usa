@@ -1,39 +1,43 @@
 import Link from "next/link";
 import { ChevronDown, MapPin, Menu, Sparkles, UserRound } from "lucide-react";
-import { PILOT_MARKET } from "@desiconnect/contracts";
+import { MARKETS, PILOT_MARKET } from "@desiconnect/contracts";
 import { logout, setLocation } from "@/app/actions/auth";
 import { getLocation, getMe } from "@/lib/session";
+import { getT, LANGS, type MessageKey } from "@/lib/i18n";
+import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 import { NavMenu } from "./nav-menu";
 import { ThemeToggle } from "./theme";
 import { buttonClass } from "./ui";
 
-const SERVICES = [
-  { href: "/attorneys", label: "Attorneys", hint: "Immigration, family, business law" },
-  { href: "/realtors", label: "Realtors", hint: "Buy, sell, lease, invest" },
-  { href: "/medical", label: "Medical", hint: "Doctors, dentists, therapists" },
-  { href: "/event-management", label: "Event management", hint: "Planners, decor, catering, DJs" },
-  { href: "/kids", label: "Kids & family", hint: "Sports, classes, camps, childcare" },
-  { href: "/community", label: "Community", hint: "Associations, temples, groups" },
+const SERVICES: { href: string; key: MessageKey }[] = [
+  { href: "/attorneys", key: "nav.attorneys" },
+  { href: "/realtors", key: "nav.realtors" },
+  { href: "/medical", key: "nav.medical" },
+  { href: "/event-management", key: "nav.eventManagement" },
+  { href: "/kids", key: "nav.kids" },
+  { href: "/community", key: "nav.community" },
 ];
 
 /** Desktop menu; Services sits after Restaurants as a dropdown. The mobile menu lists everything. */
-const NAV_BEFORE = [
-  { href: "/search", label: "Explore" },
-  { href: "/restaurants", label: "Restaurants" },
+const NAV_BEFORE: { href: string; key: MessageKey }[] = [
+  { href: "/search", key: "nav.explore" },
+  { href: "/restaurants", key: "nav.restaurants" },
 ];
-const NAV_AFTER = [
-  { href: "/events", label: "Events" },
-  { href: "/jobs", label: "Jobs" },
-  { href: "/real-estate", label: "Real estate" },
-  { href: "/emergency", label: "Emergency" },
+const NAV_AFTER: { href: string; key: MessageKey }[] = [
+  { href: "/events", key: "nav.events" },
+  { href: "/jobs", key: "nav.jobs" },
+  { href: "/real-estate", key: "nav.realEstate" },
+  { href: "/emergency", key: "nav.emergency" },
 ];
 const NAV = [...NAV_BEFORE, ...SERVICES, ...NAV_AFTER];
 
 const popover = "fixed inset-x-4 top-16 z-40 sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 mt-2 sm:w-72 rounded-2xl border border-line bg-surface p-4 shadow-[0_12px_40px_-12px_rgba(14,59,67,0.35)]";
 
 export async function SiteHeader() {
-  const [me, loc] = await Promise.all([getMe(), getLocation()]);
+  const [me, loc, t] = await Promise.all([getMe(), getLocation(), getT()]);
+  const label = (n: { href: string; key: MessageKey }) => ({ href: n.href, label: t(n.key) });
+  const services = SERVICES.map((n) => ({ ...label(n), hint: t(`${n.key}.hint` as MessageKey) }));
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2">
@@ -42,9 +46,9 @@ export async function SiteHeader() {
       <div className="container-page flex h-16 items-center gap-2 sm:gap-3">
         <Logo />
         <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 xl:flex">
-          {NAV_BEFORE.map((n) => <TopLink key={n.href} {...n} />)}
-          <NavMenu label="Services" items={SERVICES} />
-          {NAV_AFTER.map((n) => <TopLink key={n.href} {...n} />)}
+          {NAV_BEFORE.map((n) => <TopLink key={n.href} {...label(n)} />)}
+          <NavMenu label={t("nav.services")} items={services} />
+          {NAV_AFTER.map((n) => <TopLink key={n.href} {...label(n)} />)}
           <Link href="/ai" className="ml-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.95rem] font-semibold text-peacock-2 hover:bg-peacock-soft dark:text-marigold">
             <Sparkles className="size-4" aria-hidden />
             Desi AI
@@ -52,6 +56,7 @@ export async function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
+          <LanguageSwitcher lang={t.lang} label={t("nav.language")} options={LANGS} className="hidden lg:block" />
           <details className="group relative">
             <summary className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-sm font-medium sm:px-3 [&::-webkit-details-marker]:hidden">
               <MapPin className="size-4 text-marigold-strong" aria-hidden />
@@ -61,12 +66,14 @@ export async function SiteHeader() {
             </summary>
             <form action={setLocation} className={popover}>
               <p className="font-semibold">Where should we look?</p>
-              <p className="mt-0.5 text-sm text-ink-2">We start with {PILOT_MARKET.name}. Any US city works for search.</p>
-              <label htmlFor="loc-place" className="mt-3 block text-sm font-medium">DFW city</label>
+              <p className="mt-0.5 text-sm text-ink-2">Live in {PILOT_MARKET.name}, with Houston, Austin and San Antonio coming. Any US city works for search.</p>
+              <label htmlFor="loc-place" className="mt-3 block text-sm font-medium">City</label>
               <select id="loc-place" name="place" defaultValue={loc.city && loc.state ? `${loc.city}|${loc.state}` : ""} className="mt-1 h-10 w-full rounded-xl border border-line bg-surface px-3">
                 <option value="">Choose a city</option>
-                {PILOT_MARKET.cities.map((c) => (
-                  <option key={c} value={`${c}|TX`}>{c}, TX</option>
+                {MARKETS.map((m) => (
+                  <optgroup key={m.slug} label={m.name}>
+                    {m.cities.map((c) => <option key={c} value={`${c}|${m.state}`}>{c}, {m.state}</option>)}
+                  </optgroup>
                 ))}
               </select>
               <label htmlFor="loc-zip" className="mt-3 block text-sm font-medium">Or ZIP code</label>
@@ -102,7 +109,7 @@ export async function SiteHeader() {
           ) : (
             <Link href="/login" className={buttonClass("secondary", "sm", "ml-1 hidden sm:inline-flex")}>
               <UserRound className="size-4" aria-hidden />
-              Sign in
+              {t("nav.signIn")}
             </Link>
           )}
 
@@ -112,10 +119,11 @@ export async function SiteHeader() {
             </summary>
             <nav aria-label="Mobile" className={popover}>
               <ul className="space-y-0.5">
-                {NAV.map((n) => <MenuLink key={n.href} href={n.href}>{n.label}</MenuLink>)}
+                {NAV.map((n) => <MenuLink key={n.href} href={n.href}>{t(n.key)}</MenuLink>)}
                 <MenuLink href="/ai">Desi AI</MenuLink>
-                {!me ? <MenuLink href="/login">Sign in</MenuLink> : null}
+                {!me ? <MenuLink href="/login">{t("nav.signIn")}</MenuLink> : null}
               </ul>
+              <LanguageSwitcher lang={t.lang} label={t("nav.language")} options={LANGS} className="mt-3 border-t border-line pt-3" />
             </nav>
           </details>
         </div>

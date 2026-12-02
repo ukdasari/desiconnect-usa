@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { getT } from "@/lib/i18n";
 import Link from "next/link";
 import { SlidersHorizontal } from "lucide-react";
 import {
@@ -36,7 +37,7 @@ interface Props {
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
 export async function SearchView({ path, searchParams, fixed = {}, layout = "rows", keep = {} }: Props) {
-  const [me, savedLoc] = await Promise.all([getMe(), getLocation()]);
+  const [me, savedLoc, t] = await Promise.all([getMe(), getLocation(), getT()]);
   const p = (k: string) => one(searchParams[k]);
   const hasLocationParam = ["city", "state", "zip"].some((k) => p(k));
   const category = fixed.category ?? p("category");
@@ -93,16 +94,16 @@ export async function SearchView({ path, searchParams, fixed = {}, layout = "row
       <aside aria-label="Filters">
         <details className="group rounded-3xl border border-line bg-surface lg:open:block" open={!cards}>
           <summary className={cn("flex cursor-pointer list-none items-center gap-2 px-5 py-4 font-semibold [&::-webkit-details-marker]:hidden", !cards && "lg:hidden")}>
-            <SlidersHorizontal className="size-4" aria-hidden /> Filters
+            <SlidersHorizontal className="size-4" aria-hidden /> {t("search.filters")}
             {cards ? <span className="text-sm font-normal text-ink-2">: keyword, location, distance, sort</span> : null}
           </summary>
           <form action={path} method="get" className={cards ? "grid items-start gap-4 px-5 pb-5 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0" : "space-y-4 px-5 pb-5 lg:pt-5"}>
             {Object.entries(keep).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
-            <FilterField label="Keywords" id="f-q">
+            <FilterField label={t("search.keywords")} id="f-q">
               <Input id="f-q" name="q" defaultValue={p("q")} placeholder={kind === "JOB" ? "Java, SDET, nurse" : "Name or keyword"} />
             </FilterField>
             {!fixed.category ? (
-              <FilterField label="Category" id="f-category">
+              <FilterField label={t("search.category")} id="f-category">
                 <Select id="f-category" name="category" defaultValue={category}>
                   <option value="">All categories</option>
                   {CATEGORIES.filter((c) => !fixed.kind || c.kind === fixed.kind).map((c) => (
@@ -128,7 +129,7 @@ export async function SearchView({ path, searchParams, fixed = {}, layout = "row
                 {[5, 10, 25, 40, 60, 100, 250].map((m) => <option key={m} value={m}>Within {m} miles</option>)}
               </Select>
             </fieldset>
-            <FilterField label="Language spoken" id="f-language">
+            <FilterField label={t("search.language")} id="f-language">
               <Select id="f-language" name="language" defaultValue={p("language")}>
                 <option value="">Any language</option>
                 {LANGUAGES.map((l) => <option key={l} value={l}>{l}</option>)}
@@ -166,10 +167,10 @@ export async function SearchView({ path, searchParams, fixed = {}, layout = "row
             {kind === "SERVICE" || !kind ? (
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" name="verifiedOnly" value="true" defaultChecked={p("verifiedOnly") === "true"} className="size-4 accent-[var(--peacock-2)]" />
-                Verified providers only
+                {t("search.verifiedOnly")}
               </label>
             ) : null}
-            <FilterField label="Sort by" id="f-sort">
+            <FilterField label={t("search.sort")} id="f-sort">
               <Select id="f-sort" name="sort" defaultValue={p("sort") || (kind === "EVENT" ? "start_date" : "relevance")}>
                 <option value="relevance">Best match</option>
                 <option value="distance">Nearest</option>
@@ -184,8 +185,8 @@ export async function SearchView({ path, searchParams, fixed = {}, layout = "row
               </Select>
             </FilterField>
             <div className={cn("flex gap-2 pt-1", cards && "self-end")}>
-              <Button type="submit" className="flex-1">Show results</Button>
-              <Link href={path} className="inline-flex h-11 items-center rounded-full px-3 text-sm font-semibold text-ink-2 hover:text-ink">Reset</Link>
+              <Button type="submit" className="flex-1">{t("search.show")}</Button>
+              <Link href={path} className="inline-flex h-11 items-center rounded-full px-3 text-sm font-semibold text-ink-2 hover:text-ink">{t("search.reset")}</Link>
             </div>
           </form>
         </details>
@@ -197,7 +198,7 @@ export async function SearchView({ path, searchParams, fixed = {}, layout = "row
         ) : (
           <>
             <h2 className="text-sm font-normal text-ink-2">
-              <span className="font-semibold text-ink">{meta.total.toLocaleString("en-US")} {meta.total === 1 ? "result" : "results"}</span>
+              <span className="font-semibold text-ink">{meta.total.toLocaleString("en-US")} {meta.total === 1 ? t("search.result") : t("search.results")}</span>
               {meta.locationNote ? ` ${meta.locationNote.charAt(0).toLowerCase()}${meta.locationNote.slice(1)}` : " across the USA"}
             </h2>
             {results.length ? (

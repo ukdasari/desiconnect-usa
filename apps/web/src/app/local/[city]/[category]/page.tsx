@@ -76,14 +76,14 @@ export default async function LocalCategoryPage({ params }: Props) {
         ) : (
           <div className="mt-4">
             <EmptyState title={`No ${category.label.toLowerCase()} listed in ${city.name} yet`} action={<ButtonLink href="/provider/onboarding" size="sm">List your business</ButtonLink>}>
-              Know a good one? Ask them to list it here, or search the whole Dallas–Fort Worth area.
+              Know a good one? Ask them to list it here, or search the whole {city.marketName} area.
             </EmptyState>
           </div>
         )}
       </section>
       <h2 className="mt-10 text-lg font-bold">{category.label} in other cities</h2>
       <p className="mt-2 flex flex-wrap gap-2">
-        {LOCAL_CITIES.filter((c) => c.slug !== city.slug).map((c) => (
+        {LOCAL_CITIES.filter((c) => c.slug !== city.slug && c.market === city.market).map((c) => (
           <Link key={c.slug} href={`/local/${c.slug}/${category.slug}`} className="rounded-full border border-line px-3 py-1.5 text-sm hover:border-ink-2">{c.name}</Link>
         ))}
       </p>

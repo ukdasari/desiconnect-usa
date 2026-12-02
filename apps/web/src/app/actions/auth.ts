@@ -112,3 +112,21 @@ export async function setLocation(fd: FormData) {
   }
   redirect(back && back.startsWith("/") && !back.startsWith("//") ? back : "/");
 }
+
+export async function setLanguage(fd: FormData) {
+  const lang = str(fd, "lang");
+  const jar = await cookies();
+  if (lang === "te" || lang === "hi") jar.set("lang", lang, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
+  else jar.delete("lang");
+  const referer = (await headers()).get("referer");
+  let back = "/";
+  try {
+    if (referer) {
+      const u = new URL(referer);
+      back = `${u.pathname}${u.search}`;
+    }
+  } catch {
+    // keep "/"
+  }
+  redirect(safeNext(back));
+}

@@ -4,6 +4,7 @@ import { Analytics } from "@/components/analytics";
 import { apiOrNull } from "@/lib/api";
 import type { Partner } from "@/lib/partners";
 import { SiteFooter } from "@/components/site-footer";
+import { getLang, HTML_LANG } from "@/lib/i18n";
 import { PartnerRail } from "@/components/partner-rail";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme";
@@ -34,7 +35,7 @@ async function partnerAds(): Promise<Partner[]> {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const extra = await partnerAds();
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={HTML_LANG[await getLang()]} suppressHydrationWarning>
       <body className="min-h-dvh">
         <ThemeProvider>
           <SiteHeader />

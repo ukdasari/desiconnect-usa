@@ -44,7 +44,7 @@ export default async function CityPage({ params }: Props) {
       </ul>
       <h2 className="mt-10 text-lg font-bold">Nearby cities</h2>
       <p className="mt-2 flex flex-wrap gap-2">
-        {LOCAL_CITIES.filter((c) => c.slug !== city.slug).map((c) => (
+        {LOCAL_CITIES.filter((c) => c.slug !== city.slug && c.market === city.market).map((c) => (
           <Link key={c.slug} href={`/local/${c.slug}`} className="rounded-full border border-line px-3 py-1.5 text-sm hover:border-ink-2">{c.name}</Link>
         ))}
       </p>

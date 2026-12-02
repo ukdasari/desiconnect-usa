@@ -65,7 +65,14 @@ export const DFW_ZIPS: GeoSeed[] = [
 export const US_METROS: GeoSeed[] = [
   ["Houston", "TX", 29.7604, -95.3698],
   ["Sugar Land", "TX", 29.6197, -95.6349],
+  ["Katy", "TX", 29.7858, -95.8245],
+  ["Pearland", "TX", 29.5636, -95.286],
+  ["Missouri City", "TX", 29.6186, -95.5377],
+  ["Cypress", "TX", 29.9691, -95.6972],
   ["Austin", "TX", 30.2672, -97.7431],
+  ["Round Rock", "TX", 30.5083, -97.6789],
+  ["Cedar Park", "TX", 30.5052, -97.8203],
+  ["Pflugerville", "TX", 30.4394, -97.62],
   ["San Antonio", "TX", 29.4241, -98.4936],
   ["New York", "NY", 40.7128, -74.006],
   ["Jersey City", "NJ", 40.7178, -74.0431],
@@ -127,6 +134,8 @@ export const US_METROS: GeoSeed[] = [
 export const MARKETS = [
   { slug: "dfw", name: "Dallas–Fort Worth", state: "TX", latitude: 32.9, longitude: -96.9, radiusMiles: 60, isActive: true },
   { slug: "houston", name: "Houston", state: "TX", latitude: 29.7604, longitude: -95.3698, radiusMiles: 50, isActive: false },
+  { slug: "austin", name: "Austin", state: "TX", latitude: 30.35, longitude: -97.72, radiusMiles: 40, isActive: false },
+  { slug: "san-antonio", name: "San Antonio", state: "TX", latitude: 29.4241, longitude: -98.4936, radiusMiles: 40, isActive: false },
   { slug: "bay-area", name: "San Francisco Bay Area", state: "CA", latitude: 37.4, longitude: -122.0, radiusMiles: 50, isActive: false },
   { slug: "nyc-nj", name: "New York – New Jersey", state: "NJ", latitude: 40.6, longitude: -74.2, radiusMiles: 50, isActive: false },
   { slug: "chicago", name: "Chicago", state: "IL", latitude: 41.88, longitude: -87.9, radiusMiles: 50, isActive: false },

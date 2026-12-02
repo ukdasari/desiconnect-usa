@@ -38,3 +38,15 @@ export const PILOT_MARKET = {
     "Prosper", "Richardson", "Carrollton", "Coppell", "Lewisville", "Garland", "Denton", "Little Elm",
   ],
 } as const;
+
+/**
+ * Metro areas with their own city pages and location picker group. DFW is live; the others work for
+ * search today (any US city does) and get their own listings as businesses join.
+ */
+export const MARKETS = [
+  { slug: "dfw", name: "Dallas–Fort Worth", state: "TX" as StateCode, live: true, cities: [...PILOT_MARKET.cities] as string[] },
+  { slug: "houston", name: "Houston", state: "TX" as StateCode, live: false, cities: ["Houston", "Sugar Land", "Katy", "Pearland", "Missouri City", "Cypress"] },
+  { slug: "austin", name: "Austin", state: "TX" as StateCode, live: false, cities: ["Austin", "Round Rock", "Cedar Park", "Pflugerville"] },
+  { slug: "san-antonio", name: "San Antonio", state: "TX" as StateCode, live: false, cities: ["San Antonio"] },
+] as const;
+export type Market = (typeof MARKETS)[number];

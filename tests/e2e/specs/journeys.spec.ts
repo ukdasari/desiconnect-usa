@@ -554,3 +554,36 @@ test.describe("payments, partners and community", () => {
     await expect(page.getByRole("heading", { name: "Coming up" })).toBeVisible();
   });
 });
+
+test.describe("languages, markets and the real directory", () => {
+  test("switching to Telugu translates the menu and home page, and switching back restores English", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.getByRole("banner").getByLabel("Language").first().selectOption("te");
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "ఈవెంట్లు" })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "te");
+    await expect(page.getByRole("heading", { name: "మీకు కావలసిన దాని ప్రకారం చూడండి" })).toBeVisible();
+
+    await page.getByRole("banner").getByLabel("భాష").first().selectOption("hi");
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "कार्यक्रम" })).toBeVisible();
+
+    await page.getByRole("banner").getByLabel("भाषा").first().selectOption("en");
+    await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Events" })).toBeVisible();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  });
+
+  test("the city guide groups cities by market and marks upcoming ones", async ({ page }) => {
+    await page.goto("/local");
+    await expect(page.getByRole("heading", { name: /Dallas/ }).first()).toBeVisible();
+    await expect(page.getByText(/Coming soon/).first()).toBeVisible();
+  });
+
+  test("real temples and grocery stores are listed and can be claimed", async ({ page }) => {
+    await page.goto("/search?q=Patel%20Brothers");
+    await expect(page.getByRole("link", { name: /Patel Brothers/ }).first()).toBeVisible();
+    await page.goto("/search?q=BAPS");
+    await page.getByRole("link", { name: /BAPS Shri Swaminarayan Mandir/ }).first().click();
+    await expect(page.getByText("4601 N State Highway 161")).toBeVisible();
+    await expect(page.getByText(/hasn't claimed or confirmed this listing yet/)).toBeVisible();
+  });
+});
