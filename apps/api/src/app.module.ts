@@ -5,6 +5,7 @@ import { ClientThrottlerGuard } from "./common/client-throttler.guard";
 import { LoggerModule } from "nestjs-pino";
 import { randomUUID } from "node:crypto";
 import { AiModule } from "./ai/ai.controller";
+import { BookingModule } from "./booking/booking.controller";
 import { AuditModule } from "./audit/audit.service";
 import { AuthModule } from "./auth/auth.module";
 import { CategoriesModule } from "./categories/categories.controller";
@@ -55,6 +56,7 @@ const env = loadEnv();
     AdminModule,
     ClaimsModule,
     AlertsModule,
+    BookingModule,
     AiModule,
   ],
   controllers: [HealthController],

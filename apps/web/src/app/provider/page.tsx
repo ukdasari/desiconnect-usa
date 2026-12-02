@@ -48,6 +48,7 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
     <div className="container-page py-10">
       <PageHeader title={provider?.businessName ?? "Your listings"} description={provider ? <span className="inline-flex items-center gap-2"><VerificationBadge status={provider.verification} />{provider.verification === "UNVERIFIED" || provider.verification === "REJECTED" ? "Not verified" : null}</span> : "Events, jobs and properties you've posted."}>
         <ButtonLink href="/provider/inquiries" variant="secondary">Requests{stats.newInquiries ? ` (${stats.newInquiries} new)` : ""}</ButtonLink>
+        {provider ? <ButtonLink href="/provider/appointments" variant="secondary">Bookings</ButtonLink> : null}
         <ButtonLink href="/provider/listings/new"><Plus className="size-4" aria-hidden />New listing</ButtonLink>
       </PageHeader>
 

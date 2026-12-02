@@ -169,3 +169,14 @@ export async function withdrawClaim(fd: FormData) {
   await api(`/me/claims/${str(fd, "claimId")}/withdraw`, { method: "POST" });
   revalidatePath("/provider");
 }
+
+export async function sendInquiryMessage(_prev: ActionState, fd: FormData): Promise<ActionState> {
+  try {
+    await api(`/inquiries/${str(fd, "inquiryId")}/messages`, { method: "POST", body: { body: str(fd, "body") ?? "" } });
+  } catch (err) {
+    return fromError(err, formValues(fd));
+  }
+  revalidatePath("/account/requests");
+  revalidatePath("/provider/inquiries");
+  return { ok: true, message: "Sent. They'll get an email." };
+}

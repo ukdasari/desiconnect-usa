@@ -25,7 +25,14 @@ export interface NotificationJob {
     | "claim.approved"
     | "claim.rejected"
     | "alert.match"
-    | "alert.digest";
+    | "alert.digest"
+    | "inquiry.message.to_requester"
+    | "inquiry.message.to_provider"
+    | "appointment.requested"
+    | "appointment.confirmed"
+    | "appointment.cancelled"
+    | "appointment.cancelled_by_customer"
+    | "review.request";
   title: string;
   body: string;
   payload?: Record<string, string>;
@@ -40,6 +47,12 @@ const isAlert = (eventType: string) => eventType.startsWith("alert.");
 const LINKS: Record<string, { path: string; label: string }> = {
   "inquiry.created": { path: "/provider", label: "Reply to the request" },
   "inquiry.responded": { path: "/account/requests", label: "Read the reply" },
+  "inquiry.message.to_requester": { path: "/account/requests", label: "Read and reply" },
+  "inquiry.message.to_provider": { path: "/provider/inquiries", label: "Read and reply" },
+  "appointment.requested": { path: "/provider/appointments", label: "Confirm the booking" },
+  "appointment.confirmed": { path: "/account", label: "See your bookings" },
+  "appointment.cancelled": { path: "/account", label: "Open your dashboard" },
+  "appointment.cancelled_by_customer": { path: "/provider/appointments", label: "See your bookings" },
   "application.submitted": { path: "/provider", label: "Review the application" },
   "application.status_changed": { path: "/account", label: "Open your dashboard" },
   "event.registered": { path: "/account", label: "See your events" },
@@ -114,7 +127,7 @@ export class NotificationsService {
         unsubscribeUrl,
       });
     }
-    if (!alert && user.smsOptIn && user.phone) {
+    if (!alert && job.eventType !== "review.request" && user.smsOptIn && user.phone) {
       // Texts are best-effort: a failed text must not resend the email and in-app copy through a retry.
       await this.sms.send(user.phone, `1StopDesi: ${job.title}. ${job.body} Reply STOP to opt out.`).catch((err: unknown) => {
         this.logger.warn({ err }, "Text message failed");

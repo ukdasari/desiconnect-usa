@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BadgeCheck, Building2, CalendarDays, Globe, Languages, Mail, MapPin, Phone, Users } from "lucide-react";
-import { isUnclaimedListing, REGULATED_DISCLAIMER, type ListingDetailDto } from "@desiconnect/contracts";
+import { isUnclaimedListing, REGULATED_DISCLAIMER, type ListingDetailDto, type SlotsDto } from "@desiconnect/contracts";
+import { BookingPicker } from "@/components/booking";
 import { CategoryIcon } from "@/components/category-icon";
 import { InquiryForm, ReportForm, ReviewForm, RsvpForm } from "@/components/forms";
 import { FavoriteButton } from "@/components/listing";
@@ -15,7 +16,7 @@ import { ContactLink, ShareButtons, TrackView } from "@/components/listing-activ
 import { siteUrl } from "@/lib/seo";
 import { listingStructuredData } from "@/lib/structured-data";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams?: Promise<{ review?: string }> };
 
 async function load(slug: string) {
   return (await apiOrNull<ListingDetailDto>(`/listings/${encodeURIComponent(slug)}`))?.data ?? null;
@@ -43,11 +44,16 @@ const CTA: Record<string, { heading: string; button: string; placeholder: string
   RESOURCE: { heading: "Contact", button: "Send message", placeholder: "How can they help?" },
 };
 
-export default async function ListingPage({ params }: Props) {
+export default async function ListingPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const reviewOpen = (await searchParams)?.review === "1";
   const [listing, me] = await Promise.all([load(slug), getMe()]);
   if (!listing) notFound();
   const l = listing;
+  const slots =
+    l.provider?.bookingEnabled && l.status === "PUBLISHED" && me?.id !== l.ownerId
+      ? ((await apiOrNull<SlotsDto>(`/listings/${l.id}/slots`, { auth: false }).catch(() => null))?.data ?? null)
+      : null;
   const back = `/listings/${l.slug}`;
   const isOwner = me?.id === l.ownerId;
   const cta = CTA[l.kind] ?? CTA.SERVICE!;
@@ -221,7 +227,7 @@ export default async function ListingPage({ params }: Props) {
               ))}
             </ul>
             {me && !isOwner && l.status === "PUBLISHED" ? (
-              <details className="mt-4">
+              <details className="mt-4" id="write-review" open={reviewOpen}>
                 <summary className="cursor-pointer text-sm font-semibold underline">Write a review</summary>
                 <div className="mt-3 max-w-lg"><ReviewForm listingId={l.id} back={back} /></div>
               </details>
@@ -259,6 +265,14 @@ export default async function ListingPage({ params }: Props) {
               <p className="mt-3 text-sm">
                 Own this business? <Link href={`/listings/${l.slug}/claim`} className="font-semibold underline">Claim this listing</Link> to manage it and receive requests.
               </p>
+            </div>
+          ) : null}
+
+          {slots ? (
+            <div className="rounded-3xl border border-line bg-surface p-6">
+              <h2 className="text-lg font-bold">Book a time</h2>
+              <p className="mt-1 text-sm text-ink-2">Pick a time that works. {l.provider?.businessName} confirms it by email.</p>
+              <div className="mt-4"><BookingPicker listingId={l.id} slots={slots} back={back} signedIn={!!me} /></div>
             </div>
           ) : null}
 

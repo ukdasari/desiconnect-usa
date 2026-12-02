@@ -12,6 +12,7 @@ import {
   SORT_OPTIONS,
   TRANSACTION_TYPES,
   WORK_ARRANGEMENTS,
+  WEEKDAYS,
   CONTACT_TOPICS,
   type ContactTopic,
 } from "./enums";
@@ -415,3 +416,38 @@ export type AiChatInput = z.input<typeof aiChatSchema>;
 /** Anonymous activity counted for the business dashboard. */
 export const trackListingSchema = z.object({ event: z.enum(["view", "contact", "share"]) });
 export type TrackListingInput = z.infer<typeof trackListingSchema>;
+
+// ---------- messages on a request ----------
+
+export const inquiryMessageSchema = z.object({
+  body: z.string().trim().min(2, "Write a message").max(2000),
+});
+export type InquiryMessageInput = z.infer<typeof inquiryMessageSchema>;
+
+// ---------- online booking ----------
+
+const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Use a time like 09:00");
+const dayHours = z
+  .object({ open: hhmm, close: hhmm })
+  .refine((d) => d.open < d.close, { message: "Closing time must be after opening time", path: ["close"] })
+  .nullable();
+
+/** Business hours for booking, in Dallas–Fort Worth time. A day set to null is closed. */
+export const bookingSettingsSchema = z.object({
+  bookingEnabled: z.boolean(),
+  slotMinutes: z.coerce.number().int().refine((n) => [15, 20, 30, 45, 60, 90, 120].includes(n), "Choose a slot length"),
+  hours: z.object(Object.fromEntries(WEEKDAYS.map((d) => [d, dayHours.optional()])) as Record<(typeof WEEKDAYS)[number], z.ZodOptional<typeof dayHours>>),
+});
+export type BookingSettingsInput = z.infer<typeof bookingSettingsSchema>;
+
+export const createAppointmentSchema = z.object({
+  listingId: z.uuid(),
+  startsAt: z.iso.datetime({ offset: true, message: "Choose a time" }),
+  notes: optionalText(500),
+  phone: optionalPhone,
+});
+export type CreateAppointmentInput = z.infer<typeof createAppointmentSchema>;
+
+export const updateAppointmentSchema = z.object({
+  status: z.enum(["CONFIRMED", "CANCELLED", "COMPLETED"]),
+});

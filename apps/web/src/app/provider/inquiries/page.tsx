@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InquiryMessageForm, InquiryThread } from "@/components/inquiry-thread";
 import { redirect } from "next/navigation";
 import type { InquiryDto } from "@desiconnect/contracts";
-import { RespondForm } from "@/components/provider-forms";
+import { InquiryStatusForm, RespondForm } from "@/components/provider-forms";
 import { Badge, EmptyState, PageHeader } from "@/components/ui";
 import { api } from "@/lib/api";
 import { enumText, relativeTime } from "@/lib/format";
@@ -42,8 +43,17 @@ export default async function ProviderInquiriesPage() {
                       {i.phone ? <>, <a href={`tel:${i.phone}`} className="underline">{i.phone}</a></> : null}. Prefers {i.preferredContact.toLowerCase()}. {relativeTime(i.createdAt)}.
                     </p>
                     <p className="mt-2 whitespace-pre-line">{i.message}</p>
+                    <InquiryThread inquiry={i} viewer="provider" />
                   </div>
-                  <RespondForm inquiryId={i.id} currentStatus={i.status} existing={i.providerResponse} />
+                  {i.providerResponse || i.messages.length ? (
+                    <div>
+                      <p className="text-sm font-semibold">Reply to the customer</p>
+                      <InquiryMessageForm inquiryId={i.id} placeholder="Write a reply… They'll get an email." />
+                      <InquiryStatusForm inquiryId={i.id} currentStatus={i.status} />
+                    </div>
+                  ) : (
+                    <RespondForm inquiryId={i.id} currentStatus={i.status} existing={i.providerResponse} />
+                  )}
                 </li>
               ))}
             </ul>

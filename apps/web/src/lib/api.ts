@@ -19,7 +19,7 @@ export class ApiError extends Error {
 type Query = Record<string, string | number | boolean | null | undefined | string[]>;
 
 interface Options {
-  method?: "GET" | "POST" | "PATCH" | "DELETE";
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
   formData?: FormData;
   query?: Query;

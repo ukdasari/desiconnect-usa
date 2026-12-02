@@ -26,6 +26,7 @@ import { sniffDocumentType, StorageService } from "../storage/storage.service";
 const inquiryInclude = {
   listing: { select: { id: true, slug: true, title: true, ownerId: true, category: { select: { slug: true, parent: { select: { slug: true } } } } } },
   requester: { select: { name: true, email: true } },
+  messages: { orderBy: { createdAt: "asc" } },
 } satisfies Prisma.InquiryInclude;
 
 const applicationInclude = {
@@ -129,7 +130,34 @@ export class EngagementService {
       createdAt: r.createdAt.toISOString(),
       listing: { id: r.listing.id, slug: r.listing.slug, title: r.listing.title, categorySlug: r.listing.category.parent?.slug ?? r.listing.category.slug },
       requester: includeRequester ? { name: r.requester.name, email: r.requester.email } : undefined,
+      messages: r.messages.map((m) => ({ id: m.id, fromProvider: m.authorId !== r.requesterId, body: m.body, createdAt: m.createdAt.toISOString() })),
     };
+  }
+
+  /** A follow-up message from either side. Notifies the other side by email (and text, if they opted in). */
+  async addInquiryMessage(user: AuthUser, id: string, body: string): Promise<InquiryDto> {
+    const inquiry = await this.prisma.inquiry.findUnique({ where: { id }, include: inquiryInclude });
+    if (!inquiry) throw notFound("Request");
+    const isOwner = inquiry.listing.ownerId === user.id;
+    const isRequester = inquiry.requesterId === user.id;
+    if (!isOwner && !isRequester) throw notFound("Request");
+    if (inquiry.status === "CLOSED" || inquiry.status === "SPAM") throw badRequest("This request is closed. Send a new request to continue.");
+    const updated = await this.prisma.$transaction(async (tx) => {
+      await tx.inquiryMessage.create({ data: { inquiryId: id, authorId: user.id, body } });
+      return tx.inquiry.update({
+        where: { id },
+        data: isOwner && inquiry.status !== "RESPONDED" ? { status: "RESPONDED", respondedAt: inquiry.respondedAt ?? new Date() } : { updatedAt: new Date() },
+        include: inquiryInclude,
+      });
+    });
+    await this.notifications.notify({
+      userId: isOwner ? inquiry.requesterId : inquiry.listing.ownerId,
+      eventType: isOwner ? "inquiry.message.to_requester" : "inquiry.message.to_provider",
+      title: `New message about “${inquiry.listing.title}”`,
+      body: body.slice(0, 200),
+      payload: { inquiryId: id },
+    });
+    return this.toInquiryDto(updated, isOwner);
   }
 
   // ---------------------------------------------------------------- events

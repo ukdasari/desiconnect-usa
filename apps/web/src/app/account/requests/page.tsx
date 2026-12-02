@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InquiryMessageForm, InquiryThread } from "@/components/inquiry-thread";
 import { redirect } from "next/navigation";
 import type { ApplicationDto, InquiryDto, RegistrationDto } from "@desiconnect/contracts";
 import { cancelRegistration, closeInquiry, withdrawApplication } from "@/app/actions/engagement";
@@ -42,11 +43,9 @@ export default async function RequestsPage() {
                 </div>
                 <p className="mt-1 text-sm text-ink-2">Sent {relativeTime(i.createdAt)}</p>
                 <p className="mt-2 text-sm">{i.message}</p>
-                {i.providerResponse ? (
-                  <div className="mt-3 rounded-xl bg-leaf-soft p-3 text-sm">
-                    <p className="font-semibold">Reply{i.respondedAt ? `, ${relativeTime(i.respondedAt)}` : ""}</p>
-                    <p className="mt-1">{i.providerResponse}</p>
-                  </div>
+                <InquiryThread inquiry={i} viewer="customer" />
+                {i.status !== "CLOSED" && i.status !== "SPAM" ? (
+                  <InquiryMessageForm inquiryId={i.id} placeholder={i.providerResponse || i.messages.length ? "Reply to the business…" : "Add details or ask a follow-up…"} />
                 ) : null}
                 {i.status !== "CLOSED" ? (
                   <form action={closeInquiry} className="mt-3">

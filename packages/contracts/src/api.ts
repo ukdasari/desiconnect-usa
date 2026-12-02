@@ -82,6 +82,8 @@ export interface ProviderSummaryDto {
   businessName: string;
   verification: VerificationStatus;
   languages: string[];
+  /** Customers can book a time online. */
+  bookingEnabled?: boolean;
 }
 
 export interface EventDetailsDto {
@@ -253,6 +255,8 @@ export interface InquiryDto {
   listing: { id: string; slug: string; title: string; categorySlug: string };
   /** Present for the listing owner only. */
   requester?: { name: string | null; email: string };
+  /** Follow-up messages after the first one, oldest first. */
+  messages: { id: string; fromProvider: boolean; body: string; createdAt: string }[];
 }
 
 export interface ApplicationDto {
@@ -382,4 +386,31 @@ export interface SitemapDto {
   listings: { slug: string; updatedAt: string; city: string; state: string; category: string }[];
   providers: { id: string; updatedAt: string }[];
   categories: string[];
+}
+
+export interface AppointmentDto {
+  id: string;
+  status: "REQUESTED" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
+  startsAt: string;
+  endsAt: string | null;
+  notes: string | null;
+  phone: string | null;
+  listing: { id: string; slug: string; title: string } | null;
+  provider: { id: string; businessName: string };
+  /** Present for the business only. */
+  requester?: { name: string | null; email: string };
+  createdAt: string;
+}
+
+/** GET /listings/:id/slots: open booking times, grouped by day (America/Chicago). */
+export interface SlotsDto {
+  timezone: string;
+  slotMinutes: number;
+  days: { date: string; label: string; slots: string[] }[];
+}
+
+export interface BookingSettingsDto {
+  bookingEnabled: boolean;
+  slotMinutes: number;
+  hours: Partial<Record<"mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun", { open: string; close: string } | null>>;
 }

@@ -17,6 +17,7 @@ import { ApiBearerAuth, ApiConsumes, ApiOperation, ApiTags } from "@nestjs/swagg
 import {
   RESUME_MAX_BYTES,
   createInquirySchema,
+  inquiryMessageSchema,
   eventRegistrationSchema,
   jobApplicationSchema,
   updateApplicationSchema,
@@ -47,6 +48,13 @@ export class InquiriesController {
   @ApiZodBody(updateInquirySchema)
   update(@CurrentUser() user: AuthUser, @Param("id", ParseUUIDPipe) id: string, @ZodBody(updateInquirySchema) body: z.infer<typeof updateInquirySchema>) {
     return this.engagement.updateInquiry(user, id, body);
+  }
+
+  @Post("inquiries/:id/messages")
+  @ApiOperation({ summary: "Send a follow-up message on a request (customer or business)" })
+  @ApiZodBody(inquiryMessageSchema)
+  message(@CurrentUser() user: AuthUser, @Param("id", ParseUUIDPipe) id: string, @ZodBody(inquiryMessageSchema) body: z.infer<typeof inquiryMessageSchema>) {
+    return this.engagement.addInquiryMessage(user, id, body.body);
   }
 
   @Get("provider/inquiries")

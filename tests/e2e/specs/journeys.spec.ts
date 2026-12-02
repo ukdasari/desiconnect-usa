@@ -441,3 +441,71 @@ test.describe("search engines, sharing and business stats", () => {
     await expect(page.getByRole("columnheader", { name: "Views (30d)" })).toBeVisible();
   });
 });
+
+test.describe("conversations and bookings", () => {
+  test("a customer and a business message back and forth on a request", async ({ browser, page }) => {
+    await registerNewUser(page, "Chat Customer");
+    await page.goto("/search?q=furnace&anywhere=1");
+    await openFirstResult(page);
+    const stamp = String(Date.now());
+    await page.getByLabel("What do you need?").fill(`Furnace making noise, can you check it? ${stamp}`);
+    await page.getByLabel(/Share my name, email/).check();
+    await page.getByRole("button", { name: "Send request" }).click();
+    await expect(page.getByText(/Request sent/)).toBeVisible();
+
+    const biz = await browser.newPage();
+    await signIn(biz, "provider@1stopdesi.example", undefined, "/provider/inquiries");
+    const card = biz.getByRole("listitem").filter({ hasText: stamp });
+    await card.getByLabel("Reply to the customer").fill("Yes, we can come Thursday at 10am.");
+    await card.getByRole("button", { name: "Save" }).click();
+    await expect(biz.getByRole("listitem").filter({ hasText: stamp }).getByText("Yes, we can come Thursday at 10am.")).toBeVisible();
+
+    await page.goto("/account/requests");
+    const mine = page.getByRole("listitem").filter({ hasText: stamp });
+    await expect(mine.getByText("Yes, we can come Thursday at 10am.")).toBeVisible();
+    await mine.getByLabel("Write a message").fill("Thursday 10am is perfect, thank you!");
+    await mine.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByRole("listitem").filter({ hasText: stamp }).getByText("Thursday 10am is perfect, thank you!")).toBeVisible();
+
+    await biz.reload();
+    await expect(biz.getByRole("listitem").filter({ hasText: stamp }).getByText("Thursday 10am is perfect, thank you!")).toBeVisible();
+    await biz.close();
+  });
+
+  test("a business opens online booking, a customer books a time and the business confirms it", async ({ browser, page }) => {
+    const biz = await browser.newPage();
+    await signIn(biz, "provider@1stopdesi.example", undefined, "/provider/booking");
+    await biz.getByLabel(/Let customers book a time online/).check();
+    for (const day of ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]) {
+      await biz.getByRole("checkbox", { name: day }).check();
+    }
+    await biz.getByRole("button", { name: "Save booking settings" }).click();
+    await expect(biz.getByText(/Customers can now book times/)).toBeVisible();
+
+    await registerNewUser(page, "Booking Customer");
+    await page.goto("/search?q=furnace&anywhere=1");
+    await openFirstResult(page);
+    await expect(page.getByRole("heading", { name: "Book a time" })).toBeVisible();
+    await page.getByRole("tab").nth(1).click();
+    await page.getByRole("button", { name: /^\d{1,2}:\d{2} (AM|PM)$/ }).first().click();
+    const note = `Gas furnace, two floors ${Date.now()}`;
+    await page.getByLabel(/Anything they should know/).fill(note);
+    await page.getByRole("button", { name: /^Request \d/ }).click();
+    await expect(page.getByText(/Booking requested/)).toBeVisible();
+
+    await biz.goto("/provider/appointments");
+    const row = biz.getByRole("listitem").filter({ hasText: note });
+    await row.getByRole("button", { name: "Confirm" }).click();
+    await expect(biz.getByRole("listitem").filter({ hasText: note })).toContainText("Confirmed");
+
+    await page.goto("/account");
+    await expect(page.getByRole("heading", { name: "Your bookings" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Your bookings" }).getByText("Confirmed", { exact: true })).toBeVisible();
+
+    await biz.goto("/provider/booking");
+    await biz.getByLabel(/Let customers book a time online/).uncheck();
+    await biz.getByRole("button", { name: "Save booking settings" }).click();
+    await expect(biz.getByText(/Online booking is off/)).toBeVisible();
+    await biz.close();
+  });
+});

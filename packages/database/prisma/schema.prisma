@@ -394,6 +394,11 @@ model Provider {
   verificationNote String?
   verifiedAt       DateTime?          @db.Timestamptz(3)
   isDemo           Boolean            @default(false)
+  /// Online booking: customers pick a time from bookingHours (America/Chicago).
+  bookingEnabled   Boolean            @default(false)
+  /// { mon: ["09:00","17:00"], tue: [...], ... }; a missing day means closed.
+  bookingHours     Json?
+  slotMinutes      Int                @default(30)
   createdAt        DateTime           @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime           @updatedAt @db.Timestamptz(3)
   deletedAt        DateTime?          @db.Timestamptz(3)
@@ -617,11 +622,14 @@ model Inquiry {
   status           InquiryStatus @default(NEW)
   providerResponse String?
   respondedAt      DateTime?     @db.Timestamptz(3)
+  /// When we asked the requester to review the business (sent once, a few days after the reply).
+  reviewPromptedAt DateTime?     @db.Timestamptz(3)
   createdAt        DateTime      @default(now()) @db.Timestamptz(3)
   updatedAt        DateTime      @updatedAt @db.Timestamptz(3)
 
-  listing   Listing @relation(fields: [listingId], references: [id])
-  requester User    @relation(fields: [requesterId], references: [id])
+  listing   Listing          @relation(fields: [listingId], references: [id])
+  requester User             @relation(fields: [requesterId], references: [id])
+  messages  InquiryMessage[]
 
   @@index([listingId, status])
   @@index([requesterId])
@@ -629,21 +637,26 @@ model Inquiry {
 }
 
 model Appointment {
-  id          String            @id @default(uuid()) @db.Uuid
-  providerId  String            @db.Uuid
-  requesterId String            @db.Uuid
-  listingId   String?           @db.Uuid
-  startsAt    DateTime          @db.Timestamptz(3)
-  endsAt      DateTime?         @db.Timestamptz(3)
-  status      AppointmentStatus @default(REQUESTED)
-  notes       String?
-  createdAt   DateTime          @default(now()) @db.Timestamptz(3)
+  id               String            @id @default(uuid()) @db.Uuid
+  providerId       String            @db.Uuid
+  requesterId      String            @db.Uuid
+  listingId        String?           @db.Uuid
+  startsAt         DateTime          @db.Timestamptz(3)
+  endsAt           DateTime?         @db.Timestamptz(3)
+  status           AppointmentStatus @default(REQUESTED)
+  notes            String?
+  /// Phone number the customer gave for this booking.
+  phone            String?
+  reviewPromptedAt DateTime?         @db.Timestamptz(3)
+  createdAt        DateTime          @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime          @default(now()) @updatedAt @db.Timestamptz(3)
 
   provider  Provider @relation(fields: [providerId], references: [id])
   requester User     @relation(fields: [requesterId], references: [id])
   listing   Listing? @relation(fields: [listingId], references: [id])
 
   @@index([providerId, startsAt])
+  @@index([requesterId, startsAt])
   @@map("appointments")
 }
 
@@ -932,4 +945,18 @@ model ListingStat {
 
   @@id([listingId, day])
   @@map("listing_stats")
+}
+
+/// Back-and-forth messages on a request, after the first message.
+model InquiryMessage {
+  id        String   @id @default(uuid()) @db.Uuid
+  inquiryId String   @db.Uuid
+  authorId  String   @db.Uuid
+  body      String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  inquiry Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+
+  @@index([inquiryId, createdAt])
+  @@map("inquiry_messages")
 }

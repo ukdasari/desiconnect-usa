@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { CalendarDays, Check, Circle, MessageSquareText, Search, Sparkles } from "lucide-react";
-import type { DashboardDto } from "@desiconnect/contracts";
+import { CalendarDays, Check, Circle, Clock, MessageSquareText, Search, Sparkles } from "lucide-react";
+import type { AppointmentDto, DashboardDto } from "@desiconnect/contracts";
+import { setAppointmentStatus } from "@/app/actions/booking";
 import { markNotificationsRead } from "@/app/actions/profile";
 import { AccountNav } from "@/components/account-nav";
 import { Alert, Badge, ButtonLink, Stat } from "@/components/ui";
@@ -31,10 +32,12 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const me = await getMe();
   if (!me) redirect("/login?next=/account");
   const { welcome } = await searchParams;
-  const [dash, notifications] = await Promise.all([
+  const [dash, notifications, appointments] = await Promise.all([
     api<DashboardDto>("/me/dashboard").then((r) => r.data),
     api<Notification[]>("/me/notifications").then((r) => r.data).catch(() => [] as Notification[]),
+    api<AppointmentDto[]>("/me/appointments").then((r) => r.data).catch(() => [] as AppointmentDto[]),
   ]);
+  const bookings = appointments.filter((a) => (a.status === "REQUESTED" || a.status === "CONFIRMED") && new Date(a.startsAt).getTime() > Date.now() - 3_600_000).reverse();
   const unread = notifications.filter((n) => !n.read).length;
   const first = me.name?.split(" ")[0];
   const checklist = [
@@ -95,6 +98,30 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <Stat label="Job applications" value={dash.counts.applications} />
             <Stat label="Saved" value={<Link href="/account/saved" className="hover:underline">{dash.counts.saved}</Link>} />
           </div>
+
+          {bookings.length ? (
+            <section aria-labelledby="bookings-h" className="rounded-3xl border border-line bg-surface p-6">
+              <h2 id="bookings-h" className="flex items-center gap-2 text-xl font-bold"><Clock className="size-5 text-marigold-strong" aria-hidden /> Your bookings</h2>
+              <ul className="mt-3 divide-y divide-line">
+                {bookings.map((a) => (
+                  <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                    <div>
+                      <p className="font-semibold">{a.listing ? <Link href={`/listings/${a.listing.slug}`} className="hover:underline">{a.provider.businessName}</Link> : a.provider.businessName}</p>
+                      <p className="text-sm text-ink-2">{formatDate(a.startsAt, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}{a.listing ? ` · ${a.listing.title}` : ""}</p>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <Badge tone={a.status === "CONFIRMED" ? "leaf" : "marigold"}>{a.status === "CONFIRMED" ? "Confirmed" : "Waiting to confirm"}</Badge>
+                      <form action={setAppointmentStatus}>
+                        <input type="hidden" name="id" value={a.id} />
+                        <input type="hidden" name="status" value="CANCELLED" />
+                        <button className="text-sm font-semibold text-ink-2 underline hover:text-ink">Cancel</button>
+                      </form>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           <section aria-labelledby="upcoming-h" className="rounded-3xl border border-line bg-surface p-6">
             <div className="flex items-center justify-between gap-3">

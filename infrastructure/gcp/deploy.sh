@@ -221,6 +221,16 @@ else
   gc scheduler jobs update http "${ENV_NAME}-alert-digest" "${sched[@]/--headers/--update-headers}" >/dev/null
 fi
 
+say "Daily review requests (10:00 America/Chicago)"
+rsched=(--location "$REGION" --schedule "0 10 * * *" --time-zone America/Chicago
+  --uri "${API_URL}/api/v1/internal/review-prompts" --http-method POST --attempt-deadline 300s
+  --headers "x-internal-key=${INTERNAL_KEY},Content-Type=application/json" --message-body "{}")
+if [[ "${DRY_RUN:-}" == "1" ]] || ! gc scheduler jobs describe "${ENV_NAME}-review-prompts" --location "$REGION" >/dev/null 2>&1; then
+  gc scheduler jobs create http "${ENV_NAME}-review-prompts" "${rsched[@]}" >/dev/null
+else
+  gc scheduler jobs update http "${ENV_NAME}-review-prompts" "${rsched[@]/--headers/--update-headers}" >/dev/null
+fi
+
 if [[ "${DRY_RUN:-}" != "1" ]]; then
   say "Smoke test"
   curl -fsS "${API_URL}/api/v1/health" && echo

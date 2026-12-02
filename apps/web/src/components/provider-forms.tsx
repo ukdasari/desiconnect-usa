@@ -334,6 +334,23 @@ export function ListingForm({ listing, defaultCategory, canPostServices }: { lis
 
 // ---------------------------------------------------------------- leads
 
+/** Status only, once the conversation has started. */
+export function InquiryStatusForm({ inquiryId, currentStatus }: { inquiryId: string; currentStatus: string }) {
+  const [state, action] = useActionState(respondToInquiry, initialState);
+  return (
+    <form action={action} className="mt-4 flex flex-wrap items-end gap-3 border-t border-line pt-4">
+      <input type="hidden" name="inquiryId" value={inquiryId} />
+      <Field label="Status" htmlFor={`status-${inquiryId}`}>
+        <Select id={`status-${inquiryId}`} name="status" defaultValue={currentStatus} className="w-44">
+          {INQUIRY_STATUSES.map((s) => <option key={s} value={s}>{enumText(s)}</option>)}
+        </Select>
+      </Field>
+      <SubmitButton variant="ghost" pendingText="Saving…">Update status</SubmitButton>
+      <FormMessage state={state} />
+    </form>
+  );
+}
+
 export function RespondForm({ inquiryId, currentStatus, existing }: { inquiryId: string; currentStatus: string; existing: string | null }) {
   const [state, action] = useActionState(respondToInquiry, initialState);
   return (

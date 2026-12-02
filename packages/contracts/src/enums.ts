@@ -13,6 +13,12 @@ export type ListingStatus = (typeof LISTING_STATUSES)[number];
 export const VERIFICATION_STATUSES = ["UNVERIFIED", "PENDING", "VERIFIED", "REJECTED"] as const;
 export type VerificationStatus = (typeof VERIFICATION_STATUSES)[number];
 
+export const APPOINTMENT_STATUSES = ["REQUESTED", "CONFIRMED", "CANCELLED", "COMPLETED"] as const;
+export type AppointmentStatus = (typeof APPOINTMENT_STATUSES)[number];
+
+export const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
+export type Weekday = (typeof WEEKDAYS)[number];
+
 export const INQUIRY_STATUSES = ["NEW", "VIEWED", "RESPONDED", "CLOSED", "SPAM"] as const;
 export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
 
