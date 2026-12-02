@@ -12,6 +12,7 @@ import { CATEGORIES } from "@desiconnect/contracts";
 import { DFW_CITIES, DFW_ZIPS, MARKETS, US_METROS, type GeoSeed } from "./geo";
 import { DEMO_EVENTS, DEMO_JOBS, DEMO_PROPERTIES, DEMO_SERVICES } from "./demo";
 import { RESTAURANTS, type RestaurantSeed } from "./restaurants";
+import { DIRECTORY, type DirectorySeed } from "./directory";
 
 const prisma = new PrismaClient();
 
@@ -413,10 +414,85 @@ async function seedRestaurants() {
   console.log(`✓ ${RESTAURANTS.length} DFW Indian and Pakistani restaurants (${created} new, ${updated} updated, ${claimed} claimed by their owners)`);
 }
 
+/** Real DFW temples, Indian grocery stores and community organizations from public listings (see directory.ts). */
+export const DIRECTORY_SOURCE = "import:dfw-directory";
+
+const DIRECTORY_KIND: Record<DirectorySeed["category"], string> = { temples: "temple", grocery: "store", organizations: "organization" };
+
+export function directoryDescription(d: DirectorySeed): string {
+  const kind = DIRECTORY_KIND[d.category];
+  return [
+    `${d.about} ${d.name} is in ${d.city}, Texas.`,
+    `1StopDesi listed this ${kind} from public information. It hasn't claimed or confirmed this listing yet, so check details${d.category === "organizations" ? " and upcoming events" : " and hours"} before you go.`,
+    `Run this ${kind}? Contact 1StopDesi to claim the listing and keep it up to date.`,
+  ].join("\n\n");
+}
+
+function directoryId(d: DirectorySeed): string {
+  const h = createHash("sha1").update(`dfw-directory:${d.category}|${d.name.toLowerCase()}|${d.city.toLowerCase()}|${(d.address ?? "").toLowerCase()}`).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-b${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
+async function seedDirectory() {
+  const owner = await prisma.user.findUnique({ where: { email: DIRECTORY_EMAIL } });
+  if (!owner) throw new Error("Directory user is missing; seedRestaurants runs first");
+  const categories = new Map((await prisma.category.findMany({ where: { slug: { in: [...new Set(DIRECTORY.map((d) => d.category))] } } })).map((c) => [c.slug, c.id]));
+  let created = 0, updated = 0, claimed = 0;
+  const now = Date.now();
+  for (const [i, d] of DIRECTORY.entries()) {
+    const categoryId = categories.get(d.category);
+    if (!categoryId) throw new Error(`Category '${d.category}' is missing; run seedCategories first`);
+    const id = directoryId(d);
+    const existing = await prisma.listing.findUnique({ where: { id }, select: { ownerId: true, locationId: true } });
+    const data = {
+      title: d.name,
+      description: directoryDescription(d),
+      contactPhone: d.phone ?? null,
+      website: d.website ?? null,
+      tags: [...new Set(d.tags ?? [])],
+      source: `${DIRECTORY_SOURCE}:${d.source}`.slice(0, 500),
+    };
+    if (existing && existing.ownerId !== owner.id) {
+      claimed++;
+      continue;
+    }
+    if (existing) {
+      const c = cityCoords(d.city);
+      await prisma.location.update({ where: { id: existing.locationId }, data: { city: d.city, state: c.state, addressLine: d.address ?? null, showExact: !!d.address } });
+      await prisma.listing.update({ where: { id }, data: { ...data, categoryId } });
+      updated++;
+      continue;
+    }
+    const location = await createLocation(d.city, d.name, d.address, !!d.address);
+    await prisma.listing.create({
+      data: {
+        id,
+        slug: listingSlug(d.name, id),
+        ownerId: owner.id,
+        categoryId,
+        kind: "SERVICE",
+        locationId: location.id,
+        languages: [],
+        priceText: null,
+        status: "PUBLISHED",
+        isDemo: false,
+        submittedAt: new Date(now - i * 60_000),
+        publishedAt: new Date(now - i * 60_000),
+        ...data,
+      },
+    });
+    created++;
+  }
+  console.log(`✓ ${DIRECTORY.length} DFW temples, grocery stores and community organizations (${created} new, ${updated} updated, ${claimed} claimed)`);
+}
+
 async function main() {
   await seedCategories();
   await seedGeo();
-  if (process.env.SEED_RESTAURANTS !== "false") await seedRestaurants();
+  if (process.env.SEED_RESTAURANTS !== "false") {
+    await seedRestaurants();
+    await seedDirectory();
+  }
   const demoFlag = process.env.SEED_DEMO;
   const isProd = process.env.NODE_ENV === "production";
   if (demoFlag === "false" || (isProd && demoFlag !== "true")) {
