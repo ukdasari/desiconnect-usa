@@ -24,6 +24,7 @@ Object.assign(process.env, {
   FACEBOOK_APP_SECRET: "fb-secret",
   X_CLIENT_ID: "x-client-id",
   X_CLIENT_SECRET: "x-secret",
+  CONTACT_EMAIL: "team@desiconnect.test",
 });
 
 export {};

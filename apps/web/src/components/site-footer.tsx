@@ -23,6 +23,7 @@ export function SiteFooter() {
             { href: "/provider/listings/new", label: "Post an event, job or rental" },
             { href: "/provider", label: "Provider dashboard" },
             { href: "/ai", label: "Ask Desi AI" },
+            { href: "/contact?topic=partner", label: "Partner with us" },
           ]}
         />
       </div>
@@ -31,6 +32,7 @@ export function SiteFooter() {
           1StopDesi is a directory. It does not provide legal, insurance, medical or tax advice, and it does not guarantee any provider.
           Listings marked Demo are sample data.
           <span className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+            <Link href="/contact" className="hover:text-ink hover:underline">Contact us</Link>
             <Link href="/privacy" className="hover:text-ink hover:underline">Privacy policy</Link>
             <Link href="/terms" className="hover:text-ink hover:underline">Terms of service</Link>
             <Link href="/data-deletion" className="hover:text-ink hover:underline">Delete your data</Link>

@@ -1,11 +1,24 @@
 import { Body, Controller, Get, Headers, HttpCode, Inject, Ip, Post } from "@nestjs/common";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
-import { loginSchema, registerSchema, socialSignInSchema, type AuthConfigDto, type LoginInput, type RegisterInput, type SocialSignInInput } from "@desiconnect/contracts";
+import {
+  emailLinkSchema,
+  emailLinkVerifySchema,
+  loginSchema,
+  registerSchema,
+  socialSignInSchema,
+  type AuthConfigDto,
+  type EmailLinkInput,
+  type EmailLinkVerifyInput,
+  type LoginInput,
+  type RegisterInput,
+  type SocialSignInInput,
+} from "@desiconnect/contracts";
 import { unauthenticated } from "../common/errors";
 import { ApiZodBody, ZodBody } from "../common/zod";
 import { APP_CONFIG, type AppConfig } from "../config/config.module";
 import { AuthService } from "./auth.service";
+import { EmailLinkService } from "./email-link.service";
 import { Public } from "./decorators";
 import { SocialAuthService } from "./social.service";
 
@@ -15,6 +28,7 @@ export class AuthController {
   constructor(
     private readonly auth: AuthService,
     private readonly social_: SocialAuthService,
+    private readonly emailLinks: EmailLinkService,
     @Inject(APP_CONFIG) private readonly env: AppConfig,
   ) {}
 
@@ -35,6 +49,26 @@ export class AuthController {
   @ApiZodBody(loginSchema)
   login(@ZodBody(loginSchema) body: LoginInput) {
     return this.auth.login(body);
+  }
+
+  @Public()
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Post("email-link")
+  @HttpCode(200)
+  @ApiOperation({ summary: "Email a one-time sign-in link (signs in, creates an account, or recovers a forgotten password)" })
+  @ApiZodBody(emailLinkSchema)
+  emailLink(@ZodBody(emailLinkSchema) body: EmailLinkInput) {
+    return this.emailLinks.request(body);
+  }
+
+  @Public()
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @Post("email-link/verify")
+  @HttpCode(200)
+  @ApiOperation({ summary: "Exchange a sign-in link token for a session" })
+  @ApiZodBody(emailLinkVerifySchema)
+  verifyEmailLink(@ZodBody(emailLinkVerifySchema) body: EmailLinkVerifyInput) {
+    return this.emailLinks.verify(body.token);
   }
 
   @Public()

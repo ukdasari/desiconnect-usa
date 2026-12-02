@@ -53,6 +53,8 @@ export class AccountService {
       this.prisma.alert.deleteMany({ where: { userId: user.id } }),
       this.prisma.socialIdentity.deleteMany({ where: { userId: user.id } }),
       this.prisma.userRole.deleteMany({ where: { userId: user.id } }),
+      this.prisma.loginLink.deleteMany({ where: { email: user.email } }),
+      this.prisma.contactMessage.deleteMany({ where: { OR: [{ userId: user.id }, { email: user.email }] } }),
       // files: detach from license records first, then delete the records
       this.prisma.providerCredential.updateMany({ where: { evidenceId: { in: attachments.map((a) => a.id) } }, data: { evidenceId: null } }),
       this.prisma.attachment.deleteMany({ where: { ownerId: user.id } }),
@@ -71,6 +73,8 @@ export class AccountService {
           state: null,
           zipCode: null,
           preferredLanguages: [],
+          smsOptIn: false,
+          smsOptInAt: null,
           deletedAt: now,
         },
       }),

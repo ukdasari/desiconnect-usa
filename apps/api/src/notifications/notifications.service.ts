@@ -4,6 +4,8 @@ import type { Queue } from "bullmq";
 import { APP_CONFIG, type AppConfig } from "../config/config.module";
 import { PrismaService } from "../common/prisma.service";
 import { EmailService } from "./email.service";
+import { emailLayout } from "./email-layout";
+import { SmsService } from "./sms.service";
 
 export const NOTIFICATIONS_QUEUE = "notifications";
 
@@ -34,6 +36,22 @@ export interface NotificationJob {
 /** Alerts follow the user's Notification settings; account notifications always go out. */
 const isAlert = (eventType: string) => eventType.startsWith("alert.");
 
+/** Where the email button takes the reader for each kind of update. */
+const LINKS: Record<string, { path: string; label: string }> = {
+  "inquiry.created": { path: "/provider", label: "Reply to the request" },
+  "inquiry.responded": { path: "/account/requests", label: "Read the reply" },
+  "application.submitted": { path: "/provider", label: "Review the application" },
+  "application.status_changed": { path: "/account", label: "Open your dashboard" },
+  "event.registered": { path: "/account", label: "See your events" },
+  "listing.approved": { path: "/provider", label: "View your listing" },
+  "listing.rejected": { path: "/provider", label: "Edit your listing" },
+  "provider.verified": { path: "/provider", label: "Open your business dashboard" },
+  "provider.rejected": { path: "/provider", label: "Open your business dashboard" },
+  "claim.submitted": { path: "/account", label: "Open your dashboard" },
+  "claim.approved": { path: "/provider", label: "Manage your listing" },
+  "claim.rejected": { path: "/account", label: "Open your dashboard" },
+};
+
 /**
  * Queues notifications through BullMQ (Redis). The worker stores an in-app notification and
  * hands email delivery to the configured transport. With NOTIFICATIONS_INLINE=true (tests,
@@ -47,6 +65,7 @@ export class NotificationsService {
     private readonly prisma: PrismaService,
     @Inject(APP_CONFIG) private readonly config: AppConfig,
     private readonly email: EmailService,
+    private readonly sms: SmsService,
     @Optional() @InjectQueue(NOTIFICATIONS_QUEUE) private readonly queue?: Queue<NotificationJob>,
   ) {}
 
@@ -64,7 +83,7 @@ export class NotificationsService {
 
   /** Called by the worker (or inline). */
   async deliver(job: NotificationJob): Promise<void> {
-    const user = await this.prisma.user.findUnique({ where: { id: job.userId }, select: { email: true, alertEmails: true, alertPush: true, deletedAt: true } });
+    const user = await this.prisma.user.findUnique({ where: { id: job.userId }, select: { email: true, alertEmails: true, alertPush: true, deletedAt: true, phone: true, smsOptIn: true } });
     if (!user || user.deletedAt) return;
     await this.prisma.notification.create({
       data: { userId: job.userId, channel: "IN_APP", eventType: job.eventType, title: job.title, body: job.body, payload: job.payload, status: "SENT", sentAt: new Date() },
@@ -73,12 +92,32 @@ export class NotificationsService {
     if (!alert || user.alertEmails) {
       const unsubscribeUrl = alert ? this.email.unsubscribeUrl(job.userId) : undefined;
       const text = job.email?.text ?? job.body;
+      const link = LINKS[job.eventType];
+      const web = this.config.WEB_URL.replace(/\/$/, "");
+      const html =
+        job.email?.html ??
+        emailLayout({
+          heading: job.title,
+          body: job.body,
+          cta: link ? { label: link.label, url: `${web}${link.path}` } : undefined,
+          footer: alert ? undefined : "You're getting this because of activity on your 1StopDesi account.",
+        });
       await this.email.send({
         to: user.email,
         subject: job.email?.subject ?? job.title,
-        text: unsubscribeUrl ? `${text}\n\n—\nStop these emails: ${unsubscribeUrl}\nManage alerts: ${this.config.WEB_URL.replace(/\/$/, "")}/account/alerts` : text,
-        html: job.email?.html,
+        text: unsubscribeUrl
+          ? `${text}\n\n—\nStop these emails: ${unsubscribeUrl}\nManage alerts: ${web}/account/alerts`
+          : link
+            ? `${text}\n\n${link.label}: ${web}${link.path}`
+            : text,
+        html,
         unsubscribeUrl,
+      });
+    }
+    if (!alert && user.smsOptIn && user.phone) {
+      // Texts are best-effort: a failed text must not resend the email and in-app copy through a retry.
+      await this.sms.send(user.phone, `1StopDesi: ${job.title}. ${job.body} Reply STOP to opt out.`).catch((err: unknown) => {
+        this.logger.warn({ err }, "Text message failed");
       });
     }
     if (!alert || user.alertPush) await this.sendPush(job);

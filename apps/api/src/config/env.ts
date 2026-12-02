@@ -57,6 +57,14 @@ export const envSchema = z
     RESEND_API_KEY: z.string().optional().default(""),
     /** Sender, e.g. "1StopDesi <updates@1stopdesi.com>". The domain must be verified with the provider. */
     EMAIL_FROM: z.string().default("1StopDesi <updates@1stopdesi.example>"),
+    /** "twilio" sends text messages through Twilio; "log" only writes them to the log. */
+    SMS_PROVIDER: z.enum(["log", "twilio"]).default("log"),
+    TWILIO_ACCOUNT_SID: z.string().optional().default(""),
+    TWILIO_AUTH_TOKEN: z.string().optional().default(""),
+    /** Twilio sender: a phone number like +12145550000, or a Messaging Service SID starting with MG. */
+    TWILIO_FROM: z.string().optional().default(""),
+    /** Staff inbox for Contact us messages. Empty = email every admin. */
+    CONTACT_EMAIL: z.string().optional().default(""),
     /** Public website address, used for links in emails (alerts, unsubscribe). */
     WEB_URL: z.string().url().default("http://localhost:3000"),
     /** Process notifications synchronously instead of via BullMQ (tests, or when Redis is absent). */
@@ -93,6 +101,9 @@ export const envSchema = z
     }
     if (env.EMAIL_PROVIDER === "resend" && !env.RESEND_API_KEY) {
       ctx.addIssue({ code: "custom", path: ["RESEND_API_KEY"], message: "RESEND_API_KEY is required when EMAIL_PROVIDER=resend" });
+    }
+    if (env.SMS_PROVIDER === "twilio" && (!env.TWILIO_ACCOUNT_SID || !env.TWILIO_AUTH_TOKEN || !env.TWILIO_FROM)) {
+      ctx.addIssue({ code: "custom", path: ["TWILIO_ACCOUNT_SID"], message: "TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_FROM are required when SMS_PROVIDER=twilio" });
     }
     if (env.AI_PROVIDER === "anthropic" && !env.ANTHROPIC_API_KEY) {
       ctx.addIssue({ code: "custom", path: ["ANTHROPIC_API_KEY"], message: "ANTHROPIC_API_KEY is required when AI_PROVIDER=anthropic" });

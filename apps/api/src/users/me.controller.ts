@@ -1,6 +1,6 @@
 import { Controller, Delete, Get, HttpCode, Param, Patch, Post } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { deleteAccountSchema, registerDeviceSchema, updateProfileSchema, type UpdateProfileInput } from "@desiconnect/contracts";
+import { changePasswordSchema, deleteAccountSchema, registerDeviceSchema, updateProfileSchema, type UpdateProfileInput } from "@desiconnect/contracts";
 import type { z } from "zod";
 import { AuditService } from "../audit/audit.service";
 import { AuthService } from "../auth/auth.service";
@@ -12,6 +12,8 @@ import { EngagementService } from "../engagement/engagement.service";
 import { listingSummaryInclude, toListingSummary } from "../listings/listing.mapper";
 import { ListingsService } from "../listings/listings.service";
 import { AccountService } from "./account.service";
+import { DashboardService } from "./dashboard.service";
+import { badRequest } from "../common/errors";
 
 @ApiTags("me")
 @ApiBearerAuth()
@@ -24,6 +26,7 @@ export class MeController {
     private readonly listings: ListingsService,
     private readonly audit: AuditService,
     private readonly account: AccountService,
+    private readonly dashboardService: DashboardService,
   ) {}
 
   @Delete()
@@ -44,11 +47,40 @@ export class MeController {
   @ApiOperation({ summary: "Update my profile" })
   @ApiZodBody(updateProfileSchema)
   async update(@CurrentUser() user: AuthUser, @ZodBody(updateProfileSchema) body: z.output<typeof updateProfileSchema> & UpdateProfileInput) {
+    const current = await this.prisma.user.findUniqueOrThrow({ where: { id: user.id }, select: { phone: true, smsOptIn: true } });
+    const phone = body.phone ?? current.phone;
+    if (body.smsOptIn && !phone) throw badRequest("Add a mobile number to get text messages", { phone: ["Add a mobile number to get texts"] });
+    const smsChanged = body.smsOptIn !== undefined && body.smsOptIn !== current.smsOptIn;
     await this.prisma.user.update({
       where: { id: user.id },
-      data: { name: body.name, phone: body.phone, city: body.city, state: body.state, zipCode: body.zipCode, preferredLanguages: body.preferredLanguages },
+      data: {
+        name: body.name,
+        phone: body.phone,
+        city: body.city,
+        state: body.state,
+        zipCode: body.zipCode,
+        preferredLanguages: body.preferredLanguages,
+        ...(smsChanged ? { smsOptIn: body.smsOptIn, smsOptInAt: body.smsOptIn ? new Date() : null } : {}),
+        // Keep a record of the text-message consent (TCPA): when, and to which number.
+        ...(smsChanged ? { consents: { create: { type: "SMS", granted: !!body.smsOptIn, context: body.smsOptIn ? `phone:${phone}` : null } } } : {}),
+      },
     });
     return this.auth.me(user.id);
+  }
+
+  @Get("dashboard")
+  @ApiOperation({ summary: "Account overview: counts, upcoming events, latest requests and applications, setup checklist" })
+  dashboard(@CurrentUser() user: AuthUser) {
+    return this.dashboardService.forUser(user.id);
+  }
+
+  @Post("password")
+  @HttpCode(200)
+  @ApiOperation({ summary: "Set a password (link or social accounts) or change it" })
+  @ApiZodBody(changePasswordSchema)
+  async password(@CurrentUser() user: AuthUser, @ZodBody(changePasswordSchema) body: z.output<typeof changePasswordSchema>) {
+    await this.auth.changePassword(user.id, body);
+    return { updated: true };
   }
 
   @Get("inquiries")

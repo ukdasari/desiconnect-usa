@@ -12,6 +12,8 @@ import {
   SORT_OPTIONS,
   TRANSACTION_TYPES,
   WORK_ARRANGEMENTS,
+  CONTACT_TOPICS,
+  type ContactTopic,
 } from "./enums";
 import { LANGUAGES, STATE_CODES } from "./geo";
 
@@ -76,6 +78,46 @@ export const loginSchema = z.object({
 });
 export type LoginInput = z.infer<typeof loginSchema>;
 
+/** Same-site relative path to return to after signing in. */
+const nextPathSchema = z
+  .string()
+  .trim()
+  .max(300)
+  .regex(/^\/(?!\/)/, "Invalid return path")
+  .optional();
+
+/** "Email me a sign-in link". Works for new and existing accounts. */
+export const emailLinkSchema = z.object({
+  email: z.email().transform((v) => v.toLowerCase()),
+  next: nextPathSchema,
+});
+export type EmailLinkInput = z.infer<typeof emailLinkSchema>;
+
+export const emailLinkVerifySchema = z.object({
+  token: z.string().trim().min(20).max(200),
+});
+export type EmailLinkVerifyInput = z.infer<typeof emailLinkVerifySchema>;
+
+/** Set a password (accounts made by email link or social sign-in) or change it. */
+export const changePasswordSchema = z.object({
+  currentPassword: z.string().max(128).optional().transform((v) => (v === "" ? undefined : v)),
+  newPassword: z.string().min(8, "Use at least 8 characters").max(128),
+});
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+
+// ---------- contact us ----------
+
+export const contactMessageSchema = z.object({
+  name: trimmed(2, 80),
+  email: z.email("Enter a valid email").transform((v) => v.toLowerCase()),
+  phone: optionalPhone,
+  topic: z.enum(Object.keys(CONTACT_TOPICS) as [ContactTopic, ...ContactTopic[]], { message: "Choose a topic" }),
+  message: z.string().trim().min(10, "Tell us a little more (at least 10 characters)").max(2000),
+  /** Honeypot: real visitors never fill this hidden field. */
+  website: z.string().max(200).optional(),
+});
+export type ContactMessageInput = z.infer<typeof contactMessageSchema>;
+
 export const updateProfileSchema = z.object({
   name: trimmed(2, 80).optional(),
   phone: optionalPhone,
@@ -83,6 +125,8 @@ export const updateProfileSchema = z.object({
   state: stateCodeSchema.optional(),
   zipCode: optionalZip,
   preferredLanguages: z.array(languageSchema).max(5).optional(),
+  /** Text-message confirmations. Needs a phone number on the profile. */
+  smsOptIn: z.boolean().optional(),
 });
 export type UpdateProfileInput = z.infer<typeof updateProfileSchema>;
 

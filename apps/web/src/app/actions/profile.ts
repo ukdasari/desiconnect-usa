@@ -17,13 +17,28 @@ export async function updateProfile(_prev: ActionState, fd: FormData): Promise<A
         state: str(fd, "state"),
         zipCode: str(fd, "zipCode") ?? "",
         preferredLanguages: list(fd, "preferredLanguages"),
+        smsOptIn: fd.get("smsOptIn") === "on",
       },
     });
   } catch (err) {
     return fromError(err, formValues(fd));
   }
-  revalidatePath("/account");
-  return { ok: true, message: "Profile saved." };
+  revalidatePath("/account", "layout");
+  return { ok: true, message: fd.get("smsOptIn") === "on" ? "Profile saved. We'll text you confirmations and updates." : "Profile saved." };
+}
+
+export async function changePassword(_prev: ActionState, fd: FormData): Promise<ActionState> {
+  const newPassword = typeof fd.get("newPassword") === "string" ? (fd.get("newPassword") as string) : "";
+  if (newPassword !== fd.get("confirmPassword")) {
+    return { ok: false, message: "The two new passwords don't match.", fieldErrors: { confirmPassword: ["Doesn't match"] } };
+  }
+  try {
+    await api("/me/password", { method: "POST", body: { currentPassword: fd.get("currentPassword") ?? "", newPassword } });
+  } catch (err) {
+    return fromError(err);
+  }
+  revalidatePath("/account", "layout");
+  return { ok: true, message: "Password saved. You can now sign in with your email and this password." };
 }
 
 export async function deleteAiHistory(_prev: ActionState): Promise<ActionState> {

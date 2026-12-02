@@ -205,6 +205,33 @@ export interface MeDto {
   roles: Role[];
   providerId: string | null;
   suspended: boolean;
+  /** Text-message confirmations are on (and a phone is saved). */
+  smsOptIn: boolean;
+  /** False for accounts created by email link or social sign-in until they set one. */
+  hasPassword: boolean;
+  createdAt: string;
+}
+
+/** GET /me/dashboard: everything the account overview shows, in one call. */
+export interface DashboardDto {
+  memberNumber: string;
+  memberSince: string;
+  counts: { openRequests: number; upcomingEvents: number; applications: number; saved: number; alerts: number; unread: number };
+  upcoming: { id: string; title: string; slug: string; startsAt: string; venue: string | null; guests: number }[];
+  requests: { id: string; listingTitle: string; listingSlug: string; status: string; updatedAt: string }[];
+  applications: { id: string; jobTitle: string; jobSlug: string; status: string; updatedAt: string }[];
+  /** What still needs doing on the profile, shown as a checklist. */
+  setup: { phone: boolean; location: boolean; sms: boolean; password: boolean; alert: boolean };
+}
+
+export interface ContactMessageDto {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  topic: string;
+  message: string;
+  status: string;
   createdAt: string;
 }
 

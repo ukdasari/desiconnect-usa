@@ -44,6 +44,30 @@ export async function register(_prev: ActionState, fd: FormData): Promise<Action
   redirect(safeNext(str(fd, "next")));
 }
 
+/** "Email me a sign-in link": works for new accounts, existing ones and forgotten passwords. */
+export async function requestEmailLink(_prev: ActionState, fd: FormData): Promise<ActionState> {
+  const email = str(fd, "email") ?? "";
+  const next = str(fd, "next");
+  try {
+    await api("/auth/email-link", { method: "POST", auth: false, body: { email, next: next && safeNext(next) === next ? next : undefined } });
+  } catch (err) {
+    return fromError(err, formValues(fd));
+  }
+  return { ok: true, message: `Check your inbox. We sent a sign-in link to ${email.toLowerCase()}. It works once and expires in 20 minutes.`, values: { email } };
+}
+
+/** The "Continue" button on /auth/email. A click (not the page load) uses the link, so email scanners can't burn it. */
+export async function verifyEmailLink(fd: FormData) {
+  let result: SessionDto & { next: string | null; created: boolean };
+  try {
+    result = (await api<SessionDto & { next: string | null; created: boolean }>("/auth/email-link/verify", { method: "POST", auth: false, body: { token: str(fd, "token") ?? "" } })).data;
+  } catch {
+    redirect("/login?error=link_expired");
+  }
+  await setSession(result.token, result.expiresAt);
+  redirect(result.created ? "/account?welcome=1" : safeNext(result.next ?? undefined));
+}
+
 export async function logout() {
   const jar = await cookies();
   const idToken = jar.get(COOKIES.idToken)?.value;

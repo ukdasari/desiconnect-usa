@@ -85,7 +85,8 @@ export async function SiteHeader() {
                 <p className="truncate font-semibold">{me.name ?? "Your account"}</p>
                 <p className="truncate text-sm text-ink-2">{me.email}</p>
                 <ul className="mt-3 space-y-0.5 text-[0.95rem]">
-                  <MenuLink href="/account">Profile</MenuLink>
+                  <MenuLink href="/account">Dashboard</MenuLink>
+                  <MenuLink href="/account/profile">Profile &amp; security</MenuLink>
                   <MenuLink href="/account/requests">My requests</MenuLink>
                   <MenuLink href="/account/saved">Saved</MenuLink>
                   <MenuLink href="/account/alerts">Alerts</MenuLink>

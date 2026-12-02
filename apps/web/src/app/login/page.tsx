@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { LoginForm } from "@/components/auth-forms";
+import { EmailLinkForm, LoginForm } from "@/components/auth-forms";
 import { OidcSignIn } from "@/components/oidc-sign-in";
 import { SOCIAL_ERRORS, SocialButtons } from "@/components/social-buttons";
 import { Alert } from "@/components/ui";
@@ -14,6 +14,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { next, error, message } = await searchParams;
   const social = (await socialProviders()).map((s) => s.provider);
   const socialError = typeof error === "string" ? (error === "social_refused" ? message : SOCIAL_ERRORS[error]) : undefined;
+  const linkExpired = error === "link_expired";
   if (await getMe()) redirect(next?.startsWith("/") && !next.startsWith("//") ? next : "/account");
   return (
     <div className="container-page grid max-w-5xl gap-10 py-14 md:grid-cols-2">
@@ -28,12 +29,18 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         ) : null}
       </div>
       <div className="space-y-5 rounded-3xl border border-line bg-surface p-6 md:p-8">
+        {linkExpired ? <Alert tone="warning" title="That sign-in link has expired or was already used">Ask for a new one below. Each link works once, for 20 minutes.</Alert> : null}
         {socialError && (AUTH_MODE === "local" || error === "social_unavailable") ? <Alert tone="danger">{socialError}</Alert> : null}
         <SocialButtons providers={social} next={typeof next === "string" ? next : undefined} />
         {AUTH_MODE === "oidc" ? (
           <OidcSignIn next={typeof next === "string" ? next : undefined} error={typeof error === "string" ? error : undefined} />
         ) : (
-          <LoginForm next={typeof next === "string" ? next : undefined} />
+          <>
+            <LoginForm next={typeof next === "string" ? next : undefined} />
+            <div className="border-t border-line pt-5">
+              <EmailLinkForm next={typeof next === "string" ? next : undefined} />
+            </div>
+          </>
         )}
       </div>
     </div>

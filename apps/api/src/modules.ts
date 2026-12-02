@@ -19,6 +19,9 @@ import { ClaimsController } from "./claims/claims.controller";
 import { ClaimsService } from "./claims/claims.service";
 import { AccountService } from "./users/account.service";
 import { MeController } from "./users/me.controller";
+import { DashboardService } from "./users/dashboard.service";
+import { ContactController } from "./contact/contact.controller";
+import { ContactService } from "./contact/contact.service";
 
 @Module({ controllers: [ListingsController], providers: [ListingsService], exports: [ListingsService] })
 export class ListingsModule {}
@@ -30,7 +33,7 @@ export class ListingsModule {}
 })
 export class EngagementModule {}
 
-@Module({ imports: [ListingsModule, EngagementModule], controllers: [MeController], providers: [AccountService] })
+@Module({ imports: [ListingsModule, EngagementModule], controllers: [MeController], providers: [AccountService, DashboardService] })
 export class UsersModule {}
 
 @Module({ imports: [ListingsModule], controllers: [ProvidersController], providers: [ProvidersService] })
@@ -42,5 +45,8 @@ export class ClaimsModule {}
 @Module({ controllers: [AlertsController], providers: [AlertsService], exports: [AlertsService] })
 export class AlertsModule {}
 
-@Module({ imports: [ClaimsModule, AlertsModule], controllers: [AdminController, ReportsController], providers: [AdminService] })
+@Module({ controllers: [ContactController], providers: [ContactService], exports: [ContactService] })
+export class ContactModule {}
+
+@Module({ imports: [ClaimsModule, AlertsModule, ContactModule], controllers: [AdminController, ReportsController], providers: [AdminService] })
 export class AdminModule {}

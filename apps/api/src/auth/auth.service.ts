@@ -9,7 +9,11 @@ import { conflict, forbidden, unauthenticated } from "../common/errors";
 import type { AuthUser } from "./auth.types";
 import { TokenService, type VerifiedClaims } from "./token.service";
 
-const userInclude = { roles: true, providers: { where: { deletedAt: null }, select: { id: true } } } as const;
+const userInclude = {
+  roles: true,
+  providers: { where: { deletedAt: null }, select: { id: true } },
+  localCredential: { select: { userId: true } },
+} as const;
 
 @Injectable()
 export class AuthService {
@@ -179,6 +183,45 @@ export class AuthService {
     });
   }
 
+  /** New account from an email sign-in link: the link proved they own the address; no password yet. */
+  async createEmailLinkUser(email: string) {
+    const id = randomUUID();
+    const user = await this.prisma.user.create({
+      data: {
+        id,
+        authSubject: `local:${id}`,
+        email,
+        roles: { create: this.initialRoles(email).map((role) => ({ role })) },
+        consents: { create: [{ type: "TERMS", granted: true }, { type: "PRIVACY", granted: true }] },
+      },
+    });
+    await this.audit.log({ actorId: user.id, action: "user.register", resourceType: "user", resourceId: user.id, metadata: { via: "email_link" } });
+    return user;
+  }
+
+  /**
+   * Set a first password, or change it. Changing needs the current password, unless they signed in with an
+   * email link in the last 15 minutes (that is the "forgot password" path: the link proved they own the email).
+   */
+  async changePassword(userId: string, input: { currentPassword?: string; newPassword: string }): Promise<void> {
+    if (this.tokens.mode !== "local") throw forbidden("Passwords are managed by the identity provider");
+    const cred = await this.prisma.localCredential.findUnique({ where: { userId } });
+    if (cred) {
+      if (input.currentPassword) {
+        if (!(await bcrypt.compare(input.currentPassword, cred.passwordHash))) throw unauthenticated("Your current password is incorrect");
+      } else {
+        const user = await this.prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { email: true } });
+        const recentLink = await this.prisma.loginLink.findFirst({
+          where: { email: user.email, usedAt: { gte: new Date(Date.now() - 15 * 60_000) } },
+        });
+        if (!recentLink) throw unauthenticated("Enter your current password, or sign in with an email link first if you've forgotten it");
+      }
+    }
+    const passwordHash = await bcrypt.hash(input.newPassword, 12);
+    await this.prisma.localCredential.upsert({ where: { userId }, create: { userId, passwordHash }, update: { passwordHash } });
+    await this.audit.log({ actorId: userId, action: cred ? "user.password_changed" : "user.password_set", resourceType: "user", resourceId: userId });
+  }
+
   private async session(user: { id: string; email: string }): Promise<SessionDto> {
     const { token, expiresAt } = await this.tokens.signLocal(user.id, user.email);
     return { token, expiresAt: expiresAt.toISOString(), user: await this.me(user.id) };
@@ -198,6 +241,8 @@ export class AuthService {
       roles: [...new Set(u.roles.map((r) => r.role as Role))],
       providerId: u.providers[0]?.id ?? null,
       suspended: u.status === "SUSPENDED",
+      smsOptIn: u.smsOptIn && !!u.phone,
+      hasPassword: !!u.localCredential,
       createdAt: u.createdAt.toISOString(),
     };
   }

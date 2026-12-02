@@ -192,7 +192,7 @@ test.describe("organizer → moderation → publish", () => {
 test.describe("account deletion", () => {
   test("a member deletes their account from the account page", async ({ page }) => {
     const email = await registerNewUser(page, "Short Stay");
-    await page.goto("/account#delete-account");
+    await page.goto("/account/profile#delete-account");
     const button = page.getByRole("button", { name: "Delete my account" });
     await page.getByLabel("Type DELETE to confirm").fill("delete");
     await button.click();
@@ -325,5 +325,85 @@ test.describe("service sections", () => {
     }
     await page.goto("/realtors?area=home-buying");
     await expect(page.getByText(/First-time home buyers/)).toBeVisible();
+  });
+});
+
+test.describe("account dashboard, texts and contact", () => {
+  test("a new member sees the dashboard, turns on text confirmations and works through the checklist", async ({ page }) => {
+    await registerNewUser(page, "Dash Board");
+    await expect(page.getByTestId("member-number")).toHaveText(/^1SD-\d{2}-[0-9A-F]{6}$/);
+    await expect(page.getByRole("heading", { name: "Finish setting up" })).toBeVisible();
+    await expect(page.getByText(/1 of 5 done/)).toBeVisible(); // name only
+
+    await page.getByRole("link", { name: "Turn on text confirmations" }).click();
+    await expect(page).toHaveURL(/\/account\/profile/);
+    await page.getByLabel(/Text me confirmations and updates/).check();
+    await page.getByRole("button", { name: "Save profile" }).click();
+    await expect(page.getByText("Add a mobile number to get texts")).toBeVisible();
+    await page.getByLabel("Mobile phone").fill("(214) 555-0177");
+    await page.getByLabel(/Text me confirmations and updates/).check();
+    await page.getByRole("button", { name: "Save profile" }).click();
+    await expect(page.getByText(/We'll text you confirmations/)).toBeVisible();
+
+    await page.goto("/account");
+    await expect(page.getByText(/3 of 5 done/)).toBeVisible();
+    await expect(page.getByText("Add a mobile number", { exact: true })).toHaveClass(/line-through/);
+  });
+
+  test("a member changes their password from Profile & security", async ({ page }) => {
+    const email = await registerNewUser(page, "Pass Word");
+    await page.goto("/account/profile#password");
+    await page.getByLabel("Current password").fill("not-my-password");
+    await page.getByLabel("New password").fill("a-brand-new-one-9");
+    await page.getByLabel("Type it again").fill("a-brand-new-one-9");
+    await page.getByRole("button", { name: "Change password" }).click();
+    await expect(page.getByText("Your current password is incorrect")).toBeVisible();
+    await page.getByLabel("Current password").fill("correct-horse-battery");
+    await page.getByLabel("New password").fill("a-brand-new-one-9");
+    await page.getByLabel("Type it again").fill("a-brand-new-one-9");
+    await page.getByRole("button", { name: "Change password" }).click();
+    await expect(page.getByText(/Password saved/)).toBeVisible();
+    await page.context().clearCookies();
+    await signIn(page, email, "a-brand-new-one-9");
+    await expect(page).toHaveURL(/\/account/);
+  });
+
+  test("anyone can ask for an email sign-in link, and a used or fake link explains what to do", async ({ page }) => {
+    await page.goto("/login");
+    await page.getByRole("link", { name: "Email me a sign-in link" }).click();
+    await page.getByLabel("Send the link to").fill(`link-${Date.now()}@test.example`);
+    await page.getByRole("button", { name: "Email me a sign-in link" }).click();
+    await expect(page.getByText(/Check your inbox. We sent a sign-in link to link-/)).toBeVisible();
+
+    await page.goto(`/auth/email?token=${"x".repeat(43)}`);
+    await page.getByRole("button", { name: "Continue" }).click();
+    await expect(page).toHaveURL(/\/login\?error=link_expired/);
+    await expect(page.getByText("That sign-in link has expired or was already used")).toBeVisible();
+  });
+
+  test("a visitor sends a Contact us message and an admin resolves it", async ({ browser, page }) => {
+    await page.goto("/");
+    await page.getByRole("contentinfo").getByRole("link", { name: "Contact us" }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible();
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText("Check the highlighted fields and try again.")).toBeVisible();
+
+    const stamp = Date.now();
+    await page.getByLabel("Your name").fill("Kavya Reddy");
+    await page.getByLabel("Email").fill(`kavya-${stamp}@test.example`);
+    await page.getByLabel("What's it about?").selectOption("listing");
+    await page.getByLabel("Message").fill(`Please add our Telugu dance school in Frisco (${stamp}).`);
+    await page.getByRole("button", { name: "Send message" }).click();
+    await expect(page.getByText(/Your reference is C-[0-9A-F]{8}/)).toBeVisible();
+
+    const admin = await browser.newPage();
+    await signIn(admin, "admin@1stopdesi.example", undefined, "/admin/messages");
+    const item = admin.getByRole("listitem").filter({ hasText: String(stamp) });
+    await expect(item).toContainText("Add or fix a business listing");
+    await item.getByRole("button", { name: "Mark resolved" }).click();
+    await expect(admin.getByRole("listitem").filter({ hasText: String(stamp) })).toHaveCount(0);
+    await admin.goto("/admin/messages?status=RESOLVED");
+    await expect(admin.getByRole("listitem").filter({ hasText: String(stamp) })).toContainText("Resolved");
+    await admin.close();
   });
 });

@@ -58,6 +58,16 @@ export type ReportStatus = (typeof REPORT_STATUSES)[number];
 export const CONTACT_METHODS = ["EMAIL", "PHONE", "EITHER"] as const;
 export type ContactMethod = (typeof CONTACT_METHODS)[number];
 
+/** Contact us form topics, with the labels shown to visitors. */
+export const CONTACT_TOPICS = {
+  general: "General question",
+  listing: "Add or fix a business listing",
+  partner: "Partnerships & advertising",
+  problem: "Report a problem",
+  other: "Something else",
+} as const;
+export type ContactTopic = keyof typeof CONTACT_TOPICS;
+
 export const SORT_OPTIONS = ["relevance", "newest", "distance", "price_asc", "price_desc", "start_date"] as const;
 export type SortOption = (typeof SORT_OPTIONS)[number];
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { RegisterForm } from "@/components/auth-forms";
+import { EmailLinkForm, RegisterForm } from "@/components/auth-forms";
 import { OidcSignIn } from "@/components/oidc-sign-in";
 import { SOCIAL_ERRORS, SocialButtons } from "@/components/social-buttons";
 import { Alert } from "@/components/ui";
@@ -32,7 +32,12 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
         {AUTH_MODE === "oidc" ? (
           <OidcSignIn next={typeof next === "string" ? next : undefined} error={typeof error === "string" ? error : undefined} signup />
         ) : (
-          <RegisterForm next={typeof next === "string" ? next : undefined} />
+          <>
+            <RegisterForm next={typeof next === "string" ? next : undefined} />
+            <div className="border-t border-line pt-5">
+              <EmailLinkForm next={typeof next === "string" ? next : undefined} title="Or skip the password" intro="We'll email you a link that creates your free account and signs you in. You can add a password later." />
+            </div>
+          </>
         )}
       </div>
     </div>

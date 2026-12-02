@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { login, register } from "@/app/actions/auth";
+import { login, register, requestEmailLink } from "@/app/actions/auth";
 import { initialState } from "@/lib/action-state-client";
 import { FormMessage, SubmitButton } from "./forms";
 import { Checkbox, Field, Input } from "./ui";
@@ -20,6 +20,9 @@ export function LoginForm({ next }: { next?: string }) {
         <Input id="login-password" name="password" type="password" autoComplete="current-password" required />
       </Field>
       <SubmitButton pendingText="Signing in…" className="w-full">Sign in</SubmitButton>
+      <p className="text-center text-sm text-ink-2">
+        Forgot your password? <a href="#email-link" className="font-semibold text-ink underline">Email me a sign-in link</a>
+      </p>
       <p className="text-center text-sm text-ink-2">
         New here? <Link href={`/register${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-ink underline">Create an account</Link>
       </p>
@@ -48,5 +51,28 @@ export function RegisterForm({ next }: { next?: string }) {
         Already have an account? <Link href={`/login${next ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-ink underline">Sign in</Link>
       </p>
     </form>
+  );
+}
+
+/** Passwordless sign-in. Also the way back in after a forgotten password, and a quick way to create an account. */
+export function EmailLinkForm({ next, title = "Sign in with an email link", intro }: { next?: string; title?: string; intro?: string }) {
+  const [state, action] = useActionState(requestEmailLink, initialState);
+  return (
+    <section id="email-link" className="space-y-4">
+      <div>
+        <h2 id="email-link-h" className="font-display text-lg font-semibold">{title}</h2>
+        <p className="mt-1 text-sm text-ink-2">{intro ?? "No password needed. We'll email you a link that signs you in, or creates your free account if you're new."}</p>
+      </div>
+      <FormMessage state={state} />
+      {state.ok ? null : (
+        <form action={action} className="space-y-4">
+          <input type="hidden" name="next" value={next ?? ""} />
+          <Field label="Send the link to" htmlFor="link-email" error={state.fieldErrors?.email}>
+            <Input id="link-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required defaultValue={state.values?.email} />
+          </Field>
+          <SubmitButton variant="secondary" pendingText="Sending…" className="w-full">Email me a sign-in link</SubmitButton>
+        </form>
+      )}
+    </section>
   );
 }
