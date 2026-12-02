@@ -50,7 +50,7 @@ export async function SiteHeader() {
           </Link>
         </nav>
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
           <details className="group relative">
             <summary className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-sm font-medium sm:px-3 [&::-webkit-details-marker]:hidden">
               <MapPin className="size-4 text-marigold-strong" aria-hidden />

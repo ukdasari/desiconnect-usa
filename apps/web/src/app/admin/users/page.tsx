@@ -42,7 +42,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                       <input type="hidden" name="id" value={u.id} />
                       <input type="hidden" name="suspended" value={u.status === "SUSPENDED" ? "false" : "true"} />
                       <Badge tone={u.status === "SUSPENDED" ? "kumkum" : "leaf"}>{enumText(u.status)}</Badge>
-                      <button className="text-sm font-semibold underline">{u.status === "SUSPENDED" ? "Reinstate" : "Suspend"}</button>
+                      <button className="min-h-9 rounded-full border border-line px-3 text-sm font-semibold hover:border-ink-2">{u.status === "SUSPENDED" ? "Reinstate" : "Suspend"}</button>
                     </form>
                   )}
                 </td>

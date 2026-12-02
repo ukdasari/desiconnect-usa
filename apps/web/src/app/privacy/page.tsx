@@ -43,7 +43,7 @@ export default function PrivacyPage() {
 
       <h2>Your choices</h2>
       <ul>
-        <li>Edit your details on your <Link href="/account">account page</Link>.</li>
+        <li>Edit your details on your <Link href="/account/profile">Profile &amp; security page</Link>.</li>
         <li>Turn alert emails and phone notifications on or off on the <Link href="/account/alerts">Alerts page</Link>. Every alert email has an unsubscribe link.</li>
         <li>Delete your Desi AI history from your account page.</li>
         <li>Delete your account at any time. See <Link href="/data-deletion">how to delete your data</Link>.</li>

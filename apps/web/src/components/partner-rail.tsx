@@ -7,7 +7,7 @@ import { imageSrc, PARTNERS, PARTNERS_HEADING, type Partner } from "@/lib/partne
 import { cn } from "@/lib/cn";
 
 // Not shown in account, business, admin and sign-in areas.
-const HIDDEN = [/^\/account(\/|$)/, /^\/provider(\/|$)/, /^\/admin(\/|$)/, /^\/login$/, /^\/register$/, /^\/auth(\/|$)/];
+const HIDDEN = [/^\/account(\/|$)/, /^\/provider(\/|$)/, /^\/admin(\/|$)/, /^\/login$/, /^\/register$/, /^\/auth(\/|$)/, /^\/listings\/[^/]+\/(apply|claim)$/, /^\/goodbye$/, /^\/unsubscribe$/];
 
 function Tile({ p, compact }: { p: Partner; compact?: boolean }) {
   const body = p.logo ? (

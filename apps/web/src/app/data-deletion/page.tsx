@@ -13,7 +13,7 @@ export default function DataDeletionPage() {
 
       <h2>On the website</h2>
       <ul>
-        <li>Sign in and open your <Link href="/account#delete-account">account page</Link>.</li>
+        <li>Sign in and open your <Link href="/account/profile#delete-account">Profile &amp; security page</Link>.</li>
         <li>Scroll to <strong>Delete your account</strong>, type DELETE to confirm, and select <strong>Delete my account</strong>.</li>
       </ul>
 

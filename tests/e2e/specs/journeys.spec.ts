@@ -96,6 +96,7 @@ test.describe("accounts and actions", () => {
     await page.goto("/search?category=catering&anywhere=1");
     await openFirstResult(page);
     await page.getByRole("button", { name: "Send request" }).click(); // blocked: consent + message missing
+    await expect(page.getByText("Use at least 10 characters")).toBeVisible(); // plain-English message, not Zod's
     await page.getByLabel("What do you need?").fill("Catering for 200 guests on Saturday, vegetarian menu please.");
     await page.getByRole("button", { name: "Send request" }).click();
     await expect(page.getByText(/You must agree to share|Check the highlighted fields/).first()).toBeVisible();

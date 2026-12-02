@@ -20,7 +20,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ slug: st
   return (
     <div className="container-page max-w-3xl py-10">
       <Link href={`/listings/${listing.slug}`} className="text-sm text-ink-2 hover:underline">Back to the job</Link>
-      <h1 className="mt-3 text-3xl font-bold">Apply: {listing.title}</h1>
+      <h1 className="mt-3 text-3xl font-bold md:text-4xl">Apply: {listing.title}</h1>
       <p className="mt-2 text-ink-2">
         {listing.job.company}, {listing.job.workArrangement === "REMOTE" ? "remote" : `${listing.location.city}, ${listing.location.state}`},{" "}
         {enumText(listing.job.employmentType).toLowerCase()}

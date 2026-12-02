@@ -196,10 +196,10 @@ export async function SearchView({ path, searchParams, fixed = {}, layout = "row
           <Alert tone="danger" title="Search isn't available right now">{error.message}</Alert>
         ) : (
           <>
-            <p className="text-sm text-ink-2">
+            <h2 className="text-sm font-normal text-ink-2">
               <span className="font-semibold text-ink">{meta.total.toLocaleString("en-US")} {meta.total === 1 ? "result" : "results"}</span>
               {meta.locationNote ? ` ${meta.locationNote.charAt(0).toLowerCase()}${meta.locationNote.slice(1)}` : " across the USA"}
-            </p>
+            </h2>
             {results.length ? (
               layout === "cards" ? (
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">

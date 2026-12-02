@@ -25,7 +25,7 @@ export default async function ClaimPage({ params }: { params: Promise<{ slug: st
   return (
     <div className="container-page max-w-3xl py-10">
       <Link href={`/listings/${listing.slug}`} className="text-sm text-ink-2 hover:underline">Back to the listing</Link>
-      <h1 className="mt-3 text-3xl font-bold">Claim {listing.title}</h1>
+      <h1 className="mt-3 text-3xl font-bold md:text-4xl">Claim {listing.title}</h1>
       <p className="mt-2 text-ink-2">
         Once confirmed, the listing moves to your business profile. You can update its details, and customers can send you requests through 1StopDesi.
       </p>

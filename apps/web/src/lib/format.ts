@@ -47,7 +47,10 @@ export function placeLabel(loc: { city: string; state: string }) {
   return `${loc.city}, ${loc.state}`;
 }
 
+const ENUM_LABELS: Record<string, string> = { ONSITE: "On-site" };
+
 export function enumText(value: string) {
+  if (ENUM_LABELS[value]) return ENUM_LABELS[value];
   const s = value.toLowerCase().replace(/_/g, " ");
   return s.charAt(0).toUpperCase() + s.slice(1);
 }

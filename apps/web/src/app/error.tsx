@@ -6,7 +6,7 @@ import { Button } from "@/components/ui";
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <div className="container-page max-w-2xl py-24 text-center">
-      <h1 className="text-4xl font-bold">This page didn&rsquo;t load</h1>
+      <h1 className="text-3xl font-bold md:text-4xl">This page didn&rsquo;t load</h1>
       <p className="mt-3 text-ink-2">
         1StopDesi couldn&rsquo;t complete the request. Try again; if it keeps happening, the service may be down for a moment.
       </p>

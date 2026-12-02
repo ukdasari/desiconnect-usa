@@ -76,23 +76,24 @@ export function ListingRow({ listing, back, signedIn }: { listing: ListingSummar
           ) : null}
           {l.languages.length ? <Meta icon={Languages}>{l.languages.slice(0, 4).join(", ")}</Meta> : null}
         </div>
+        <Price listing={l} className="mt-2 text-left sm:hidden" />
       </div>
       <div className="relative z-10 flex shrink-0 flex-col items-end justify-between gap-2">
         <FavoriteButton listing={l} back={back} signedIn={signedIn} />
-        <Price listing={l} />
+        <Price listing={l} className="hidden text-right sm:block" />
       </div>
     </article>
   );
 }
 
-function Price({ listing: l }: { listing: ListingSummaryDto }) {
+function Price({ listing: l, className }: { listing: ListingSummaryDto; className?: string }) {
   const text = l.property
     ? `${money(l.property.price)}${l.property.transactionType === "SALE" ? "" : "/mo"}`
     : l.job
       ? salary(l.job)
       : l.priceText;
   if (!text) return null;
-  return <p className="max-w-40 text-right text-sm font-semibold">{text}</p>;
+  return <p className={cn("text-sm font-semibold sm:max-w-40", className)}>{text}</p>;
 }
 
 export function DateBlock({ iso, className }: { iso: string; className?: string }) {

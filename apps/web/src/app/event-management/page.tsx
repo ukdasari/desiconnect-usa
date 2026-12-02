@@ -8,7 +8,7 @@ const CONFIG: ProSectionConfig = {
   path: "/event-management",
   title: "Event Management",
   icon: PartyPopper,
-  blurb: "Everyone who makes a wedding, sangeet, pooja or birthday happen: planners, decorators, caterers, DJs, photographers, mehndi artists, venues and priests.",
+  blurb: "Everyone who makes a wedding, sangeet, puja or birthday happen: planners, decorators, caterers, DJs, photographers, mehndi artists, venues and priests.",
   countNoun: "event vendors listed",
   areaHeading: "What does your event need?",
   areaLabel: "Event service",
@@ -31,7 +31,7 @@ const CONFIG: ProSectionConfig = {
     { key: "mehndi", label: "Mehndi artists", category: "mehndi", hint: "Bridal, party henna", icon: Hand, tone: TONES.leaf },
     { key: "bridal-makeup", label: "Bridal makeup", category: "bridal-makeup", hint: "Makeup, hair, draping", icon: Sparkles, tone: TONES.kumkum },
     { key: "venues", label: "Venues", category: "venues", hint: "Banquet halls, outdoor", icon: Landmark, tone: TONES.peacock },
-    { key: "priests", label: "Priests & pandits", category: "priests", hint: "Pooja, weddings, havan", icon: Flame, tone: TONES.haldi },
+    { key: "priests", label: "Priests & pandits", category: "priests", hint: "Pujas, weddings, havan", icon: Flame, tone: TONES.haldi },
   ],
 };
 

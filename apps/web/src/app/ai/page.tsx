@@ -9,7 +9,7 @@ export default async function AiPage({ searchParams }: { searchParams: Promise<{
   const [{ q }, me] = await Promise.all([searchParams, getMe()]);
   return (
     <div className="container-page grid gap-10 py-10 lg:grid-cols-[1fr_20rem]">
-      <div>
+      <div className="min-w-0">
         <h1 className="text-3xl font-bold md:text-4xl">Ask Desi AI</h1>
         <p className="prose-measure mt-2 text-ink-2">
           Describe what you&rsquo;re looking for, including language and neighborhood. Desi AI searches 1StopDesi listings and shows you the matches.
@@ -33,7 +33,7 @@ export default async function AiPage({ searchParams }: { searchParams: Promise<{
           <h2 className="font-semibold">Your history</h2>
           <p className="mt-2 text-ink-2">
             {me ? (
-              <>Conversations are saved to your account so you can continue them. <Link href="/account#privacy" className="font-semibold text-ink underline">Delete your history</Link> any time.</>
+              <>Conversations are saved to your account so you can continue them. <Link href="/account/profile#privacy" className="font-semibold text-ink underline">Delete your history</Link> any time.</>
             ) : (
               <>You&rsquo;re not signed in, so nothing is saved.</>
             )}

@@ -18,6 +18,7 @@ export default async function SavedPage() {
       <PageHeader title="Saved" description="Listings you've saved. Tap the heart on any listing to add or remove it." />
       <AccountNav current="/account/saved" />
       <div className="mt-6">
+        <h2 className="sr-only">Saved listings</h2>
         {saved.length ? (
           saved.map((l) => <ListingRow key={l.id} listing={l} back="/account/saved" signedIn />)
         ) : (

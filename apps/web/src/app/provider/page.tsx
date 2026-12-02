@@ -62,11 +62,11 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
       </div>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_22rem]">
-        <section aria-labelledby="listings-h">
+        <section aria-labelledby="listings-h" className="min-w-0">
           <h2 id="listings-h" className="text-xl font-bold">Listings</h2>
           {listings.length ? (
             <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-surface">
-              <table className="w-full text-left text-sm">
+              <table className="w-full min-w-[34rem] text-left text-sm">
                 <thead className="border-b border-line text-ink-2">
                   <tr><th className="px-4 py-3 font-semibold">Listing</th><th className="px-4 py-3 font-semibold">Status</th><th className="px-4 py-3 font-semibold">Requests</th><th className="px-4 py-3"><span className="sr-only">Actions</span></th></tr>
                 </thead>
