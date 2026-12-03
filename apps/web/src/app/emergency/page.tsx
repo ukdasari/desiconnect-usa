@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone } from "lucide-react";
+import { getMarket } from "@/lib/market";
 
 export const metadata: Metadata = {
   title: "Emergency and help lines",
@@ -17,7 +18,20 @@ const LINES = [
   { number: "211", label: "Local community help", body: "Food, housing, utility bills and other local services. Available in most of the USA.", tel: "211" },
 ];
 
-export default function EmergencyPage() {
+const CONSULATES: Record<string, { title: string; body: string }> = {
+  TX: {
+    title: "Indian consular services in Texas",
+    body: "The Consulate General of India in Houston serves Texas and several nearby states for passports, visas, OCI cards and emergency help for Indian citizens.",
+  },
+  NJ: {
+    title: "Indian consular services in New Jersey",
+    body: "The Consulate General of India in New York serves New Jersey, New York and several nearby states for passports, visas, OCI cards and emergency help for Indian citizens.",
+  },
+};
+
+export default async function EmergencyPage() {
+  const market = await getMarket();
+  const consulate = CONSULATES[market.state] ?? CONSULATES.TX!;
   return (
     <div className="container-page py-10">
       <div className="rounded-3xl bg-kumkum p-6 text-white md:p-10">
@@ -45,10 +59,9 @@ export default function EmergencyPage() {
 
       <div className="mt-12 grid gap-6 md:grid-cols-2">
         <section className="rounded-3xl border border-line p-6">
-          <h2 className="text-xl font-bold">Indian consular services in Texas</h2>
+          <h2 className="text-xl font-bold">{consulate.title}</h2>
           <p className="mt-2 text-ink-2">
-            The Consulate General of India in Houston serves Texas and several nearby states for passports, visas, OCI cards and emergency help
-            for Indian citizens. Check the consulate&rsquo;s official website for current hours and emergency contact numbers before you go.
+            {consulate.body} Check the consulate&rsquo;s official website for current hours and emergency contact numbers before you go.
           </p>
         </section>
         <section className="rounded-3xl border border-line p-6">

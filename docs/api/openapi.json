@@ -2305,7 +2305,17 @@
     "/api/v1/categories": {
       "get": {
         "operationId": "CategoriesController_list",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "market",
+            "required": false,
+            "in": "query",
+            "description": "Count only listings in this market (e.g. dfw, nj)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -5873,7 +5883,7 @@
             "bearer": []
           }
         ],
-        "summary": "Turn online booking on or off and set weekly hours (America/Chicago)",
+        "summary": "Turn online booking on or off and set weekly hours (in the business's local time zone)",
         "tags": [
           "booking"
         ]

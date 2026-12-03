@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronDown, MapPin, Menu, Sparkles, UserRound } from "lucide-react";
-import { MARKETS, PILOT_MARKET } from "@desiconnect/contracts";
+import { LIVE_MARKETS, MARKETS } from "@desiconnect/contracts";
 import { logout, setLocation } from "@/app/actions/auth";
 import { getLocation, getMe } from "@/lib/session";
 import { getT, LANGS, type MessageKey } from "@/lib/i18n";
@@ -66,12 +66,17 @@ export async function SiteHeader() {
             </summary>
             <form action={setLocation} className={popover}>
               <p className="font-semibold">Where should we look?</p>
-              <p className="mt-0.5 text-sm text-ink-2">Live in {PILOT_MARKET.name}, with Houston, Austin and San Antonio coming. Any US city works for search.</p>
+              <p className="mt-0.5 text-sm text-ink-2">Live in {LIVE_MARKETS.map((m) => m.name).join(" and ")}, with more cities coming. Any US city works for search.</p>
+              <p className="mt-2 flex flex-wrap gap-1.5 text-sm">
+                {LIVE_MARKETS.map((m) => (
+                  <Link key={m.slug} href={`/${m.path}`} prefetch={false} className="rounded-full border border-line px-3 py-1 font-semibold hover:border-ink-2">{m.name}</Link>
+                ))}
+              </p>
               <label htmlFor="loc-place" className="mt-3 block text-sm font-medium">City</label>
               <select id="loc-place" name="place" defaultValue={loc.city && loc.state ? `${loc.city}|${loc.state}` : ""} className="mt-1 h-10 w-full rounded-xl border border-line bg-surface px-3">
                 <option value="">Choose a city</option>
                 {MARKETS.map((m) => (
-                  <optgroup key={m.slug} label={m.name}>
+                  <optgroup key={m.slug} label={m.live ? m.name : `${m.name} (coming soon)`}>
                     {m.cities.map((c) => <option key={c} value={`${c}|${m.state}`}>{c}, {m.state}</option>)}
                   </optgroup>
                 ))}

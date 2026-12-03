@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import type { ListingDetailDto, ProviderDto } from "@desiconnect/contracts";
+import { timeZoneForState, type ListingDetailDto, type ProviderDto } from "@desiconnect/contracts";
 import { api } from "@/lib/api";
 import { fromError, formValues, list, num, str, type ActionState } from "@/lib/action-state";
 
@@ -51,10 +51,10 @@ export async function submitCredential(_prev: ActionState, fd: FormData): Promis
   return { ok: true, message: "Credential submitted. An administrator will check it with the issuing authority." };
 }
 
-/** Converts a datetime-local value entered in DFW (Central) time to UTC, honoring daylight saving. */
-function centralToIso(local: string): string {
+/** Converts a datetime-local value entered in the listing's local time (from its state) to UTC, honoring daylight saving. */
+function localToIso(local: string, state?: string | null): string {
   const asUtc = new Date(`${local}:00Z`);
-  const tz = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", timeZoneName: "shortOffset" })
+  const tz = new Intl.DateTimeFormat("en-US", { timeZone: timeZoneForState(state), timeZoneName: "shortOffset" })
     .formatToParts(asUtc)
     .find((p) => p.type === "timeZoneName")?.value;
   const offsetHours = Number(tz?.match(/GMT([+-]\d+)/)?.[1] ?? -6);
@@ -78,7 +78,7 @@ function listingBody(fd: FormData) {
     priceText: str(fd, "priceText") ?? "",
     tags: (str(fd, "tags") ?? "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 10),
   };
-  const zone = (local?: string) => (local ? centralToIso(local) : undefined);
+  const zone = (local?: string) => (local ? localToIso(local, str(fd, "state")) : undefined);
   const extra =
     kind === "EVENT"
       ? { event: { startAt: zone(str(fd, "startAt")), endAt: zone(str(fd, "endAt")), venue: str(fd, "venue") ?? "", capacity: num(fd, "capacity"), isFree: fd.get("isFree") === "on", ticketUrl: str(fd, "ticketUrl") ?? "", ticketsEnabled: fd.get("ticketsEnabled") === "on", ticketPrice: num(fd, "ticketPrice") } }

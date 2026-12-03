@@ -10,12 +10,14 @@
 // - Nobody has claimed these listings yet. Owners can claim and correct them.
 // Re-check periodically: stores move and contact details change.
 
-export type DirectoryCategory = "temples" | "grocery" | "organizations";
+export type DirectoryCategory = "temples" | "grocery" | "organizations" | "restaurants";
 
 export interface DirectorySeed {
   name: string;
   category: DirectoryCategory;
   city: string;
+  /** Two-letter state; Texas when omitted. */
+  state?: string;
   address?: string;
   phone?: string;
   website?: string;

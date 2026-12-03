@@ -17,10 +17,18 @@ const CONFIG: ProSectionConfig = {
   alertTopic: "medical",
   notePrefix: "In an emergency, call 911.",
   license: {
-    lead: "Check the license.",
-    body: "“Verified” means we reviewed the provider’s medical or professional license. You can look up Texas doctors on the",
-    linkLabel: "Texas Medical Board website",
-    href: "https://www.tmb.state.tx.us/",
+    TX: {
+      lead: "Check the license.",
+      body: "“Verified” means we reviewed the provider’s medical or professional license. You can look up Texas doctors on the",
+      linkLabel: "Texas Medical Board website",
+      href: "https://www.tmb.state.tx.us/",
+    },
+    NJ: {
+      lead: "Check the license.",
+      body: "\u201cVerified\u201d means we reviewed the provider\u2019s medical or professional license. You can look up New Jersey doctors on the",
+      linkLabel: "NJ Division of Consumer Affairs license verification",
+      href: "https://njconsumeraffairs.gov/pages/verification.aspx",
+    },
   },
   areas: [
     { key: "", label: "All medical", category: "healthcare", hint: "Every specialty", icon: Stethoscope, tone: TONES.peacock },

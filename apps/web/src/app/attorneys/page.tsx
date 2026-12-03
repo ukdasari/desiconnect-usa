@@ -16,10 +16,18 @@ const CONFIG: ProSectionConfig = {
   listCta: "List your practice",
   alertTopic: "attorneys",
   license: {
-    lead: "Check the bar license.",
-    body: "\u201cVerified\u201d means we reviewed the attorney\u2019s bar admission. You can also look anyone up on the",
-    linkLabel: "State Bar of Texas website (Find a Lawyer)",
-    href: "https://www.texasbar.com/",
+    TX: {
+      lead: "Check the bar license.",
+      body: "\u201cVerified\u201d means we reviewed the attorney\u2019s bar admission. You can also look anyone up on the",
+      linkLabel: "State Bar of Texas website (Find a Lawyer)",
+      href: "https://www.texasbar.com/",
+    },
+    NJ: {
+      lead: "Check the bar license.",
+      body: "\u201cVerified\u201d means we reviewed the attorney\u2019s bar admission. You can also look up any New Jersey lawyer in the",
+      linkLabel: "New Jersey Courts Attorney Index",
+      href: "https://www.njcourts.gov/attorneys",
+    },
   },
   areas: [
     { key: "", label: "All attorneys", category: "lawyers,immigration", hint: "Every practice area", icon: Scale, tone: TONES.peacock },

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Briefcase, Info, MapPin, ShieldCheck, Sparkles, type LucideIcon } from "lucide-react";
-import { REGULATED_DISCLAIMER } from "@desiconnect/contracts";
+import { REGULATED_DISCLAIMER, type Market } from "@desiconnect/contracts";
+import { getMarket, marketQuery } from "@/lib/market";
 import { KolamPattern } from "@/components/kolam";
 import { GetAlertsLink } from "@/components/get-alerts";
 import { SearchView } from "@/components/search-view";
@@ -21,6 +22,13 @@ export interface ProArea {
   tone: string;
 }
 
+export interface LicenseNote { lead: string; body: string; linkLabel: string; href: string }
+
+/** Fills {area} and {short} in section copy with the visitor's market. */
+export function forArea(text: string, m: Market): string {
+  return text.replaceAll("{area}", m.name).replaceAll("{short}", m.shortName);
+}
+
 export interface ProSectionConfig {
   path: string;
   title: string;
@@ -34,7 +42,8 @@ export interface ProSectionConfig {
   aiPrompt: string;
   listCta: string;
   alertTopic: string;
-  license: { lead: string; body: string; linkLabel: string; href: string };
+  /** License-check note per state (TX is the fallback). Text may use {area} for the market name. */
+  license: { TX: LicenseNote } & Partial<Record<string, LicenseNote>>;
   /** Shown before the general disclaimer (e.g. "For an emergency, call 911."). */
   notePrefix?: string;
   /** Quick links to related pages elsewhere on the site, shown under the tiles. */
@@ -49,13 +58,13 @@ export const TONES = {
   kumkum: "bg-kumkum-soft text-kumkum",
 };
 
-/** Listings in an area across DFW (cached; used for the tiles). */
-async function countFor(category: string): Promise<number | null> {
+/** Listings in an area across the visitor's market (cached; used for the tiles). */
+async function countFor(category: string, m: Market): Promise<number | null> {
   try {
     const res = await api<unknown[]>("/search", {
       auth: false,
       revalidate: 600,
-      query: { category, kind: "SERVICE", city: "Dallas", state: "TX", radiusMiles: 60, pageSize: 1 },
+      query: { category, kind: "SERVICE", ...marketQuery(m), pageSize: 1 },
     });
     return res.meta?.total ?? null;
   } catch {
@@ -69,7 +78,9 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 export async function ProSection({ config: c, searchParams }: { config: ProSectionConfig; searchParams: Promise<Params> }) {
   const params = await searchParams;
   const area = c.areas.find((a) => a.key === one(params.area)) ?? c.areas[0]!;
-  const counts = await Promise.all(c.areas.map((a) => countFor(a.category)));
+  const market = await getMarket();
+  const counts = await Promise.all(c.areas.map((a) => countFor(a.category, market)));
+  const license = c.license[market.state] ?? c.license.TX;
   const Icon = c.icon;
   const headingId = `${c.path.slice(1)}-heading`;
 
@@ -94,7 +105,7 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90">
-                <MapPin className="size-4" aria-hidden /> Dallas–Fort Worth
+                <MapPin className="size-4" aria-hidden /> {market.name}
               </p>
               <h1 id={headingId} className="mt-4 flex items-start gap-4 text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">
                 <span className="mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-marigold text-[#1b1206] shadow-lg sm:size-11" aria-hidden>
@@ -102,7 +113,7 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
                 </span>
                 <span>{c.title}</span>
               </h1>
-              <p className="mt-4 text-lg text-white/80">{c.blurb}</p>
+              <p className="mt-4 text-lg text-white/80">{forArea(c.blurb, market)}</p>
               {counts[0] ? (
                 <p className="mt-6">
                   <span className="font-display text-3xl font-bold text-marigold">{counts[0]}</span>{" "}
@@ -154,7 +165,7 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
                       <span className="font-semibold">{a.label}</span>
                       {counts[i] ? <span className={cn("text-sm", active ? "text-white/75" : "text-ink-2")}>{counts[i]}</span> : null}
                     </span>
-                    <span className={cn("mt-0.5 block truncate text-xs", active ? "text-white/75" : "text-ink-2")}>{a.hint}</span>
+                    <span className={cn("mt-0.5 block truncate text-xs", active ? "text-white/75" : "text-ink-2")}>{forArea(a.hint, market)}</span>
                   </span>
                 </Link>
               );
@@ -178,9 +189,9 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
           <p className="flex items-start gap-3 rounded-2xl border border-line bg-surface-2/60 px-4 py-3 text-sm text-ink-2">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
             <span>
-              <span className="font-semibold text-ink">{c.license.lead}</span> {c.license.body}{" "}
-              <a href={c.license.href} {...(c.license.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="font-semibold text-ink underline">
-                {c.license.linkLabel}
+              <span className="font-semibold text-ink">{license.lead}</span> {forArea(license.body, market)}{" "}
+              <a href={license.href} {...(license.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="font-semibold text-ink underline">
+                {license.linkLabel}
               </a>
               .
             </span>

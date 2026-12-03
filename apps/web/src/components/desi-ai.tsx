@@ -14,7 +14,7 @@ type Turn =
 
 const STARTERS = [
   "Find Telugu-speaking immigration attorneys near Frisco",
-  "Show Indian cultural events in Dallas this month",
+  "Show Indian cultural events near me this month",
   "Find a rental home in Prosper under $2,500",
   "Find Indian catering for 200 guests",
 ];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { WEEKDAYS, type BookingSettingsDto, type SlotsDto } from "@desiconnect/contracts";
+import { timeZoneLabel, WEEKDAYS, type BookingSettingsDto, type SlotsDto } from "@desiconnect/contracts";
 import { bookAppointment, saveBookingSettings } from "@/app/actions/booking";
 import { initialState } from "@/lib/action-state-client";
 import { cn } from "@/lib/cn";
@@ -9,7 +9,7 @@ import { FormMessage, SubmitButton } from "./forms";
 import { Checkbox, Field, Input, Select, Textarea } from "./ui";
 
 const DAY_NAMES: Record<(typeof WEEKDAYS)[number], string> = { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" };
-const time = (iso: string) => new Date(iso).toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" });
+const time = (iso: string, tz: string) => new Date(iso).toLocaleTimeString("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" });
 
 /** Pick a day, then a time, then send. */
 export function BookingPicker({ listingId, slots, back, signedIn }: { listingId: string; slots: SlotsDto; back: string; signedIn: boolean }) {
@@ -40,7 +40,7 @@ export function BookingPicker({ listingId, slots, back, signedIn }: { listingId:
         ))}
       </div>
       <fieldset>
-        <legend className="mb-2 text-sm font-medium">Times on {current.label} (Dallas time)</legend>
+        <legend className="mb-2 text-sm font-medium">Times on {current.label} ({timeZoneLabel(slots.timezone)} time)</legend>
         <div className="grid grid-cols-3 gap-2">
           {current.slots.map((s) => (
             <button
@@ -50,7 +50,7 @@ export function BookingPicker({ listingId, slots, back, signedIn }: { listingId:
               onClick={() => setPick(s)}
               className={cn("rounded-xl border px-2 py-2 text-sm font-semibold", pick === s ? "border-marigold bg-marigold text-[#1b1206]" : "border-line bg-surface hover:border-ink-2")}
             >
-              {time(s)}
+              {time(s, slots.timezone)}
             </button>
           ))}
         </div>
@@ -62,7 +62,7 @@ export function BookingPicker({ listingId, slots, back, signedIn }: { listingId:
       <Field label="Phone (optional)" htmlFor={`bk-phone-${listingId}`} error={state.fieldErrors?.phone}>
         <Input id={`bk-phone-${listingId}`} name="phone" type="tel" autoComplete="tel" defaultValue={state.values?.phone} />
       </Field>
-      <SubmitButton className="w-full" pendingText="Booking…">{signedIn ? (pick ? `Request ${time(pick)}` : "Request this time") : "Sign in to book"}</SubmitButton>
+      <SubmitButton className="w-full" pendingText="Booking…">{signedIn ? (pick ? `Request ${time(pick, slots.timezone)}` : "Request this time") : "Sign in to book"}</SubmitButton>
       <p className="text-xs text-ink-2">Your name, email and phone go to this business so they can confirm.</p>
     </form>
   );
@@ -80,7 +80,7 @@ export function BookingSettingsForm({ settings }: { settings: BookingSettingsDto
         </Select>
       </Field>
       <fieldset>
-        <legend className="text-sm font-semibold">Opening hours (Dallas time)</legend>
+        <legend className="text-sm font-semibold">Opening hours (your local time)</legend>
         {state.fieldErrors?.hours ? <p className="mt-1 text-sm text-kumkum">{state.fieldErrors.hours[0]}</p> : null}
         <div className="mt-2 divide-y divide-line rounded-2xl border border-line">
           {WEEKDAYS.map((d) => {

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Phone, Search } from "lucide-react";
-import type { CategoryDto, ListingSummaryDto } from "@desiconnect/contracts";
+import { MapPin, Phone, Search } from "lucide-react";
+import { LIVE_MARKETS, type CategoryDto, type ListingSummaryDto } from "@desiconnect/contracts";
 import { smartSearch } from "@/app/actions/engagement";
 import { CategoryIcon } from "@/components/category-icon";
 import { DesiAi } from "@/components/desi-ai";
@@ -9,6 +9,7 @@ import { ListingMini } from "@/components/listing";
 import { ButtonLink, EmptyState } from "@/components/ui";
 import { api } from "@/lib/api";
 import { getLocation } from "@/lib/session";
+import { getMarket } from "@/lib/market";
 import { JsonLd } from "@/components/json-ld";
 import { siteUrl } from "@/lib/seo";
 import { getT, type MessageKey } from "@/lib/i18n";
@@ -33,10 +34,11 @@ async function safeList(path: string, query: Record<string, string | number | un
 const SECTION_PAGES: Record<string, string> = { lawyers: "/attorneys", healthcare: "/medical", realtors: "/realtors", "event-services": "/event-management", kids: "/kids" };
 
 export default async function HomePage() {
-  const [loc, t] = await Promise.all([getLocation(), getT()]);
+  const [loc, t, market] = await Promise.all([getLocation(), getT(), getMarket()]);
+  const others = LIVE_MARKETS.filter((m) => m.slug !== market.slug);
   const near = { city: loc.city, state: loc.state, zip: loc.zip, radiusMiles: 40 };
   const [categories, events, jobs, homes] = await Promise.all([
-    api<CategoryDto[]>("/categories", { auth: false, revalidate: 300 }).then((r) => r.data).catch(() => null),
+    api<CategoryDto[]>("/categories", { query: { market: market.slug }, auth: false, revalidate: 300 }).then((r) => r.data).catch(() => null),
     safeList("/events", { ...near, pageSize: 4 }),
     safeList("/jobs", { ...near, pageSize: 4, sort: "newest" }),
     safeList("/properties", { ...near, pageSize: 4, sort: "newest" }),
@@ -63,6 +65,16 @@ export default async function HomePage() {
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_40%,transparent_0%,var(--peacock)_70%)]" aria-hidden />
         <div className="container-page py-7 md:py-9">
           <div className="animate-settle max-w-4xl">
+            <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-semibold">
+                <MapPin className="size-3.5" aria-hidden /> {market.name}
+              </span>
+              {others.map((m) => (
+                <Link key={m.slug} href={`/${m.path}`} prefetch={false} className="text-white/75 underline-offset-2 hover:text-white hover:underline">
+                  Switch to {m.name}
+                </Link>
+              ))}
+            </p>
             <h1 className="text-[1.6rem] font-bold leading-[1.1] sm:text-[2rem] md:text-[2.4rem]">
               {t("home.title")}
             </h1>
@@ -90,7 +102,7 @@ export default async function HomePage() {
                     name="where"
                     maxLength={80}
                     defaultValue={loc.zip ?? loc.city ?? ""}
-                    placeholder="Frisco or 75034"
+                    placeholder={market.slug === "nj" ? "Edison or 08820" : "Frisco or 75034"}
                     className="h-10 w-full bg-transparent text-base font-medium placeholder:text-ink-2/60 focus:outline-none"
                     aria-label="Near which city or ZIP code?"
                   />
@@ -206,7 +218,7 @@ export default async function HomePage() {
         <div className="grid gap-8 rounded-3xl bg-surface p-6 md:grid-cols-[1fr_1.4fr] md:p-10">
           <div>
             <h2 id="providers-heading" className="text-2xl font-bold md:text-3xl">Run a Desi business? Get found by the people looking for you.</h2>
-            <p className="mt-3 text-ink-2">Listing is free during the Dallas–Fort Worth pilot.</p>
+            <p className="mt-3 text-ink-2">Listing is free while we launch in {LIVE_MARKETS.map((m) => m.name).join(" and ")}.</p>
             <ButtonLink href="/provider/onboarding" className="mt-6">List your business</ButtonLink>
           </div>
           <ol className="grid gap-6 sm:grid-cols-3">

@@ -1,19 +1,22 @@
-import type { ListingSummaryDto } from "@desiconnect/contracts";
+import { timeZoneForState, type ListingSummaryDto } from "@desiconnect/contracts";
 
+/** Default display zone; event times use the time zone of the event's own state. */
 const TZ = "America/Chicago";
 
 export function formatDate(iso: string, opts: Intl.DateTimeFormatOptions = { month: "short", day: "numeric", year: "numeric" }) {
   return new Intl.DateTimeFormat("en-US", { timeZone: TZ, ...opts }).format(new Date(iso));
 }
 
-export function formatEventWhen(startIso: string, endIso: string | null) {
+export function formatEventWhen(startIso: string, endIso: string | null, state?: string | null) {
+  const TZ = timeZoneForState(state);
   const start = new Date(startIso);
   const day = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" }).format(start);
   const time = (d: Date) => new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" }).format(d);
   return endIso ? `${day}, ${time(start)} – ${time(new Date(endIso))}` : `${day}, ${time(start)}`;
 }
 
-export function dateBlock(iso: string) {
+export function dateBlock(iso: string, state?: string | null) {
+  const TZ = timeZoneForState(state);
   const d = new Date(iso);
   return {
     month: new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short" }).format(d),

@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Bookings" };
 
 const TONE = { REQUESTED: "marigold", CONFIRMED: "leaf", CANCELLED: "neutral", COMPLETED: "peacock" } as const;
 const LABEL = { REQUESTED: "Waiting for you", CONFIRMED: "Confirmed", CANCELLED: "Cancelled", COMPLETED: "Completed" } as const;
-const when = (iso: string) => new Date(iso).toLocaleString("en-US", { timeZone: "America/Chicago", weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const when = (iso: string, tz: string) => new Date(iso).toLocaleString("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
 
 function Action({ id, status, label, tone }: { id: string; status: string; label: string; tone: "primary" | "plain" }) {
   return (
@@ -47,7 +47,7 @@ export default async function AppointmentsPage() {
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone={TONE[a.status]}>{LABEL[a.status]}</Badge>
-                      <span className="font-semibold">{when(a.startsAt)}</span>
+                      <span className="font-semibold">{when(a.startsAt, a.timeZone)}</span>
                     </div>
                     <p className="mt-1 text-sm">{a.listing?.title}</p>
                     <p className="mt-1 text-sm text-ink-2">

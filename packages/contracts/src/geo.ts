@@ -39,14 +39,95 @@ export const PILOT_MARKET = {
   ],
 } as const;
 
+export interface Market {
+  /** Stable id, also used in API queries (?market=nj). */
+  slug: string;
+  /** URL section for a live market's home page, e.g. 1stopdesi.com/nj. */
+  path: string;
+  name: string;
+  /** Short name for tight spaces ("DFW", "NJ"). */
+  shortName: string;
+  state: StateCode;
+  stateName: string;
+  live: boolean;
+  /** Where "near me" searches center for this market, and how far they reach. */
+  center: { city: string; latitude: number; longitude: number };
+  radiusMiles: number;
+  timeZone: string;
+  cities: string[];
+}
+
 /**
- * Metro areas with their own city pages and location picker group. DFW is live; the others work for
- * search today (any US city does) and get their own listings as businesses join.
+ * Metro areas, each with its own home page (/dallas, /nj), city pages and location picker group. Live markets
+ * have listings; the others work for search today (any US city does) and get listings as businesses join.
  */
-export const MARKETS = [
-  { slug: "dfw", name: "Dallas–Fort Worth", state: "TX" as StateCode, live: true, cities: [...PILOT_MARKET.cities] as string[] },
-  { slug: "houston", name: "Houston", state: "TX" as StateCode, live: false, cities: ["Houston", "Sugar Land", "Katy", "Pearland", "Missouri City", "Cypress"] },
-  { slug: "austin", name: "Austin", state: "TX" as StateCode, live: false, cities: ["Austin", "Round Rock", "Cedar Park", "Pflugerville"] },
-  { slug: "san-antonio", name: "San Antonio", state: "TX" as StateCode, live: false, cities: ["San Antonio"] },
-] as const;
-export type Market = (typeof MARKETS)[number];
+export const MARKETS: Market[] = [
+  {
+    slug: "dfw", path: "dallas", name: "Dallas–Fort Worth", shortName: "DFW", state: "TX", stateName: "Texas", live: true,
+    center: { city: "Dallas", latitude: 32.9, longitude: -96.9 }, radiusMiles: 60, timeZone: "America/Chicago",
+    cities: [...PILOT_MARKET.cities],
+  },
+  {
+    slug: "nj", path: "nj", name: "New Jersey", shortName: "NJ", state: "NJ", stateName: "New Jersey", live: true,
+    center: { city: "Edison", latitude: 40.5187, longitude: -74.4121 }, radiusMiles: 40, timeZone: "America/New_York",
+    cities: [
+      "Edison", "Iselin", "Jersey City", "Hoboken", "Parsippany", "Princeton", "Plainsboro", "Piscataway", "New Brunswick",
+      "East Brunswick", "North Brunswick", "Monmouth Junction", "Woodbridge", "Metuchen", "Somerset", "Bridgewater",
+      "Hillsborough", "Old Bridge", "Sayreville", "Secaucus", "Hackensack", "Paramus", "Morristown", "Robbinsville",
+    ],
+  },
+  {
+    slug: "houston", path: "houston", name: "Houston", shortName: "Houston", state: "TX", stateName: "Texas", live: false,
+    center: { city: "Houston", latitude: 29.7604, longitude: -95.3698 }, radiusMiles: 50, timeZone: "America/Chicago",
+    cities: ["Houston", "Sugar Land", "Katy", "Pearland", "Missouri City", "Cypress"],
+  },
+  {
+    slug: "austin", path: "austin", name: "Austin", shortName: "Austin", state: "TX", stateName: "Texas", live: false,
+    center: { city: "Austin", latitude: 30.35, longitude: -97.72 }, radiusMiles: 40, timeZone: "America/Chicago",
+    cities: ["Austin", "Round Rock", "Cedar Park", "Pflugerville"],
+  },
+  {
+    slug: "san-antonio", path: "san-antonio", name: "San Antonio", shortName: "San Antonio", state: "TX", stateName: "Texas", live: false,
+    center: { city: "San Antonio", latitude: 29.4241, longitude: -98.4936 }, radiusMiles: 40, timeZone: "America/Chicago",
+    cities: ["San Antonio"],
+  },
+];
+
+export const LIVE_MARKETS = MARKETS.filter((m) => m.live);
+export const DEFAULT_MARKET = MARKETS[0]!;
+
+export function marketBySlug(slug: string | null | undefined): Market | undefined {
+  return slug ? MARKETS.find((m) => m.slug === slug) : undefined;
+}
+
+export function marketByPath(path: string | null | undefined): Market | undefined {
+  return path ? LIVE_MARKETS.find((m) => m.path === path.toLowerCase()) : undefined;
+}
+
+/** The market a city belongs to, by name and state; falls back to the nearest same-state market, then DFW. */
+export function marketForLocation(city?: string | null, state?: string | null): Market {
+  const c = city?.trim().toLowerCase();
+  const byCity = c ? MARKETS.find((m) => m.cities.some((x) => x.toLowerCase() === c) && (!state || m.state === state)) : undefined;
+  if (byCity) return byCity;
+  return (state && LIVE_MARKETS.find((m) => m.state === state)) || DEFAULT_MARKET;
+}
+
+const TZ_BY_STATE: Record<string, string> = {
+  ...Object.fromEntries(["CT", "DE", "DC", "FL", "GA", "IN", "ME", "MD", "MA", "MI", "NH", "NJ", "NY", "NC", "OH", "PA", "RI", "SC", "VT", "VA", "WV"].map((s) => [s, "America/New_York"])),
+  ...Object.fromEntries(["AL", "AR", "IL", "IA", "KS", "KY", "LA", "MN", "MS", "MO", "NE", "ND", "OK", "SD", "TN", "TX", "WI"].map((s) => [s, "America/Chicago"])),
+  ...Object.fromEntries(["CO", "ID", "MT", "NM", "UT", "WY"].map((s) => [s, "America/Denver"])),
+  AZ: "America/Phoenix",
+  ...Object.fromEntries(["CA", "NV", "OR", "WA"].map((s) => [s, "America/Los_Angeles"])),
+  AK: "America/Anchorage",
+  HI: "Pacific/Honolulu",
+};
+
+/** The main time zone of a US state (Central when unknown). Used for event times and booking hours. */
+export function timeZoneForState(state: string | null | undefined): string {
+  return (state && TZ_BY_STATE[state]) || "America/Chicago";
+}
+
+/** Short label for a time zone, e.g. "Eastern" or "Central". */
+export function timeZoneLabel(tz: string): string {
+  return ({ "America/New_York": "Eastern", "America/Chicago": "Central", "America/Denver": "Mountain", "America/Phoenix": "Arizona", "America/Los_Angeles": "Pacific", "America/Anchorage": "Alaska", "Pacific/Honolulu": "Hawaii" } as Record<string, string>)[tz] ?? tz;
+}

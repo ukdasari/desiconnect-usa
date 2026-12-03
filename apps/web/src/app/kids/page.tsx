@@ -8,7 +8,7 @@ const CONFIG: ProSectionConfig = {
   path: "/kids",
   title: "Kids & Family",
   icon: Baby,
-  blurb: "Cricket academies, sports, Bharatanatyam and music, Hindi and Telugu classes, tutoring, camps and childcare: everything for your kids across Dallas–Fort Worth.",
+  blurb: "Cricket academies, sports, Bharatanatyam and music, Hindi and Telugu classes, tutoring, camps and childcare: everything for your kids across {area}.",
   countNoun: "kids' programs listed",
   areaHeading: "What are you looking for?",
   areaLabel: "Kids activity",
@@ -16,10 +16,18 @@ const CONFIG: ProSectionConfig = {
   listCta: "List your program",
   alertTopic: "kids",
   license: {
-    lead: "Keep kids safe.",
-    body: "Ask coaches, tutors and nannies about background checks. Daycares and after-school programs in Texas must be licensed, and you can check any of them on the",
-    linkLabel: "Texas Health and Human Services website (child care search)",
-    href: "https://www.hhs.texas.gov/",
+    TX: {
+      lead: "Keep kids safe.",
+      body: "Ask coaches, tutors and nannies about background checks. Daycares and after-school programs in Texas must be licensed, and you can check any of them on the",
+      linkLabel: "Texas Health and Human Services website (child care search)",
+      href: "https://www.hhs.texas.gov/",
+    },
+    NJ: {
+      lead: "Keep kids safe.",
+      body: "Ask coaches, tutors and nannies about background checks. Child care centers in New Jersey must be licensed, and you can check any of them on the",
+      linkLabel: "Child Care New Jersey website (child care search)",
+      href: "https://www.childcarenj.gov/Parents/Search",
+    },
   },
   relatedLabel: "Also for families:",
   related: [

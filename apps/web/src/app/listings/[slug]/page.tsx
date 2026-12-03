@@ -119,7 +119,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
           <dl className="mt-8 grid gap-x-8 gap-y-4 rounded-3xl border border-line bg-surface p-6 sm:grid-cols-2">
             {l.event ? (
               <>
-                <Fact icon={CalendarDays} label="When">{formatEventWhen(l.event.startAt, l.event.endAt)}</Fact>
+                <Fact icon={CalendarDays} label="When">{formatEventWhen(l.event.startAt, l.event.endAt, l.location?.state)}</Fact>
                 <Fact icon={MapPin} label="Where">{l.event.venue}, {l.location.city}, {l.location.state}</Fact>
                 <Fact icon={Users} label="Attending">
                   {l.event.registeredCount}{l.event.capacity ? ` of ${l.event.capacity} spots` : " registered"}

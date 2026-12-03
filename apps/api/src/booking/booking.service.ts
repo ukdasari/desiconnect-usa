@@ -1,16 +1,16 @@
 import { Injectable } from "@nestjs/common";
 import type { Prisma } from "@desiconnect/database";
-import type { AppointmentDto, BookingSettingsDto, BookingSettingsInput, CreateAppointmentInput, SlotsDto, Weekday } from "@desiconnect/contracts";
+import { timeZoneForState, type AppointmentDto, type BookingSettingsDto, type BookingSettingsInput, type CreateAppointmentInput, type SlotsDto, type Weekday } from "@desiconnect/contracts";
 import { type AuthUser, isAdmin } from "../auth/auth.types";
 import { badRequest, conflict, forbidden, notFound } from "../common/errors";
 import { PrismaService } from "../common/prisma.service";
 import { NotificationsService } from "../notifications/notifications.service";
-import { addDays, BOOKING_TZ, zonedDate, zonedToUtc } from "./zoned-time";
+import { addDays, zonedDate, zonedToUtc } from "./zoned-time";
 
 type Hours = Partial<Record<Weekday, { open: string; close: string } | null>>;
 
 const include = {
-  listing: { select: { id: true, slug: true, title: true } },
+  listing: { select: { id: true, slug: true, title: true, location: { select: { state: true } } } },
   provider: { select: { id: true, businessName: true, ownerId: true } },
   requester: { select: { name: true, email: true } },
 } satisfies Prisma.AppointmentInclude;
@@ -19,8 +19,9 @@ const include = {
 const LEAD_MS = 2 * 3_600_000;
 const MAX_DAYS = 30;
 
-const fmtWhen = (d: Date) =>
-  d.toLocaleString("en-US", { timeZone: BOOKING_TZ, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+/** A time in the business's own time zone (from its listing's state), e.g. "Sat, Dec 6, 10:30 AM". */
+const fmtWhen = (d: Date, tz: string) =>
+  d.toLocaleString("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
 
 @Injectable()
 export class BookingService {
@@ -47,12 +48,12 @@ export class BookingService {
 
   /** Free times for the next `days` days, skipping past times and existing bookings. */
   async slots(listingId: string, days = 14): Promise<SlotsDto> {
-    const { provider } = await this.bookableListing(listingId);
+    const { provider, tz } = await this.bookableListing(listingId);
     const hours = (provider.bookingHours as Hours | null) ?? {};
     const step = provider.slotMinutes;
     const now = Date.now();
-    const today = zonedDate(new Date()).date;
-    const end = zonedToUtc(addDays(today, Math.min(days, MAX_DAYS) + 1), "00:00");
+    const today = zonedDate(new Date(), tz).date;
+    const end = zonedToUtc(addDays(today, Math.min(days, MAX_DAYS) + 1), "00:00", tz);
     const taken = await this.prisma.appointment.findMany({
       where: { providerId: provider.id, status: { in: ["REQUESTED", "CONFIRMED"] }, startsAt: { gte: new Date(now), lt: end } },
       select: { startsAt: true },
@@ -61,23 +62,23 @@ export class BookingService {
     const out: SlotsDto["days"] = [];
     for (let i = 0; i < Math.min(days, MAX_DAYS); i++) {
       const date = addDays(today, i);
-      const weekday = zonedDate(zonedToUtc(date, "12:00")).weekday;
+      const weekday = zonedDate(zonedToUtc(date, "12:00", tz), tz).weekday;
       const h = hours[weekday];
       if (!h) continue;
       const slots: string[] = [];
-      for (let t = zonedToUtc(date, h.open).getTime(), close = zonedToUtc(date, h.close).getTime(); t + step * 60_000 <= close; t += step * 60_000) {
+      for (let t = zonedToUtc(date, h.open, tz).getTime(), close = zonedToUtc(date, h.close, tz).getTime(); t + step * 60_000 <= close; t += step * 60_000) {
         if (t >= now + LEAD_MS && !busy.has(t)) slots.push(new Date(t).toISOString());
       }
       if (slots.length) {
-        const label = zonedToUtc(date, "12:00").toLocaleDateString("en-US", { timeZone: BOOKING_TZ, weekday: "short", month: "short", day: "numeric" });
+        const label = zonedToUtc(date, "12:00", tz).toLocaleDateString("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric" });
         out.push({ date, label, slots });
       }
     }
-    return { timezone: BOOKING_TZ, slotMinutes: step, days: out };
+    return { timezone: tz, slotMinutes: step, days: out };
   }
 
   async book(user: AuthUser, input: CreateAppointmentInput): Promise<AppointmentDto> {
-    const { listing, provider } = await this.bookableListing(input.listingId);
+    const { listing, provider, tz } = await this.bookableListing(input.listingId);
     if (provider.ownerId === user.id) throw badRequest("You can't book your own business");
     const startsAt = new Date(input.startsAt);
     const open = await this.slots(listing.id, MAX_DAYS);
@@ -97,8 +98,8 @@ export class BookingService {
     await this.notifications.notify({
       userId: provider.ownerId,
       eventType: "appointment.requested",
-      title: `New booking request: ${fmtWhen(startsAt)}`,
-      body: `${user.email} asked to book “${listing.title}” on ${fmtWhen(startsAt)}.${input.notes ? ` Note: ${input.notes.slice(0, 150)}` : ""} Confirm or decline it in your dashboard.`,
+      title: `New booking request: ${fmtWhen(startsAt, tz)}`,
+      body: `${user.email} asked to book “${listing.title}” on ${fmtWhen(startsAt, tz)}.${input.notes ? ` Note: ${input.notes.slice(0, 150)}` : ""} Confirm or decline it in your dashboard.`,
       payload: { appointmentId: appt.id },
     });
     return this.toDto(appt, false);
@@ -130,7 +131,7 @@ export class BookingService {
     if (!isBusiness && status !== "CANCELLED") throw forbidden("You can only cancel your booking");
     if (appt.status === "CANCELLED" || appt.status === "COMPLETED") throw badRequest(`This booking is already ${appt.status.toLowerCase()}`);
     const updated = await this.prisma.appointment.update({ where: { id }, data: { status }, include });
-    const when = fmtWhen(appt.startsAt);
+    const when = fmtWhen(appt.startsAt, timeZoneForState(appt.listing?.location.state));
     const what = appt.listing?.title ?? appt.provider.businessName;
     if (isBusiness && status === "CONFIRMED") {
       await this.notifications.notify({ userId: appt.requesterId, eventType: "appointment.confirmed", title: `Booking confirmed: ${when}`, body: `${appt.provider.businessName} confirmed your booking for “${what}” on ${when}.`, payload: { appointmentId: id } });
@@ -154,10 +155,10 @@ export class BookingService {
   private async bookableListing(listingId: string) {
     const listing = await this.prisma.listing.findFirst({
       where: { id: listingId, status: "PUBLISHED", deletedAt: null },
-      include: { provider: true },
+      include: { provider: true, location: { select: { state: true } } },
     });
     if (!listing?.provider || listing.provider.deletedAt || !listing.provider.bookingEnabled) throw notFound("Online booking for this listing");
-    return { listing, provider: listing.provider };
+    return { listing, provider: listing.provider, tz: timeZoneForState(listing.location.state) };
   }
 
   private toDto(r: Prisma.AppointmentGetPayload<{ include: typeof include }>, forBusiness: boolean): AppointmentDto {
@@ -170,6 +171,7 @@ export class BookingService {
       phone: r.phone,
       listing: r.listing ? { id: r.listing.id, slug: r.listing.slug, title: r.listing.title } : null,
       provider: { id: r.provider.id, businessName: r.provider.businessName },
+      timeZone: timeZoneForState(r.listing?.location.state),
       requester: forBusiness ? { name: r.requester.name, email: r.requester.email } : undefined,
       createdAt: r.createdAt.toISOString(),
     };

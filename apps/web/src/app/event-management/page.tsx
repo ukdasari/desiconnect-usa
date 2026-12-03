@@ -16,10 +16,12 @@ const CONFIG: ProSectionConfig = {
   listCta: "List your business",
   alertTopic: "event-services",
   license: {
-    lead: "Book with confidence.",
-    body: "Get a written quote and contract, ask what the deposit covers, and check recent reviews. For venues and caterers, ask about permits and insurance. Questions about a vendor? Read our",
-    linkLabel: "terms of service",
-    href: "/terms",
+    TX: {
+      lead: "Book with confidence.",
+      body: "Get a written quote and contract, ask what the deposit covers, and check recent reviews. For venues and caterers, ask about permits and insurance. Questions about a vendor? Read our",
+      linkLabel: "terms of service",
+      href: "/terms",
+    },
   },
   areas: [
     { key: "", label: "All event services", category: "event-services,catering", hint: "Every vendor", icon: PartyPopper, tone: TONES.peacock },

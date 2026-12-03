@@ -46,7 +46,7 @@ export function ListingRow({ listing, back, signedIn }: { listing: ListingSummar
   const l = listing;
   return (
     <article className="group relative flex gap-4 border-b border-line py-5 last:border-b-0">
-      {l.event ? <DateBlock iso={l.event.startAt} /> : <CategoryIcon icon={l.category.icon} slug={l.category.slug} />}
+      {l.event ? <DateBlock iso={l.event.startAt} state={l.location?.state} /> : <CategoryIcon icon={l.category.icon} slug={l.category.slug} />}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           {l.provider ? <VerificationBadge status={l.provider.verification} /> : null}
@@ -66,7 +66,7 @@ export function ListingRow({ listing, back, signedIn }: { listing: ListingSummar
             {l.job?.workArrangement === "REMOTE" ? "Remote" : placeLabel(l.location)}
             {l.distanceMiles !== null ? <span className="text-ink-2/80">({l.distanceMiles} mi)</span> : null}
           </Meta>
-          {l.event ? <Meta icon={Ticket}>{formatEventWhen(l.event.startAt, l.event.endAt)}</Meta> : null}
+          {l.event ? <Meta icon={Ticket}>{formatEventWhen(l.event.startAt, l.event.endAt, l.location?.state)}</Meta> : null}
           {l.job ? <Meta icon={Briefcase}>{enumText(l.job.employmentType)}, {enumText(l.job.workArrangement).toLowerCase()}</Meta> : null}
           {l.property ? (
             <>
@@ -97,8 +97,8 @@ function Price({ listing: l, className }: { listing: ListingSummaryDto; classNam
   return <p className={cn("text-sm font-semibold sm:max-w-40", className)}>{text}</p>;
 }
 
-export function DateBlock({ iso, className }: { iso: string; className?: string }) {
-  const d = dateBlock(iso);
+export function DateBlock({ iso, state, className }: { iso: string; state?: string | null; className?: string }) {
+  const d = dateBlock(iso, state);
   return (
     <div className={cn("flex w-14 shrink-0 flex-col items-center overflow-hidden rounded-xl border border-line bg-surface text-center", className)} aria-hidden>
       <span className="w-full bg-kumkum py-0.5 text-[0.7rem] font-bold text-white">{d.month}</span>
@@ -112,7 +112,7 @@ export function DateBlock({ iso, className }: { iso: string; className?: string 
 export function ListingMini({ listing: l }: { listing: ListingSummaryDto }) {
   return (
     <Link href={listingHref(l)} className="group flex gap-3 rounded-2xl p-2 -mx-2 hover:bg-surface-2">
-      {l.event ? <DateBlock iso={l.event.startAt} /> : <CategoryIcon icon={l.category.icon} slug={l.category.slug} size="md" />}
+      {l.event ? <DateBlock iso={l.event.startAt} state={l.location?.state} /> : <CategoryIcon icon={l.category.icon} slug={l.category.slug} size="md" />}
       <div className="min-w-0">
         <p className="font-semibold leading-snug group-hover:underline">{l.title}</p>
         <p className="mt-0.5 text-sm text-ink-2">

@@ -131,12 +131,44 @@ export const US_METROS: GeoSeed[] = [
   ["Anchorage", "AK", 61.2181, -149.9003],
 ];
 
+/** Central & North New Jersey (second live market). Approximate town centroids. */
+export const NJ_CITIES: GeoSeed[] = [
+  ["Iselin", "NJ", 40.5754, -74.3224],
+  ["Hoboken", "NJ", 40.744, -74.0324],
+  ["Parsippany", "NJ", 40.8579, -74.426],
+  ["Plainsboro", "NJ", 40.333, -74.585],
+  ["Piscataway", "NJ", 40.549, -74.463],
+  ["New Brunswick", "NJ", 40.4862, -74.4518],
+  ["East Brunswick", "NJ", 40.4279, -74.416],
+  ["North Brunswick", "NJ", 40.4498, -74.4826],
+  ["Monmouth Junction", "NJ", 40.379, -74.5465],
+  ["Woodbridge", "NJ", 40.5576, -74.2846],
+  ["Metuchen", "NJ", 40.5432, -74.3632],
+  ["Somerset", "NJ", 40.4976, -74.4885],
+  ["Bridgewater", "NJ", 40.594, -74.6049],
+  ["Hillsborough", "NJ", 40.4976, -74.646],
+  ["Old Bridge", "NJ", 40.414, -74.3654],
+  ["Sayreville", "NJ", 40.4593, -74.361],
+  ["Secaucus", "NJ", 40.7895, -74.0565],
+  ["Hackensack", "NJ", 40.8859, -74.0435],
+  ["Paramus", "NJ", 40.9445, -74.0754],
+  ["Morristown", "NJ", 40.7968, -74.4815],
+  ["Robbinsville", "NJ", 40.2154, -74.619],
+  ["South Brunswick", "NJ", 40.384, -74.531],
+  ["Cranbury", "NJ", 40.3162, -74.5138],
+  ["Towaco", "NJ", 40.9223, -74.3443],
+  ["Morganville", "NJ", 40.3762, -74.2443],
+  ["Milltown", "NJ", 40.4562, -74.4432],
+  ["Parlin", "NJ", 40.4626, -74.3093],
+  ["Somerville", "NJ", 40.5743, -74.6099],
+];
+
 export const MARKETS = [
   { slug: "dfw", name: "Dallas–Fort Worth", state: "TX", latitude: 32.9, longitude: -96.9, radiusMiles: 60, isActive: true },
   { slug: "houston", name: "Houston", state: "TX", latitude: 29.7604, longitude: -95.3698, radiusMiles: 50, isActive: false },
   { slug: "austin", name: "Austin", state: "TX", latitude: 30.35, longitude: -97.72, radiusMiles: 40, isActive: false },
   { slug: "san-antonio", name: "San Antonio", state: "TX", latitude: 29.4241, longitude: -98.4936, radiusMiles: 40, isActive: false },
   { slug: "bay-area", name: "San Francisco Bay Area", state: "CA", latitude: 37.4, longitude: -122.0, radiusMiles: 50, isActive: false },
-  { slug: "nyc-nj", name: "New York – New Jersey", state: "NJ", latitude: 40.6, longitude: -74.2, radiusMiles: 50, isActive: false },
+  { slug: "nj", name: "New Jersey", state: "NJ", latitude: 40.5187, longitude: -74.4121, radiusMiles: 40, isActive: true },
   { slug: "chicago", name: "Chicago", state: "IL", latitude: 41.88, longitude: -87.9, radiusMiles: 50, isActive: false },
 ];

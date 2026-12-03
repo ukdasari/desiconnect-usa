@@ -1,5 +1,25 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { marketByPath, marketForLocation } from "@desiconnect/contracts";
 import { AUTH_MODE, client, COOKIES, oidcConfig, sessionCookies, toTokenSet } from "@/lib/oidc";
+
+const LOCATION_COOKIE = "dc_loc";
+
+/** Visiting a market's page (/nj, /dallas) makes that market the visitor's area, unless they already picked a town in it. */
+function marketLocation(request: NextRequest): string | null {
+  const m = /^\/([a-z-]+)\/?$/.exec(request.nextUrl.pathname);
+  const market = m ? marketByPath(m[1]) : undefined;
+  if (!market) return null;
+  // Only a real visit changes the area, never a background prefetch of a link to the page.
+  const h = request.headers;
+  if (h.get("next-router-prefetch") || h.get("purpose") === "prefetch" || h.get("sec-purpose")?.includes("prefetch")) return null;
+  try {
+    const saved = JSON.parse(request.cookies.get(LOCATION_COOKIE)?.value ?? "null") as { city?: string; state?: string } | null;
+    if (saved?.city && marketForLocation(saved.city, saved.state).slug === market.slug && saved.state === market.state) return null;
+  } catch {
+    // replace an unreadable cookie
+  }
+  return JSON.stringify({ city: market.center.city, state: market.state, label: market.name });
+}
 
 const PRIVATE = [/^\/account(\/|$)/, /^\/provider(\/|$)/, /^\/admin(\/|$)/, /^\/listings\/[^/]+\/(apply|claim)$/];
 const REFRESH_SKEW_SECONDS = 60;
@@ -36,6 +56,9 @@ export async function proxy(request: NextRequest) {
   if (refreshed) for (const [name, value] of refreshed) request.cookies.set(name, value);
   if (signedOut) for (const name of [COOKIES.session, COOKIES.refresh, COOKIES.expires, COOKIES.idToken]) request.cookies.delete(name);
 
+  const area = marketLocation(request);
+  if (area) request.cookies.set(LOCATION_COOKIE, area);
+
   const isPrivate = PRIVATE.some((re) => re.test(request.nextUrl.pathname));
   const hasSession = request.cookies.has(COOKIES.session);
   const res = isPrivate && !hasSession
@@ -44,6 +67,7 @@ export async function proxy(request: NextRequest) {
 
   if (refreshed) for (const [name, value, opts] of refreshed) res.cookies.set(name, value, opts);
   if (signedOut) for (const name of [COOKIES.session, COOKIES.refresh, COOKIES.expires, COOKIES.idToken]) res.cookies.delete(name);
+  if (area) res.cookies.set(LOCATION_COOKIE, area, { path: "/", sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
   return res;
 }
 

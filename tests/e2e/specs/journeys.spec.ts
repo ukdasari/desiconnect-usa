@@ -427,7 +427,7 @@ test.describe("search engines, sharing and business stats", () => {
 
   test("a restaurant page has structured data, a WhatsApp share and counts views for the owner", async ({ page }) => {
     await page.goto("/restaurants");
-    await page.locator('a[href^="/listings/"]').first().click();
+    await page.locator('a[href^="/listings/"]').filter({ hasNotText: "(Demo)" }).first().click();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
     expect(JSON.parse(ld!)["@type"]).toBe("Restaurant");
@@ -585,5 +585,40 @@ test.describe("languages, markets and the real directory", () => {
     await page.getByRole("link", { name: /BAPS Shri Swaminarayan Mandir/ }).first().click();
     await expect(page.getByText("4601 N State Highway 161")).toBeVisible();
     await expect(page.getByText(/hasn't claimed or confirmed this listing yet/)).toBeVisible();
+  });
+});
+
+test.describe("city-wise markets", () => {
+  test("/nj switches the site to New Jersey and /dallas switches it back", async ({ page }) => {
+    await page.goto("/nj");
+    await expect(page.locator("main").getByText("New Jersey", { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "Switch to Dallas–Fort Worth" })).toBeVisible();
+
+    // The chosen area carries to the rest of the site.
+    await page.goto("/restaurants");
+    await expect(page.getByRole("link", { name: "Edison", exact: true })).toBeVisible();
+    await page.goto("/attorneys");
+    await expect(page.getByRole("link", { name: "New Jersey Courts Attorney Index" })).toBeVisible();
+    await page.goto("/emergency");
+    await expect(page.getByRole("heading", { name: "Indian consular services in New Jersey" })).toBeVisible();
+
+    await page.goto("/");
+    await page.getByRole("link", { name: "Switch to Dallas–Fort Worth" }).click();
+    await expect(page).toHaveURL(/\/dallas$/);
+    await page.goto("/attorneys");
+    await expect(page.getByRole("link", { name: /State Bar of Texas/ })).toBeVisible();
+  });
+
+  test("New Jersey temples and grocery stores are listed with their addresses", async ({ page }) => {
+    await page.goto("/nj");
+    await page.goto("/search?q=Venkateswara&city=Edison&state=NJ&radiusMiles=40");
+    await page.getByRole("link", { name: /Sri Venkateswara Temple \(Balaji Mandir\)/ }).first().click();
+    await expect(page.getByText("1 Balaji Temple Dr")).toBeVisible();
+    await expect(page.getByText(/Bridgewater, New Jersey/)).toBeVisible();
+  });
+
+  test("unknown market paths show the not-found page", async ({ page }) => {
+    await page.goto("/atlantis");
+    await expect(page.getByRole("heading", { name: "We couldn’t find that page" })).toBeVisible();
   });
 });

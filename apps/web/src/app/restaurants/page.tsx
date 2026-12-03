@@ -19,6 +19,8 @@ import { GetAlertsLink } from "@/components/get-alerts";
 import { SearchView } from "@/components/search-view";
 import { buttonClass } from "@/components/ui";
 import { api } from "@/lib/api";
+import type { Market } from "@desiconnect/contracts";
+import { getMarket, marketQuery } from "@/lib/market";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = { title: "Indian & Pakistani restaurants" };
@@ -45,15 +47,19 @@ const CUISINES: Cuisine[] = [
   { label: "Street food", q: "Street food", hint: "Chaat & quick bites", icon: Store, tone: "bg-peacock-soft text-peacock-2 dark:text-marigold" },
 ];
 
-const CITIES = ["Dallas", "Plano", "Irving", "Frisco", "Richardson", "Carrollton", "Allen", "McKinney", "Arlington", "Fort Worth"];
+/** Popular areas per market: the busiest Desi dining towns first. */
+const CITIES: Record<string, string[]> = {
+  dfw: ["Dallas", "Plano", "Irving", "Frisco", "Richardson", "Carrollton", "Allen", "McKinney", "Arlington", "Fort Worth"],
+  nj: ["Edison", "Iselin", "Jersey City", "Parsippany", "Princeton", "Plainsboro", "Piscataway", "Somerset", "Hackensack", "Secaucus"],
+};
 
-/** Number of restaurants matching a cuisine across DFW (cached; used for the tiles and banner stats). */
-async function countFor(q: string): Promise<number | null> {
+/** Number of restaurants matching a cuisine across the market (cached; used for the tiles and banner stats). */
+async function countFor(q: string, m: Market): Promise<number | null> {
   try {
     const res = await api<unknown[]>("/search", {
       auth: false,
       revalidate: 600,
-      query: { category: "restaurants", q: q || undefined, city: "Dallas", state: "TX", radiusMiles: 60, pageSize: 1 },
+      query: { category: "restaurants", q: q || undefined, ...marketQuery(m), pageSize: 1 },
     });
     return res.meta?.total ?? null;
   } catch {
@@ -67,7 +73,9 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
   const params = await searchParams;
   const q = one(params.q);
   const city = one(params.city);
-  const counts = await Promise.all(CUISINES.map((c) => countFor(c.q)));
+  const market = await getMarket();
+  const cities = CITIES[market.slug] ?? market.cities.slice(0, 10);
+  const counts = await Promise.all(CUISINES.map((c) => countFor(c.q, market)));
   const total = counts[0];
   const countOf = (label: string) => counts[CUISINES.findIndex((c) => c.label === label)];
 
@@ -102,7 +110,7 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
               <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90">
-                <MapPin className="size-4" aria-hidden /> Dallas–Fort Worth
+                <MapPin className="size-4" aria-hidden /> {market.name}
               </p>
               <h1 id="restaurants-heading" className="mt-4 flex items-start gap-4 text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">
                 <span className="mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-marigold text-[#1b1206] shadow-lg sm:size-11" aria-hidden>
@@ -111,7 +119,7 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
                 <span>Indian &amp; Pakistani restaurants</span>
               </h1>
               <p className="mt-4 text-lg text-white/80">
-                Biryani and karahi spots, dosa houses, chaat counters and fine dining, across the metroplex.
+                Biryani and karahi spots, dosa houses, chaat counters and fine dining, across {market.name}.
               </p>
               {stats.length ? (
                 <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
@@ -185,12 +193,12 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
             <MapPin className="size-4" aria-hidden /> Popular areas
           </h2>
           <div className="mt-3 flex flex-wrap gap-2">
-            {CITIES.map((c) => {
+            {cities.map((c) => {
               const active = city.toLowerCase() === c.toLowerCase();
               return (
                 <Link
                   key={c}
-                  href={href({ city: active ? "" : c, state: active ? "" : "TX", zip: "", radiusMiles: active ? "" : "10", page: "" })}
+                  href={href({ city: active ? "" : c, state: active ? "" : market.state, zip: "", radiusMiles: active ? "" : "10", page: "" })}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",

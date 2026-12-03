@@ -107,7 +107,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
                   <li key={a.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                     <div>
                       <p className="font-semibold">{a.listing ? <Link href={`/listings/${a.listing.slug}`} className="hover:underline">{a.provider.businessName}</Link> : a.provider.businessName}</p>
-                      <p className="text-sm text-ink-2">{formatDate(a.startsAt, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}{a.listing ? ` · ${a.listing.title}` : ""}</p>
+                      <p className="text-sm text-ink-2">{formatDate(a.startsAt, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZone: a.timeZone, timeZoneName: "short" })}{a.listing ? ` · ${a.listing.title}` : ""}</p>
                     </div>
                     <div className="flex items-center gap-3">
                       <Badge tone={a.status === "CONFIRMED" ? "leaf" : "marigold"}>{a.status === "CONFIRMED" ? "Confirmed" : "Waiting to confirm"}</Badge>

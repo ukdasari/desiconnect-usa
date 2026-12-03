@@ -1,6 +1,7 @@
-import { Controller, Get, Module, Param } from "@nestjs/common";
-import { ApiOperation, ApiTags } from "@nestjs/swagger";
-import type { CategoryDto, SitemapDto } from "@desiconnect/contracts";
+import { Controller, Get, Module, Param, Query } from "@nestjs/common";
+import { ApiOperation, ApiQuery, ApiTags } from "@nestjs/swagger";
+import { Prisma } from "@desiconnect/database";
+import { marketBySlug, type CategoryDto, type SitemapDto } from "@desiconnect/contracts";
 import { Public } from "../auth/decorators";
 import { notFound } from "../common/errors";
 import { PrismaService } from "../common/prisma.service";
@@ -13,12 +14,13 @@ export class CategoriesController {
   @Public()
   @Get()
   @ApiOperation({ summary: "All active categories with subcategories and published listing counts" })
-  async list(): Promise<CategoryDto[]> {
-    const [categories, counts] = await Promise.all([
+  @ApiQuery({ name: "market", required: false, description: "Count only listings in this market (e.g. dfw, nj)" })
+  async list(@Query("market") marketSlug?: string): Promise<CategoryDto[]> {
+    const market = marketBySlug(marketSlug);
+    const [categories, countBy] = await Promise.all([
       this.prisma.category.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } }),
-      this.prisma.listing.groupBy({ by: ["categoryId"], where: { status: "PUBLISHED", deletedAt: null }, _count: { _all: true } }),
+      market ? this.countsNear(market.center.latitude, market.center.longitude, market.radiusMiles) : this.countsAll(),
     ]);
-    const countBy = new Map(counts.map((c) => [c.categoryId, c._count._all]));
     const parents = categories.filter((c) => !c.parentId);
     return parents.map((p) => {
       const children = categories.filter((c) => c.parentId === p.id);
@@ -32,6 +34,22 @@ export class CategoriesController {
         children: childDtos,
       };
     });
+  }
+
+  private async countsAll(): Promise<Map<string, number>> {
+    const counts = await this.prisma.listing.groupBy({ by: ["categoryId"], where: { status: "PUBLISHED", deletedAt: null }, _count: { _all: true } });
+    return new Map(counts.map((c) => [c.categoryId, c._count._all]));
+  }
+
+  /** Published listings within a market's radius (remote jobs excluded, as they belong to no market). */
+  private async countsNear(lat: number, lng: number, radiusMiles: number): Promise<Map<string, number>> {
+    const rows = await this.prisma.$queryRaw<{ categoryId: string; n: bigint }[]>(Prisma.sql`
+      SELECT l."categoryId", count(*)::bigint AS n
+      FROM listings l JOIN locations loc ON loc.id = l."locationId"
+      WHERE l.status = 'PUBLISHED' AND l."deletedAt" IS NULL
+        AND ST_DWithin(loc.geog, ST_SetSRID(ST_MakePoint(${lng}, ${lat}), 4326)::geography, ${radiusMiles * 1609.344})
+      GROUP BY l."categoryId"`);
+    return new Map(rows.map((r) => [r.categoryId, Number(r.n)]));
   }
 
   @Public()

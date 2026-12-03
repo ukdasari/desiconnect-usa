@@ -6,23 +6,25 @@ import { ListingMini, ListingRow } from "@/components/listing";
 import { ButtonLink, EmptyState } from "@/components/ui";
 import { apiOrNull } from "@/lib/api";
 import { getMe } from "@/lib/session";
+import { getMarket, marketQuery } from "@/lib/market";
 
 export const metadata: Metadata = {
   title: "Community: associations, temples and groups",
-  description: "Telugu, Tamil, Gujarati and other associations, temples, cultural groups and volunteer organizations across Dallas–Fort Worth, with their upcoming events.",
+  description: "Telugu, Tamil, Gujarati and other associations, temples, cultural groups and volunteer organizations in Dallas–Fort Worth and New Jersey, with their upcoming events.",
   alternates: { canonical: "/community" },
 };
 
 export default async function CommunityPage() {
+  const market = await getMarket();
   const [orgs, events, me] = await Promise.all([
-    apiOrNull<ListingSummaryDto[]>("/search", { auth: false, revalidate: 300, query: { category: "community", anywhere: 1, pageSize: 30, sort: "relevance" } }).then((r) => r?.data ?? []).catch(() => []),
-    apiOrNull<ListingSummaryDto[]>("/events", { auth: false, revalidate: 300, query: { pageSize: 6 } }).then((r) => r?.data ?? []).catch(() => []),
+    apiOrNull<ListingSummaryDto[]>("/search", { auth: false, revalidate: 300, query: { category: "community", ...marketQuery(market), pageSize: 30, sort: "relevance" } }).then((r) => r?.data ?? []).catch(() => []),
+    apiOrNull<ListingSummaryDto[]>("/events", { auth: false, revalidate: 300, query: { ...marketQuery(market), pageSize: 6 } }).then((r) => r?.data ?? []).catch(() => []),
     getMe(),
   ]);
   return (
     <div className="container-page py-10">
       <section className="relative overflow-hidden rounded-[2rem] bg-peacock px-6 py-10 text-white md:px-10">
-        <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold"><Users className="size-3.5" aria-hidden /> Dallas–Fort Worth</p>
+        <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold"><Users className="size-3.5" aria-hidden /> {market.name}</p>
         <h1 className="mt-4 text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">Community</h1>
         <p className="mt-3 max-w-2xl text-white/85">Associations, temples, cultural groups and volunteer organizations, and what they&rsquo;re putting on next. Run a community group? List it free and post your events.</p>
         <div className="mt-6 flex flex-wrap gap-3">

@@ -9,10 +9,11 @@ import { createHash, randomUUID } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { CATEGORIES } from "@desiconnect/contracts";
-import { DFW_CITIES, DFW_ZIPS, MARKETS, US_METROS, type GeoSeed } from "./geo";
+import { DFW_CITIES, DFW_ZIPS, MARKETS, NJ_CITIES, US_METROS, type GeoSeed } from "./geo";
 import { DEMO_EVENTS, DEMO_JOBS, DEMO_PROPERTIES, DEMO_SERVICES } from "./demo";
 import { RESTAURANTS, type RestaurantSeed } from "./restaurants";
 import { DIRECTORY, type DirectorySeed } from "./directory";
+import { NJ_DIRECTORY } from "./nj-directory";
 
 const prisma = new PrismaClient();
 
@@ -43,9 +44,9 @@ function jitter(seed: string, scale = 0.03): number {
   return ((Math.abs(h) % 1000) / 1000 - 0.5) * scale;
 }
 
-const allPlaces: GeoSeed[] = [...DFW_CITIES, ...US_METROS];
-function cityCoords(city: string): { state: string; lat: number; lng: number } {
-  const place = allPlaces.find(([c]) => c === city);
+const allPlaces: GeoSeed[] = [...DFW_CITIES, ...NJ_CITIES, ...US_METROS];
+function cityCoords(city: string, state?: string): { state: string; lat: number; lng: number } {
+  const place = allPlaces.find(([c, st]) => c === city && (!state || st === state));
   if (!place) throw new Error(`Seed city missing from gazetteer: ${city}`);
   return { state: place[1], lat: place[2], lng: place[3] };
 }
@@ -74,7 +75,7 @@ async function seedCategories() {
 
 async function seedGeo() {
   await prisma.geoPlace.deleteMany();
-  const rows = [...DFW_CITIES, ...DFW_ZIPS, ...US_METROS].map(([city, state, latitude, longitude, zipCode]) => ({
+  const rows = [...DFW_CITIES, ...NJ_CITIES, ...DFW_ZIPS, ...US_METROS].map(([city, state, latitude, longitude, zipCode]) => ({
     city, state, latitude, longitude, zipCode: zipCode ?? null,
   }));
   await prisma.geoPlace.createMany({ data: rows });
@@ -85,7 +86,7 @@ async function seedGeo() {
       create: { ...m, launchedAt: m.isActive ? new Date() : null },
     });
   }
-  console.log(`✓ ${rows.length} gazetteer places, ${MARKETS.length} markets (DFW active)`);
+  console.log(`✓ ${rows.length} gazetteer places, ${MARKETS.length} markets (${MARKETS.filter((m) => m.isActive).map((m) => m.slug).join(", ")} active)`);
 }
 
 async function clearDemoData() {
@@ -124,8 +125,8 @@ async function createDemoUser(email: string, name: string, roles: Prisma.UserRol
   });
 }
 
-async function createLocation(city: string, seed: string, addressLine?: string, showExact = false) {
-  const c = cityCoords(city);
+async function createLocation(city: string, seed: string, addressLine?: string, showExact = false, state?: string) {
+  const c = cityCoords(city, state);
   return prisma.location.create({
     data: {
       city, state: c.state, addressLine: addressLine ?? null,
@@ -417,29 +418,32 @@ async function seedRestaurants() {
 /** Real DFW temples, Indian grocery stores and community organizations from public listings (see directory.ts). */
 export const DIRECTORY_SOURCE = "import:dfw-directory";
 
-const DIRECTORY_KIND: Record<DirectorySeed["category"], string> = { temples: "temple", grocery: "store", organizations: "organization" };
+const DIRECTORY_KIND: Record<DirectorySeed["category"], string> = { temples: "temple", grocery: "store", organizations: "organization", restaurants: "restaurant" };
+const STATE_NAMES: Record<string, string> = { TX: "Texas", NJ: "New Jersey" };
 
 export function directoryDescription(d: DirectorySeed): string {
   const kind = DIRECTORY_KIND[d.category];
   return [
-    `${d.about} ${d.name} is in ${d.city}, Texas.`,
+    `${d.about} ${d.name} is in ${d.city}, ${STATE_NAMES[d.state ?? "TX"] ?? d.state}.`,
     `1StopDesi listed this ${kind} from public information. It hasn't claimed or confirmed this listing yet, so check details${d.category === "organizations" ? " and upcoming events" : " and hours"} before you go.`,
     `Run this ${kind}? Contact 1StopDesi to claim the listing and keep it up to date.`,
   ].join("\n\n");
 }
 
 function directoryId(d: DirectorySeed): string {
-  const h = createHash("sha1").update(`dfw-directory:${d.category}|${d.name.toLowerCase()}|${d.city.toLowerCase()}|${(d.address ?? "").toLowerCase()}`).digest("hex");
+  const h = createHash("sha1").update(`dfw-directory:${d.category}|${d.name.toLowerCase()}|${d.city.toLowerCase()}|${(d.address ?? "").toLowerCase()}${d.state && d.state !== "TX" ? `|${d.state}` : ""}`).digest("hex");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-b${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
+
+const ALL_DIRECTORY: DirectorySeed[] = [...DIRECTORY, ...NJ_DIRECTORY];
 
 async function seedDirectory() {
   const owner = await prisma.user.findUnique({ where: { email: DIRECTORY_EMAIL } });
   if (!owner) throw new Error("Directory user is missing; seedRestaurants runs first");
-  const categories = new Map((await prisma.category.findMany({ where: { slug: { in: [...new Set(DIRECTORY.map((d) => d.category))] } } })).map((c) => [c.slug, c.id]));
+  const categories = new Map((await prisma.category.findMany({ where: { slug: { in: [...new Set(ALL_DIRECTORY.map((d) => d.category))] } } })).map((c) => [c.slug, c.id]));
   let created = 0, updated = 0, claimed = 0;
   const now = Date.now();
-  for (const [i, d] of DIRECTORY.entries()) {
+  for (const [i, d] of ALL_DIRECTORY.entries()) {
     const categoryId = categories.get(d.category);
     if (!categoryId) throw new Error(`Category '${d.category}' is missing; run seedCategories first`);
     const id = directoryId(d);
@@ -457,13 +461,13 @@ async function seedDirectory() {
       continue;
     }
     if (existing) {
-      const c = cityCoords(d.city);
+      const c = cityCoords(d.city, d.state);
       await prisma.location.update({ where: { id: existing.locationId }, data: { city: d.city, state: c.state, addressLine: d.address ?? null, showExact: !!d.address } });
       await prisma.listing.update({ where: { id }, data: { ...data, categoryId } });
       updated++;
       continue;
     }
-    const location = await createLocation(d.city, d.name, d.address, !!d.address);
+    const location = await createLocation(d.city, d.name, d.address, !!d.address, d.state);
     await prisma.listing.create({
       data: {
         id,
@@ -483,7 +487,7 @@ async function seedDirectory() {
     });
     created++;
   }
-  console.log(`✓ ${DIRECTORY.length} DFW temples, grocery stores and community organizations (${created} new, ${updated} updated, ${claimed} claimed)`);
+  console.log(`✓ ${ALL_DIRECTORY.length} directory listings: DFW ${DIRECTORY.length}, NJ ${NJ_DIRECTORY.length} (${created} new, ${updated} updated, ${claimed} claimed)`);
 }
 
 async function main() {

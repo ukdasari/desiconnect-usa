@@ -21,7 +21,7 @@ export class BookingController {
   }
 
   @Put("provider/booking")
-  @ApiOperation({ summary: "Turn online booking on or off and set weekly hours (America/Chicago)" })
+  @ApiOperation({ summary: "Turn online booking on or off and set weekly hours (in the business's local time zone)" })
   @ApiZodBody(bookingSettingsSchema)
   save(@CurrentUser() user: AuthUser, @ZodBody(bookingSettingsSchema) body: BookingSettingsInput) {
     return this.booking.saveSettings(user, body);

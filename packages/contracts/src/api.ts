@@ -404,12 +404,14 @@ export interface AppointmentDto {
   phone: string | null;
   listing: { id: string; slug: string; title: string } | null;
   provider: { id: string; businessName: string };
+  /** The business's local time zone, for showing the time (e.g. America/New_York). */
+  timeZone: string;
   /** Present for the business only. */
   requester?: { name: string | null; email: string };
   createdAt: string;
 }
 
-/** GET /listings/:id/slots: open booking times, grouped by day (America/Chicago). */
+/** GET /listings/:id/slots: open booking times, grouped by day in the business's local time zone. */
 export interface SlotsDto {
   timezone: string;
   slotMinutes: number;

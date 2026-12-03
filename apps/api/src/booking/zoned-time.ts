@@ -1,4 +1,4 @@
-/** Small time-zone helpers (no library): DFW bookings use America/Chicago, including daylight saving. */
+/** Small time-zone helpers (no library), honoring daylight saving. Bookings use the business's state time zone; Central is the default. */
 export const BOOKING_TZ = "America/Chicago";
 
 /** Offset in minutes of `tz` from UTC at the given instant (e.g. -300 for CDT). */

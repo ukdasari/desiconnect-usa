@@ -14,6 +14,7 @@ import {
   WORK_ARRANGEMENTS,
   getCategory,
   type ListingDetailDto,
+  timeZoneForState,
 } from "@desiconnect/contracts";
 import { createListing, onboardProvider, respondToInquiry, submitCredential, updateListing } from "@/app/actions/provider";
 import { initialState, type ActionState } from "@/lib/action-state-client";
@@ -138,7 +139,7 @@ export function CredentialForm() {
           <Input id="cr-exp" name="expiresAt" type="date" defaultValue={v(state, "expiresAt")} />
         </Field>
       </div>
-      <Field label="Issuing authority (optional)" htmlFor="cr-auth" hint="For example, State Bar of Texas or Texas Department of Insurance.">
+      <Field label="Issuing authority (optional)" htmlFor="cr-auth" hint="For example, State Bar of Texas, New Jersey Courts or your state's insurance department.">
         <Input id="cr-auth" name="issuingAuthority" defaultValue={v(state, "issuingAuthority")} />
       </Field>
       <SubmitButton variant="secondary" pendingText="Submitting…">Submit for verification</SubmitButton>
@@ -148,11 +149,11 @@ export function CredentialForm() {
 
 // ---------------------------------------------------------------- listing editor
 
-const local = (iso: string | null | undefined) => {
+const local = (iso: string | null | undefined, state?: string | null) => {
   if (!iso) return "";
-  // Show in Central time for the datetime-local input.
+  // Show in the listing's own time zone for the datetime-local input.
   const d = new Date(iso);
-  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(d);
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timeZoneForState(state), year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(d);
   const g = (t: string) => parts.find((p) => p.type === t)?.value ?? "00";
   return `${g("year")}-${g("month")}-${g("day")}T${g("hour") === "24" ? "00" : g("hour")}:${g("minute")}`;
 };
@@ -200,10 +201,10 @@ export function ListingForm({ listing, defaultCategory, canPostServices }: { lis
           <h2 className="text-lg font-bold">Event details</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Starts (Central time)" htmlFor="lf-start" error={e(state, "event.startAt")} required>
-              <Input id="lf-start" name="startAt" type="datetime-local" required defaultValue={v(state, "startAt", local(listing?.event?.startAt))} />
+              <Input id="lf-start" name="startAt" type="datetime-local" required defaultValue={v(state, "startAt", local(listing?.event?.startAt, listing?.location?.state))} />
             </Field>
             <Field label="Ends (optional)" htmlFor="lf-end" error={e(state, "event.endAt")}>
-              <Input id="lf-end" name="endAt" type="datetime-local" defaultValue={v(state, "endAt", local(listing?.event?.endAt))} />
+              <Input id="lf-end" name="endAt" type="datetime-local" defaultValue={v(state, "endAt", local(listing?.event?.endAt, listing?.location?.state))} />
             </Field>
             <Field label="Venue" htmlFor="lf-venue" error={e(state, "event.venue")} required>
               <Input id="lf-venue" name="venue" required defaultValue={v(state, "venue", listing?.event?.venue)} />
