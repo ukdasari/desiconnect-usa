@@ -7,6 +7,8 @@ import { api } from "@/lib/api";
 import { fromError, formValues, str, type ActionState } from "@/lib/action-state";
 import { AUTH_MODE, client, COOKIES, oidcConfig, settings } from "@/lib/oidc";
 import { clearSession, LOCATION_COOKIE, setSession } from "@/lib/session";
+import { DEFAULT_MARKET, marketByPath, marketForLocation } from "@desiconnect/contracts";
+import { marketHref } from "@/lib/market-path";
 
 /** Only allow same-site relative redirects after sign-in. */
 function safeNext(value: string | undefined) {
@@ -110,7 +112,13 @@ export async function setLocation(fd: FormData) {
       back = undefined;
     }
   }
-  redirect(back && back.startsWith("/") && !back.startsWith("//") ? back : "/");
+  // Same page, at the address for the newly chosen city (/nj/restaurants -> /restaurants after picking Plano).
+  const safe = back && back.startsWith("/") && !back.startsWith("//") ? back : "/";
+  const m = value && "city" in value ? marketForLocation(value.city, value.state) : DEFAULT_MARKET;
+  const prefixed = /^\/([a-z-]+)(\/.*)?$/.exec(safe);
+  const inMarket = prefixed && marketByPath(prefixed[1]);
+  const target = inMarket ? (prefixed![2] ? marketHref(m, prefixed![2]) : `/${m.path}`) : safe === "/" ? "/" : marketHref(m, safe);
+  redirect(target);
 }
 
 export async function setLanguage(fd: FormData) {

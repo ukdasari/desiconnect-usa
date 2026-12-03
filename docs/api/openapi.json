@@ -6326,7 +6326,16 @@
       },
       "get": {
         "operationId": "PaymentsController_activeAds",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "market",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": ""
@@ -6337,7 +6346,7 @@
             "bearer": []
           }
         ],
-        "summary": "Live partner ads for the panel",
+        "summary": "Live partner ads for the panel, optionally for one city (?market=nj)",
         "tags": [
           "payments"
         ]

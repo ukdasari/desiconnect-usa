@@ -4,6 +4,8 @@ import { LIVE_MARKETS, MARKETS } from "@desiconnect/contracts";
 import { logout, setLocation } from "@/app/actions/auth";
 import { getLocation, getMe } from "@/lib/session";
 import { getT, LANGS, type MessageKey } from "@/lib/i18n";
+import { marketForLocation } from "@desiconnect/contracts";
+import { marketHref } from "@/lib/market-path";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 import { NavMenu } from "./nav-menu";
@@ -36,7 +38,9 @@ const popover = "fixed inset-x-4 top-16 z-40 sm:absolute sm:inset-x-auto sm:top-
 
 export async function SiteHeader() {
   const [me, loc, t] = await Promise.all([getMe(), getLocation(), getT()]);
-  const label = (n: { href: string; key: MessageKey }) => ({ href: n.href, label: t(n.key) });
+  const market = marketForLocation(loc.city, loc.state);
+  const mh = (href: string) => marketHref(market, href);
+  const label = (n: { href: string; key: MessageKey }) => ({ href: mh(n.href), label: t(n.key) });
   const services = SERVICES.map((n) => ({ ...label(n), hint: t(`${n.key}.hint` as MessageKey) }));
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
@@ -44,12 +48,12 @@ export async function SiteHeader() {
         Skip to content
       </a>
       <div className="container-page flex h-16 items-center gap-2 sm:gap-3">
-        <Logo />
+        <Logo href={`/${market.path}`} />
         <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 xl:flex">
           {NAV_BEFORE.map((n) => <TopLink key={n.href} {...label(n)} />)}
           <NavMenu label={t("nav.services")} items={services} />
           {NAV_AFTER.map((n) => <TopLink key={n.href} {...label(n)} />)}
-          <Link href="/ai" className="ml-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.95rem] font-semibold text-peacock-2 hover:bg-peacock-soft dark:text-marigold">
+          <Link href={mh("/ai")} className="ml-0.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.95rem] font-semibold text-peacock-2 hover:bg-peacock-soft dark:text-marigold">
             <Sparkles className="size-4" aria-hidden />
             Desi AI
           </Link>
@@ -69,8 +73,9 @@ export async function SiteHeader() {
               <p className="mt-0.5 text-sm text-ink-2">Live in {LIVE_MARKETS.map((m) => m.name).join(" and ")}, with more cities coming. Any US city works for search.</p>
               <p className="mt-2 flex flex-wrap gap-1.5 text-sm">
                 {LIVE_MARKETS.map((m) => (
-                  <Link key={m.slug} href={`/${m.path}`} prefetch={false} className="rounded-full border border-line px-3 py-1 font-semibold hover:border-ink-2">{m.name}</Link>
+                  <a key={m.slug} href={`/${m.path}`} className="rounded-full border border-line px-3 py-1 font-semibold hover:border-ink-2">{m.name}</a>
                 ))}
+                <a href="/" className="rounded-full px-3 py-1 font-semibold text-peacock-2 hover:underline dark:text-marigold">All cities</a>
               </p>
               <label htmlFor="loc-place" className="mt-3 block text-sm font-medium">City</label>
               <select id="loc-place" name="place" defaultValue={loc.city && loc.state ? `${loc.city}|${loc.state}` : ""} className="mt-1 h-10 w-full rounded-xl border border-line bg-surface px-3">
@@ -124,8 +129,8 @@ export async function SiteHeader() {
             </summary>
             <nav aria-label="Mobile" className={popover}>
               <ul className="space-y-0.5">
-                {NAV.map((n) => <MenuLink key={n.href} href={n.href}>{t(n.key)}</MenuLink>)}
-                <MenuLink href="/ai">Desi AI</MenuLink>
+                {NAV.map((n) => <MenuLink key={n.href} href={mh(n.href)}>{t(n.key)}</MenuLink>)}
+                <MenuLink href={mh("/ai")}>Desi AI</MenuLink>
                 {!me ? <MenuLink href="/login">{t("nav.signIn")}</MenuLink> : null}
               </ul>
               <LanguageSwitcher lang={t.lang} label={t("nav.language")} options={LANGS} className="mt-3 border-t border-line pt-3" />

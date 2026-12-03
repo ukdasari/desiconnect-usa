@@ -1,17 +1,36 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { marketByPath, marketForLocation } from "@desiconnect/contracts";
+import { DEFAULT_MARKET, marketByPath, marketForLocation, type Market } from "@desiconnect/contracts";
+import { isMarketable } from "@/lib/market-path";
 import { AUTH_MODE, client, COOKIES, oidcConfig, sessionCookies, toTokenSet } from "@/lib/oidc";
 
 const LOCATION_COOKIE = "dc_loc";
 
-/** Visiting a market's page (/nj, /dallas) makes that market the visitor's area, unless they already picked a town in it. */
-function marketLocation(request: NextRequest): string | null {
-  const m = /^\/([a-z-]+)\/?$/.exec(request.nextUrl.pathname);
+const isPrefetch = (h: Headers) => !!(h.get("next-router-prefetch") || h.get("purpose") === "prefetch" || h.get("sec-purpose")?.includes("prefetch"));
+
+/** The market named by the first path segment (/nj, /nj/restaurants), and the rest of the path. */
+function marketPath(pathname: string): { market: Market; rest: string } | null {
+  const m = /^\/([a-z-]+)(\/.*)?$/.exec(pathname);
   const market = m ? marketByPath(m[1]) : undefined;
   if (!market) return null;
+  const rest = m![2] && m![2] !== "/" ? m![2].replace(/\/$/, "") : "";
+  if (rest && !isMarketable(rest)) return null;
+  return { market, rest };
+}
+
+/** The market of the visitor's saved area. */
+function savedMarket(request: NextRequest): Market {
+  try {
+    const saved = JSON.parse(request.cookies.get(LOCATION_COOKIE)?.value ?? "null") as { city?: string; state?: string } | null;
+    return saved?.city || saved?.state ? marketForLocation(saved.city, saved.state) : DEFAULT_MARKET;
+  } catch {
+    return DEFAULT_MARKET;
+  }
+}
+
+/** Visiting a market's pages (/nj, /nj/restaurants, /dallas) makes that market the visitor's area, unless they already picked a town in it. */
+function marketLocation(request: NextRequest, market: Market): string | null {
   // Only a real visit changes the area, never a background prefetch of a link to the page.
-  const h = request.headers;
-  if (h.get("next-router-prefetch") || h.get("purpose") === "prefetch" || h.get("sec-purpose")?.includes("prefetch")) return null;
+  if (isPrefetch(request.headers)) return null;
   try {
     const saved = JSON.parse(request.cookies.get(LOCATION_COOKIE)?.value ?? "null") as { city?: string; state?: string } | null;
     if (saved?.city && marketForLocation(saved.city, saved.state).slug === market.slug && saved.state === market.state) return null;
@@ -56,14 +75,28 @@ export async function proxy(request: NextRequest) {
   if (refreshed) for (const [name, value] of refreshed) request.cookies.set(name, value);
   if (signedOut) for (const name of [COOKIES.session, COOKIES.refresh, COOKIES.expires, COOKIES.idToken]) request.cookies.delete(name);
 
-  const area = marketLocation(request);
+  const { pathname, search } = request.nextUrl;
+  const inMarket = marketPath(pathname);
+  const area = inMarket ? marketLocation(request, inMarket.market) : null;
   if (area) request.cookies.set(LOCATION_COOKIE, area);
+
+  // A New Jersey visitor opening /restaurants (or any public page) goes to /nj/restaurants; DFW keeps plain addresses.
+  if (!inMarket && request.method === "GET" && isMarketable(pathname)) {
+    const m = savedMarket(request);
+    if (m.slug !== DEFAULT_MARKET.slug) {
+      const tail = pathname === "/" ? "" : pathname.replace(/\/$/, "");
+      return NextResponse.redirect(new URL(`/${m.path}${tail}${search}`, request.url));
+    }
+  }
 
   const isPrivate = PRIVATE.some((re) => re.test(request.nextUrl.pathname));
   const hasSession = request.cookies.has(COOKIES.session);
   const res = isPrivate && !hasSession
     ? NextResponse.redirect(new URL(`/login?next=${encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search)}`, request.url))
-    : NextResponse.next({ request: { headers: request.headers } });
+    : inMarket?.rest
+      ? // /nj/restaurants renders the shared /restaurants page for that market; the address stays /nj/restaurants.
+        NextResponse.rewrite(new URL(`${inMarket.rest}${search}`, request.url), { request: { headers: request.headers } })
+      : NextResponse.next({ request: { headers: request.headers } });
 
   if (refreshed) for (const [name, value, opts] of refreshed) res.cookies.set(name, value, opts);
   if (signedOut) for (const name of [COOKIES.session, COOKIES.refresh, COOKIES.expires, COOKIES.idToken]) res.cookies.delete(name);

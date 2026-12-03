@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("mobile visitors can open the menu, search and reach a listing", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/dallas");
   await page.getByLabel("Open menu").click();
   await expect(page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Jobs" })).toBeVisible();
   await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Events" }).click();

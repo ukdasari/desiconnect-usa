@@ -36,7 +36,7 @@ export async function createPartnerAd(_prev: ActionState, fd: FormData): Promise
   let id: string;
   try {
     const form = new FormData();
-    for (const k of ["name", "url", "tileColor", "months"]) form.set(k, str(fd, k) ?? "");
+    for (const k of ["name", "url", "tileColor", "months", "market"]) form.set(k, str(fd, k) ?? "");
     const logo = fd.get("logo");
     if (logo instanceof File && logo.size) form.set("logo", logo, logo.name);
     id = (await api<{ id: string }>("/partner-ads", { method: "POST", formData: form })).data.id;

@@ -455,6 +455,8 @@ export interface PartnerAdDto {
   url: string;
   logoUrl: string;
   tileColor: string | null;
+  /** City (market) whose pages show the tile, e.g. "dfw" or "nj". */
+  market: string;
   status: "AWAITING_PAYMENT" | "IN_REVIEW" | "ACTIVE" | "REJECTED" | "EXPIRED";
   months: number;
   startsAt: string | null;

@@ -1020,6 +1020,8 @@ model PartnerAd {
   url        String
   logoKey    String
   tileColor  String?
+  /// Market whose pages show the tile (e.g. "dfw", "nj").
+  market     String          @default("dfw")
   status     PartnerAdStatus @default(AWAITING_PAYMENT)
   months     Int             @default(1)
   startsAt   DateTime?       @db.Timestamptz(3)
@@ -1029,5 +1031,6 @@ model PartnerAd {
   updatedAt  DateTime        @updatedAt @db.Timestamptz(3)
 
   @@index([status, endsAt])
+  @@index([market, status])
   @@map("partner_ads")
 }

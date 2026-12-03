@@ -6,8 +6,8 @@ import { usePathname } from "next/navigation";
 import { imageSrc, PARTNERS as BASE_PARTNERS, PARTNERS_HEADING, type Partner } from "@/lib/partners";
 import { cn } from "@/lib/cn";
 
-// Not shown in account, business, admin and sign-in areas.
-const HIDDEN = [/^\/account(\/|$)/, /^\/provider(\/|$)/, /^\/admin(\/|$)/, /^\/login$/, /^\/register$/, /^\/auth(\/|$)/, /^\/listings\/[^/]+\/(apply|claim)$/, /^\/goodbye$/, /^\/unsubscribe$/];
+// Not shown on the city chooser (1stopdesi.com) or in account, business, admin and sign-in areas.
+const HIDDEN = [/^\/$/, /^\/account(\/|$)/, /^\/provider(\/|$)/, /^\/admin(\/|$)/, /^\/login$/, /^\/register$/, /^\/auth(\/|$)/, /^\/listings\/[^/]+\/(apply|claim)$/, /^\/goodbye$/, /^\/unsubscribe$/];
 
 function Tile({ p, compact }: { p: Partner; compact?: boolean }) {
   const body = p.logo ? (
@@ -35,11 +35,39 @@ function Tile({ p, compact }: { p: Partner; compact?: boolean }) {
 }
 
 /** "rail": sticky column beside the content on wide screens. "strip": scrolling row above the footer on smaller screens. */
-export function PartnerRail({ variant, extra = [] }: { variant: "rail" | "strip"; extra?: Partner[] }) {
+/** Shown when a city has no sponsors yet. */
+function BecomeSponsor({ city, compact }: { city: string; compact?: boolean }) {
+  return (
+    <a href="/provider/partner" className={cn("flex flex-col items-center justify-center rounded-2xl border border-dashed border-marigold bg-haldi px-3 text-center hover:border-marigold-strong", compact ? "h-16 w-56" : "py-6")}>
+      <span className="font-display text-[0.95rem] font-bold leading-tight text-ink">Become a {city} sponsor</span>
+      <span className="mt-0.5 text-xs text-ink-2">Put your logo here for the community</span>
+    </a>
+  );
+}
+
+export function PartnerRail({ variant, extra = [], market }: { variant: "rail" | "strip"; extra?: Partner[]; market: { slug: string; name: string } }) {
   const pathname = usePathname();
   if (HIDDEN.some((re) => re.test(pathname))) return null;
-  // Hand-picked partners first, then paid self-serve partner ads.
-  const PARTNERS = [...BASE_PARTNERS, ...extra];
+  // This city's hand-picked partners first, then its paid self-serve partner ads.
+  const PARTNERS = [...BASE_PARTNERS.filter((p) => (p.market ?? "dfw") === market.slug), ...extra];
+
+  if (!PARTNERS.length) {
+    return variant === "rail" ? (
+      <aside aria-label={PARTNERS_HEADING} className="hidden w-52 shrink-0 self-stretch py-10 xl:block">
+        <div className="sticky top-24">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-2">{PARTNERS_HEADING}</h2>
+          <div className="mt-3"><BecomeSponsor city={market.name} /></div>
+        </div>
+      </aside>
+    ) : (
+      <section aria-label={PARTNERS_HEADING} className="border-t border-line py-6 xl:hidden">
+        <div className="container-page">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-2">{PARTNERS_HEADING}</h2>
+          <div className="mt-3"><BecomeSponsor city={market.name} compact /></div>
+        </div>
+      </section>
+    );
+  }
 
   if (variant === "rail") {
     return (

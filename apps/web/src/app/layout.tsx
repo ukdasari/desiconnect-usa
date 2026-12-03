@@ -5,6 +5,7 @@ import { apiOrNull } from "@/lib/api";
 import type { Partner } from "@/lib/partners";
 import { SiteFooter } from "@/components/site-footer";
 import { getLang, HTML_LANG } from "@/lib/i18n";
+import { getMarket } from "@/lib/market";
 import { PartnerRail } from "@/components/partner-rail";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme";
@@ -27,13 +28,15 @@ export const viewport: Viewport = {
 };
 
 /** Paid partner ads that are live (cached for 5 minutes; the panel still works if the API is down). */
-async function partnerAds(): Promise<Partner[]> {
-  const ads = await apiOrNull<PartnerAdDto[]>("/partner-ads", { auth: false, revalidate: 300 }).then((r) => r?.data ?? []).catch(() => []);
-  return ads.map((a) => ({ name: a.name, kind: "Partner", href: a.url, logo: a.logoUrl, tile: a.tileColor ?? undefined }));
+async function partnerAds(market: string): Promise<Partner[]> {
+  const ads = await apiOrNull<PartnerAdDto[]>("/partner-ads", { query: { market }, auth: false, revalidate: 300 }).then((r) => r?.data ?? []).catch(() => []);
+  return ads.map((a) => ({ name: a.name, kind: "Partner", href: a.url, logo: a.logoUrl, tile: a.tileColor ?? undefined, market: a.market }));
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const extra = await partnerAds();
+  const market = await getMarket();
+  const extra = await partnerAds(market.slug);
+  const city = { slug: market.slug, name: market.name };
   return (
     <html lang={HTML_LANG[await getLang()]} suppressHydrationWarning>
       <body className="min-h-dvh">
@@ -41,9 +44,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteHeader />
           <div className="page-with-rail">
             <main id="main" className="min-w-0 xl:flex-1">{children}</main>
-            <PartnerRail variant="rail" extra={extra} />
+            <PartnerRail variant="rail" extra={extra} market={city} />
           </div>
-          <PartnerRail variant="strip" extra={extra} />
+          <PartnerRail variant="strip" extra={extra} market={city} />
           <SiteFooter />
         </ThemeProvider>
         <Analytics />

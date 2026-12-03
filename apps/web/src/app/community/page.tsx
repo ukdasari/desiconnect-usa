@@ -7,12 +7,16 @@ import { ButtonLink, EmptyState } from "@/components/ui";
 import { apiOrNull } from "@/lib/api";
 import { getMe } from "@/lib/session";
 import { getMarket, marketQuery } from "@/lib/market";
+import { marketHref } from "@/lib/market-path";
 
-export const metadata: Metadata = {
-  title: "Community: associations, temples and groups",
-  description: "Telugu, Tamil, Gujarati and other associations, temples, cultural groups and volunteer organizations in Dallas–Fort Worth and New Jersey, with their upcoming events.",
-  alternates: { canonical: "/community" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const market = await getMarket();
+  return {
+    title: `Community: associations, temples and groups in ${market.name}`,
+    description: `Telugu, Tamil, Gujarati and other associations, temples, cultural groups and volunteer organizations in ${market.name}, with their upcoming events.`,
+    alternates: { canonical: marketHref(market, "/community") },
+  };
+}
 
 export default async function CommunityPage() {
   const market = await getMarket();

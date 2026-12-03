@@ -471,6 +471,8 @@ export const partnerAdSchema = z.object({
     .optional()
     .or(z.literal("").transform(() => undefined)),
   months: z.coerce.number().int().min(1).max(12),
+  /** City (market) whose pages show the tile. */
+  market: z.enum(["dfw", "nj"]).default("dfw"),
 });
 export type PartnerAdInput = z.infer<typeof partnerAdSchema>;
 

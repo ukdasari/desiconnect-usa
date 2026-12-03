@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import type { PartnerAdDto, PricesDto } from "@desiconnect/contracts";
+import { LIVE_MARKETS, type PartnerAdDto, type PricesDto } from "@desiconnect/contracts";
+import { getMarket } from "@/lib/market";
 import { payPartnerAd } from "@/app/actions/payments";
 import { PartnerAdForm } from "@/components/payments-ui";
 import { Alert, Badge, PageHeader } from "@/components/ui";
@@ -59,7 +60,7 @@ export default async function PartnerPage() {
         {prices?.paymentsEnabled === false ? (
           <Alert className="mt-4" tone="info" title="Online payment isn't switched on yet">Use <Link href="/contact?topic=partner">Contact us</Link> and we'll set it up with you.</Alert>
         ) : (
-          <div className="mt-4"><PartnerAdForm monthCents={month} /></div>
+          <div className="mt-4"><PartnerAdForm monthCents={month} markets={LIVE_MARKETS.map((m) => ({ slug: m.slug, name: m.name }))} defaultMarket={(await getMarket()).slug} /></div>
         )}
       </section>
     </div>

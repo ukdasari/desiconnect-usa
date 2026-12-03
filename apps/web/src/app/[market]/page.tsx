@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { marketByPath } from "@desiconnect/contracts";
-import HomePage from "../page";
+import { MarketHome } from "@/components/market-home";
 import { siteUrl } from "@/lib/seo";
 
 /**
@@ -18,5 +18,5 @@ export async function generateMetadata({ params }: { params: Promise<{ market: s
 
 export default async function MarketHomePage({ params }: { params: Promise<{ market: string }> }) {
   if (!marketByPath((await params).market)) notFound();
-  return <HomePage />;
+  return <MarketHome />;
 }

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Headers, HttpCode, Module, Param, ParseUUIDPipe, Patch, Post, Req, Res, UploadedFile, UseInterceptors } from "@nestjs/common";
+import { Body, Controller, Get, Headers, HttpCode, Module, Param, ParseUUIDPipe, Patch, Post, Req, Res, UploadedFile, UseInterceptors, Query } from "@nestjs/common";
 import type { RawBodyRequest } from "@nestjs/common";
 import { FileInterceptor } from "@nestjs/platform-express";
 import { ApiBearerAuth, ApiConsumes, ApiExcludeEndpoint, ApiOperation, ApiTags } from "@nestjs/swagger";
@@ -94,9 +94,9 @@ export class PaymentsController {
 
   @Public()
   @Get("partner-ads")
-  @ApiOperation({ summary: "Live partner ads for the panel" })
-  activeAds() {
-    return this.partnerAds.active();
+  @ApiOperation({ summary: "Live partner ads for the panel, optionally for one city (?market=nj)" })
+  activeAds(@Query("market") market?: string) {
+    return this.partnerAds.active(market || undefined);
   }
 
   @Public()

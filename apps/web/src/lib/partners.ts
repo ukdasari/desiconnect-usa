@@ -1,4 +1,5 @@
 // Businesses shown in the partner panel beside the page content (strip at the bottom on smaller screens).
+// Each partner shows on one city's pages (`market`, Dallas–Fort Worth by default).
 // To add a logo: put the file in src/assets/partners/, import it here and set `logo`. Without a logo the
 // panel shows the business name. Leave `href` out until the website address is confirmed.
 import agFintax from "@/assets/partners/agfintax.png";
@@ -26,6 +27,8 @@ export interface Partner {
   tile?: string;
   /** Taller, less wide logos (about 2:1) get more height so they read at the same size as wide ones. */
   tall?: boolean;
+  /** City (market slug) whose pages show the tile; Dallas–Fort Worth when left out. */
+  market?: string;
 }
 
 export const PARTNERS_HEADING = "Proudly supported by";

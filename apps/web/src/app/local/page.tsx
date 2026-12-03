@@ -18,7 +18,7 @@ export default function LocalIndex() {
         <section key={m.slug} aria-labelledby={`m-${m.slug}`} className="mt-8">
           <h2 id={`m-${m.slug}`} className="flex items-center gap-2 text-xl font-bold">
             {m.name}
-            {m.live ? <Link href={`/${m.path}`} prefetch={false} className="text-sm font-semibold text-peacock-2 hover:underline dark:text-marigold">{m.name} home</Link> : null}
+            {m.live ? <a href={`/${m.path}`} className="text-sm font-semibold text-peacock-2 hover:underline dark:text-marigold">{m.name} home</a> : null}
             {!m.live ? <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-ink-2">Coming soon</span> : null}
           </h2>
           <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

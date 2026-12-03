@@ -48,7 +48,7 @@ export function BuyTicketsForm({ listingId, priceCents, left, back, signedIn }: 
   );
 }
 
-export function PartnerAdForm({ monthCents }: { monthCents: number }) {
+export function PartnerAdForm({ monthCents, markets, defaultMarket }: { monthCents: number; markets: { slug: string; name: string }[]; defaultMarket: string }) {
   const [state, action] = useActionState(createPartnerAd, initialState);
   const v = state.values ?? {};
   return (
@@ -66,6 +66,11 @@ export function PartnerAdForm({ monthCents }: { monthCents: number }) {
         </Field>
         <Field label="Tile background (optional)" htmlFor="pa-color" hint="Match your logo's background, e.g. #0a0a0a." error={state.fieldErrors?.tileColor}>
           <Input id="pa-color" name="tileColor" placeholder="#ffffff" defaultValue={v.tileColor} />
+        </Field>
+        <Field label="City" htmlFor="pa-market" hint="Your logo shows on this city's pages." error={state.fieldErrors?.market}>
+          <Select id="pa-market" name="market" defaultValue={v.market ?? defaultMarket}>
+            {markets.map((m) => <option key={m.slug} value={m.slug}>{m.name}</option>)}
+          </Select>
         </Field>
         <Field label="How long" htmlFor="pa-months" error={state.fieldErrors?.months}>
           <Select id="pa-months" name="months" defaultValue={v.months ?? "1"}>

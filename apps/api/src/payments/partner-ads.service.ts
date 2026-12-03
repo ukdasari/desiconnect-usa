@@ -35,7 +35,7 @@ export class PartnerAdsService {
     if (!type) throw badRequest("Logo must be a PNG, JPG or WebP image", { logo: ["Use a PNG, JPG or WebP image"] });
     const logoKey = await this.storage.put("partner-logos", file.buffer, type.mime, type.extension);
     const ad = await this.prisma.partnerAd.create({
-      data: { ownerId: user.id, name: input.name, url: input.url, tileColor: input.tileColor ?? null, months: input.months, logoKey },
+      data: { ownerId: user.id, name: input.name, url: input.url, tileColor: input.tileColor ?? null, months: input.months, market: input.market, logoKey },
     });
     return this.toDto(ad);
   }
@@ -47,9 +47,9 @@ export class PartnerAdsService {
   }
 
   /** Live tiles for the panel, oldest first so early supporters keep their place. */
-  async active(): Promise<PartnerAdDto[]> {
+  async active(market?: string): Promise<PartnerAdDto[]> {
     await this.expire();
-    const rows = await this.prisma.partnerAd.findMany({ where: { status: "ACTIVE", endsAt: { gt: new Date() } }, orderBy: { startsAt: "asc" }, take: 30 });
+    const rows = await this.prisma.partnerAd.findMany({ where: { status: "ACTIVE", endsAt: { gt: new Date() }, ...(market ? { market } : {}) }, orderBy: { startsAt: "asc" }, take: 30 });
     return rows.map((r) => this.toDto(r));
   }
 
@@ -99,6 +99,7 @@ export class PartnerAdsService {
       // Served by the website, which proxies /api/v1/partner-ads/:id/logo.
       logoUrl: `/partner-logo/${r.id}`,
       tileColor: r.tileColor,
+      market: r.market,
       status: r.status,
       months: r.months,
       startsAt: r.startsAt?.toISOString() ?? null,
