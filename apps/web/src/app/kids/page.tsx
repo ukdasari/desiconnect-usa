@@ -16,6 +16,12 @@ const CONFIG: ProSectionConfig = {
   listCta: "List your program",
   alertTopic: "kids",
   license: {
+    default: {
+      lead: "Keep kids safe.",
+      body: "Ask coaches, tutors and nannies about background checks. Child care centers must be licensed by the state, and you can find your state\u2019s child care search on",
+      linkLabel: "ChildCare.gov",
+      href: "https://childcare.gov/state-resources",
+    },
     TX: {
       lead: "Keep kids safe.",
       body: "Ask coaches, tutors and nannies about background checks. Daycares and after-school programs in Texas must be licensed, and you can check any of them on the",

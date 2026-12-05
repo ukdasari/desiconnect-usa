@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { MapPin, Phone, Search } from "lucide-react";
-import { LIVE_MARKETS, type CategoryDto, type ListingSummaryDto } from "@desiconnect/contracts";
+import { type CategoryDto, type ListingSummaryDto } from "@desiconnect/contracts";
 import { smartSearch } from "@/app/actions/engagement";
 import { CategoryIcon } from "@/components/category-icon";
 import { DesiAi } from "@/components/desi-ai";
@@ -37,7 +37,6 @@ const SECTION_PAGES: Record<string, string> = { lawyers: "/attorneys", healthcar
 /** A city's home page (/dallas, /nj): search, categories with that city's counts, events, jobs and homes nearby. */
 export async function MarketHome() {
   const [loc, t, market] = await Promise.all([getLocation(), getT(), getMarket()]);
-  const others = LIVE_MARKETS.filter((m) => m.slug !== market.slug);
   const mh = (href: string) => marketHref(market, href);
   const near = { city: loc.city, state: loc.state, zip: loc.zip, radiusMiles: 40 };
   const [categories, events, jobs, homes] = await Promise.all([
@@ -72,11 +71,9 @@ export async function MarketHome() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-semibold">
                 <MapPin className="size-3.5" aria-hidden /> {market.name}
               </span>
-              {others.map((m) => (
-                <a key={m.slug} href={`/${m.path}`} className="text-white/75 underline-offset-2 hover:text-white hover:underline">
-                  Switch to {m.name}
-                </a>
-              ))}
+              <a href="/" className="text-white/75 underline-offset-2 hover:text-white hover:underline">
+                Change city
+              </a>
             </p>
             <h1 className="text-[1.6rem] font-bold leading-[1.1] sm:text-[2rem] md:text-[2.4rem]">
               {t("home.title")}
@@ -105,7 +102,7 @@ export async function MarketHome() {
                     name="where"
                     maxLength={80}
                     defaultValue={loc.zip ?? loc.city ?? ""}
-                    placeholder={market.slug === "nj" ? "Edison or 08820" : "Frisco or 75034"}
+                    placeholder={market.slug === "nj" ? "Edison or 08820" : market.slug === "dfw" ? "Frisco or 75034" : market.center.city}
                     className="h-10 w-full bg-transparent text-base font-medium placeholder:text-ink-2/60 focus:outline-none"
                     aria-label="Near which city or ZIP code?"
                   />
@@ -221,7 +218,7 @@ export async function MarketHome() {
         <div className="grid gap-8 rounded-3xl bg-surface p-6 md:grid-cols-[1fr_1.4fr] md:p-10">
           <div>
             <h2 id="providers-heading" className="text-2xl font-bold md:text-3xl">Run a Desi business? Get found by the people looking for you.</h2>
-            <p className="mt-3 text-ink-2">Listing is free while we launch in {LIVE_MARKETS.map((m) => m.name).join(" and ")}.</p>
+            <p className="mt-3 text-ink-2">Listing is free while we launch in {market.name}.</p>
             <ButtonLink href="/provider/onboarding" className="mt-6">List your business</ButtonLink>
           </div>
           <ol className="grid gap-6 sm:grid-cols-3">

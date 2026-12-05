@@ -9,11 +9,12 @@ import { createHash, randomUUID } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { CATEGORIES } from "@desiconnect/contracts";
-import { DFW_CITIES, DFW_ZIPS, MARKETS, NJ_CITIES, US_METROS, type GeoSeed } from "./geo";
+import { DFW_CITIES, DFW_ZIPS, MARKETS, METRO_TOWNS, NJ_CITIES, US_METROS, type GeoSeed } from "./geo";
 import { DEMO_EVENTS, DEMO_JOBS, DEMO_PROPERTIES, DEMO_SERVICES } from "./demo";
 import { RESTAURANTS, type RestaurantSeed } from "./restaurants";
 import { DIRECTORY, type DirectorySeed } from "./directory";
 import { NJ_DIRECTORY } from "./nj-directory";
+import { METRO_DIRECTORY } from "./metro-directory";
 
 const prisma = new PrismaClient();
 
@@ -44,7 +45,7 @@ function jitter(seed: string, scale = 0.03): number {
   return ((Math.abs(h) % 1000) / 1000 - 0.5) * scale;
 }
 
-const allPlaces: GeoSeed[] = [...DFW_CITIES, ...NJ_CITIES, ...US_METROS];
+const allPlaces: GeoSeed[] = [...DFW_CITIES, ...NJ_CITIES, ...US_METROS, ...METRO_TOWNS];
 function cityCoords(city: string, state?: string): { state: string; lat: number; lng: number } {
   const place = allPlaces.find(([c, st]) => c === city && (!state || st === state));
   if (!place) throw new Error(`Seed city missing from gazetteer: ${city}`);
@@ -75,7 +76,7 @@ async function seedCategories() {
 
 async function seedGeo() {
   await prisma.geoPlace.deleteMany();
-  const rows = [...DFW_CITIES, ...NJ_CITIES, ...DFW_ZIPS, ...US_METROS].map(([city, state, latitude, longitude, zipCode]) => ({
+  const rows = [...DFW_CITIES, ...NJ_CITIES, ...DFW_ZIPS, ...US_METROS, ...METRO_TOWNS].map(([city, state, latitude, longitude, zipCode]) => ({
     city, state, latitude, longitude, zipCode: zipCode ?? null,
   }));
   await prisma.geoPlace.createMany({ data: rows });
@@ -419,7 +420,7 @@ async function seedRestaurants() {
 export const DIRECTORY_SOURCE = "import:dfw-directory";
 
 const DIRECTORY_KIND: Record<DirectorySeed["category"], string> = { temples: "temple", grocery: "store", organizations: "organization", restaurants: "restaurant" };
-const STATE_NAMES: Record<string, string> = { TX: "Texas", NJ: "New Jersey" };
+const STATE_NAMES: Record<string, string> = { TX: "Texas", NJ: "New Jersey", NY: "New York", CA: "California", IL: "Illinois", VA: "Virginia", MD: "Maryland", DC: "Washington, DC", GA: "Georgia", WA: "Washington", MA: "Massachusetts", PA: "Pennsylvania", MI: "Michigan", AZ: "Arizona", NC: "North Carolina", MN: "Minnesota", OH: "Ohio", FL: "Florida", CO: "Colorado" };
 
 export function directoryDescription(d: DirectorySeed): string {
   const kind = DIRECTORY_KIND[d.category];
@@ -435,7 +436,7 @@ function directoryId(d: DirectorySeed): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-b${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
-const ALL_DIRECTORY: DirectorySeed[] = [...DIRECTORY, ...NJ_DIRECTORY];
+const ALL_DIRECTORY: DirectorySeed[] = [...DIRECTORY, ...NJ_DIRECTORY, ...METRO_DIRECTORY];
 
 async function seedDirectory() {
   const owner = await prisma.user.findUnique({ where: { email: DIRECTORY_EMAIL } });
@@ -487,7 +488,7 @@ async function seedDirectory() {
     });
     created++;
   }
-  console.log(`✓ ${ALL_DIRECTORY.length} directory listings: DFW ${DIRECTORY.length}, NJ ${NJ_DIRECTORY.length} (${created} new, ${updated} updated, ${claimed} claimed)`);
+  console.log(`✓ ${ALL_DIRECTORY.length} directory listings: DFW ${DIRECTORY.length}, NJ ${NJ_DIRECTORY.length}, other cities ${METRO_DIRECTORY.length} (${created} new, ${updated} updated, ${claimed} claimed)`);
 }
 
 async function main() {

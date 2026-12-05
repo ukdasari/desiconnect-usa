@@ -26,7 +26,7 @@ export interface LicenseNote { lead: string; body: string; linkLabel: string; hr
 
 /** Fills {area} and {short} in section copy with the visitor's market. */
 export function forArea(text: string, m: Market): string {
-  return text.replaceAll("{area}", m.name).replaceAll("{short}", m.shortName);
+  return text.replaceAll("{area}", m.name).replaceAll("{short}", m.shortName).replaceAll("{state}", m.stateName);
 }
 
 export interface ProSectionConfig {
@@ -42,8 +42,8 @@ export interface ProSectionConfig {
   aiPrompt: string;
   listCta: string;
   alertTopic: string;
-  /** License-check note per state (TX is the fallback). Text may use {area} for the market name. */
-  license: { TX: LicenseNote } & Partial<Record<string, LicenseNote>>;
+  /** License-check note per state, with a general note for states without one. Text may use {area} and {state}. */
+  license: { default: LicenseNote } & Partial<Record<string, LicenseNote>>;
   /** Shown before the general disclaimer (e.g. "For an emergency, call 911."). */
   notePrefix?: string;
   /** Quick links to related pages elsewhere on the site, shown under the tiles. */
@@ -80,7 +80,7 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
   const area = c.areas.find((a) => a.key === one(params.area)) ?? c.areas[0]!;
   const market = await getMarket();
   const counts = await Promise.all(c.areas.map((a) => countFor(a.category, market)));
-  const license = c.license[market.state] ?? c.license.TX;
+  const license = c.license[market.state] ?? c.license.default;
   const Icon = c.icon;
   const headingId = `${c.path.slice(1)}-heading`;
 

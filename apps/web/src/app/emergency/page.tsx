@@ -31,7 +31,10 @@ const CONSULATES: Record<string, { title: string; body: string }> = {
 
 export default async function EmergencyPage() {
   const market = await getMarket();
-  const consulate = CONSULATES[market.state] ?? CONSULATES.TX!;
+  const consulate = CONSULATES[market.state] ?? {
+    title: "Indian consular services",
+    body: `Indian consulates in the US each serve a group of states; the Embassy of India in Washington DC lists which one serves ${market.stateName}. They handle passports, visas, OCI cards and emergency help for Indian citizens.`,
+  };
   return (
     <div className="container-page py-10">
       <div className="rounded-3xl bg-kumkum p-6 text-white md:p-10">

@@ -575,7 +575,7 @@ test.describe("languages, markets and the real directory", () => {
   test("the city guide groups cities by market and marks upcoming ones", async ({ page }) => {
     await page.goto("/local");
     await expect(page.getByRole("heading", { name: /Dallas/ }).first()).toBeVisible();
-    await expect(page.getByText(/Coming soon/).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Houston/ }).first()).toBeVisible();
   });
 
   test("real temples and grocery stores are listed and can be claimed", async ({ page }) => {
@@ -592,7 +592,7 @@ test.describe("city-wise markets", () => {
   test("/nj switches the site to New Jersey and /dallas switches it back", async ({ page }) => {
     await page.goto("/nj");
     await expect(page.locator("main").getByText("New Jersey", { exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "Switch to Dallas–Fort Worth" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Change city" })).toBeVisible();
 
     // The chosen area carries to the rest of the site.
     await page.goto("/restaurants");
@@ -603,8 +603,7 @@ test.describe("city-wise markets", () => {
     await expect(page.getByRole("heading", { name: "Indian consular services in New Jersey" })).toBeVisible();
 
     await page.goto("/nj");
-    await page.getByRole("link", { name: "Switch to Dallas–Fort Worth" }).click();
-    await expect(page).toHaveURL(/\/dallas$/);
+    await page.goto("/dallas");
     await page.goto("/attorneys");
     await expect(page.getByRole("link", { name: /State Bar of Texas/ })).toBeVisible();
   });
@@ -627,11 +626,12 @@ test.describe("city chooser", () => {
   test("1stopdesi.com lists the cities, and each city has its own site and sponsors", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Choose your city" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Coming soon" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^All \d+ cities$/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /^Houston/ }).first()).toBeVisible();
 
     await page.getByRole("link", { name: /New Jersey: open the New Jersey site/ }).click();
     await expect(page).toHaveURL(/\/nj$/);
-    await expect(page.getByRole("link", { name: "Switch to Dallas–Fort Worth" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Change city" })).toBeVisible();
     // New Jersey has no sponsors yet; Dallas sponsors don't show there.
     await page.setViewportSize({ width: 1440, height: 900 });
     await expect(page.getByRole("complementary", { name: "Proudly supported by" }).getByText("Become a New Jersey sponsor")).toBeVisible();
@@ -655,5 +655,27 @@ test.describe("city chooser", () => {
     // Signed-in areas keep one address.
     await page.goto("/login");
     await expect(page).toHaveURL(/\/login$/);
+  });
+});
+
+test.describe("more cities", () => {
+  test("Houston, Chicago and the Bay Area have their own pages, sponsors slot and local listings", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await page.getByRole("link", { name: /^Houston/ }).first().click();
+    await expect(page).toHaveURL(/\/houston$/);
+    await expect(page.locator("main").getByText("Houston", { exact: true }).first()).toBeVisible();
+    await expect(page.getByRole("complementary", { name: "Proudly supported by" }).getByText("Become a Houston sponsor")).toBeVisible();
+    await page.goto("/restaurants");
+    await expect(page).toHaveURL(/\/houston\/restaurants$/);
+    await expect(page.getByRole("link", { name: /Shri Balaji Bhavan/ }).first()).toBeVisible();
+
+    await page.goto("/chicago");
+    await page.goto("/search?q=Balaji");
+    await expect(page).toHaveURL(/\/chicago\/search/);
+    await expect(page.getByRole("link", { name: /Sri Venkateswara Swami \(Balaji\) Temple of Greater Chicago/ }).first()).toBeVisible();
+    // States without their own license notes get a general one, never Texas'.
+    await page.goto("/attorneys");
+    await expect(page.getByRole("link", { name: "directory of state bars and lawyer finders" })).toBeVisible();
   });
 });

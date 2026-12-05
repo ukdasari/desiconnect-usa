@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { ArrowRight, MapPin } from "lucide-react";
-import { LIVE_MARKETS, MARKETS, marketForLocation, type CategoryDto, type Market, type PartnerAdDto } from "@desiconnect/contracts";
+import { LIVE_MARKETS, marketForLocation, type Market, type MarketStatsDto, type PartnerAdDto } from "@desiconnect/contracts";
 import { JsonLd } from "@/components/json-ld";
 import { KolamPattern } from "@/components/kolam";
 import { apiOrNull } from "@/lib/api";
@@ -12,7 +12,7 @@ import { LOCATION_COOKIE } from "@/lib/session";
 
 export const metadata: Metadata = {
   title: { absolute: "1StopDesi: the Desi community marketplace, city by city" },
-  description: `Indian and South Asian restaurants, temples, grocery stores, services, events and sponsors in ${LIVE_MARKETS.map((m) => m.name).join(" and ")}. Pick your city.`,
+  description: `Indian and South Asian restaurants, temples, grocery stores, services, events and sponsors in ${LIVE_MARKETS.length} US cities, from ${LIVE_MARKETS.slice(0, 4).map((m) => m.name).join(", ")} to ${LIVE_MARKETS[LIVE_MARKETS.length - 1]!.name}. Pick your city.`,
   alternates: { canonical: "/" },
 };
 
@@ -23,18 +23,15 @@ interface CityStats {
   shopping: number;
 }
 
-async function statsFor(m: Market): Promise<CityStats | null> {
-  const cats = await apiOrNull<CategoryDto[]>("/categories", { query: { market: m.slug }, auth: false, revalidate: 300 }).then((r) => r?.data ?? null).catch(() => null);
-  if (!cats) return null;
-  const n = (slug: string) => cats.find((c) => c.slug === slug)?.listingCount ?? 0;
-  return { total: cats.reduce((sum, c) => sum + c.listingCount, 0), food: n("food"), community: n("community"), shopping: n("shopping") };
+function toStats(s: MarketStatsDto | undefined): CityStats {
+  const n = (slug: string) => s?.byCategory[slug] ?? 0;
+  return { total: s?.total ?? 0, food: n("food"), community: n("community"), shopping: n("shopping") };
 }
 
-async function sponsorsFor(m: Market): Promise<Partner[]> {
-  const ads = await apiOrNull<PartnerAdDto[]>("/partner-ads", { query: { market: m.slug }, auth: false, revalidate: 300 }).then((r) => r?.data ?? []).catch(() => []);
+function sponsorsFor(m: Market, ads: PartnerAdDto[]): Partner[] {
   return [
     ...PARTNERS.filter((p) => (p.market ?? "dfw") === m.slug),
-    ...ads.map((a) => ({ name: a.name, kind: "Partner", href: a.url, logo: a.logoUrl, tile: a.tileColor ?? undefined })),
+    ...ads.filter((a) => a.market === m.slug).map((a) => ({ name: a.name, kind: "Partner", href: a.url, logo: a.logoUrl, tile: a.tileColor ?? undefined })),
   ];
 }
 
@@ -48,8 +45,13 @@ export default async function CityChooser() {
   } catch {
     saved = null;
   }
-  const cities = await Promise.all(LIVE_MARKETS.map(async (m) => ({ m, stats: await statsFor(m), sponsors: await sponsorsFor(m) })));
-  const upcoming = MARKETS.filter((m) => !m.live);
+  const [allStats, ads] = await Promise.all([
+    apiOrNull<MarketStatsDto[]>("/markets/stats", { auth: false, revalidate: 300 }).then((r) => r?.data ?? []).catch(() => []),
+    apiOrNull<PartnerAdDto[]>("/partner-ads", { auth: false, revalidate: 300 }).then((r) => r?.data ?? []).catch(() => []),
+  ]);
+  const all = LIVE_MARKETS.map((m) => ({ m, stats: toStats(allStats.find((x) => x.market === m.slug)), sponsors: sponsorsFor(m, ads) }));
+  // Cities with listings get a full card; every city is in the grid below.
+  const cities = all.filter((c) => c.stats.food + c.stats.community + c.stats.shopping > 0 || c.sponsors.length > 0);
   const base = siteUrl();
 
   return (
@@ -95,7 +97,7 @@ export default async function CityChooser() {
                   </span>
                   <ArrowRight className="mt-2 size-6 shrink-0 text-ink-2 transition-transform group-hover:translate-x-1" aria-hidden />
                 </span>
-                {stats ? (
+                {stats.total ? (
                   <span className="mt-4 grid grid-cols-3 gap-3 text-center">
                     {[
                       [stats.food, "restaurants"],
@@ -109,7 +111,7 @@ export default async function CityChooser() {
                     ))}
                   </span>
                 ) : null}
-                <span className="mt-4 block text-sm text-ink-2">{m.cities.slice(0, 8).join(" · ")}</span>
+                <span className="mt-4 block text-sm text-ink-2">{m.cities.slice(0, 8).map((c) => c.split(", ")[0]).join(" · ")}</span>
                 <span className="mt-5 block border-t border-line pt-4">
                   <span className="block text-xs font-semibold uppercase tracking-wider text-ink-2">Proudly supported by</span>
                   {sponsors.length ? (
@@ -135,15 +137,22 @@ export default async function CityChooser() {
         </ul>
       </section>
 
-      <section className="container-page mt-10" aria-labelledby="soon-heading">
-        <h2 id="soon-heading" className="text-xl font-bold">Coming soon</h2>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {upcoming.map((m) => (
-            <li key={m.slug} className="rounded-full border border-line px-4 py-2 text-sm font-semibold text-ink-2">{m.name}, {m.state}</li>
+      <section className="container-page mt-12" aria-labelledby="all-heading">
+        <h2 id="all-heading" className="text-2xl font-bold md:text-3xl">All {all.length} cities</h2>
+        <p className="mt-1 text-ink-2">Every city has its own page. Listings are growing city by city; businesses can add themselves anywhere.</p>
+        <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {all.map(({ m, stats }) => (
+            <li key={m.slug}>
+              <a href={`/${m.path}`} className="group flex h-full flex-col rounded-2xl border border-line bg-surface px-4 py-3 hover:border-peacock-2">
+                <span className="font-semibold group-hover:underline">{m.name}</span>
+                <span className="text-xs text-ink-2">{m.stateName}</span>
+                <span className="mt-1.5 text-xs font-semibold text-marigold-strong">{stats.total ? `${stats.total} listings` : "New: add your business"}</span>
+              </a>
+            </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-ink-2">
-          Want 1StopDesi in your city, or want to sponsor one? <Link href="/contact" className="font-semibold text-ink underline">Contact us</Link>.
+        <p className="mt-5 text-sm text-ink-2">
+          Want to sponsor a city or help bring listings to yours? <Link href="/contact" className="font-semibold text-ink underline">Contact us</Link>.
         </p>
       </section>
     </>

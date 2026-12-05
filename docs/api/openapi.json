@@ -2366,6 +2366,21 @@
         ]
       }
     },
+    "/api/v1/markets/stats": {
+      "get": {
+        "operationId": "MarketsController_stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Published listings per market, by top-level category slug",
+        "tags": [
+          "categories"
+        ]
+      }
+    },
     "/api/v1/listings/{idOrSlug}": {
       "get": {
         "operationId": "ListingsController_get",

@@ -27,7 +27,7 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
   if (!provider && !listings.length) {
     return (
       <div className="container-page py-10">
-        <PageHeader title="Share with the community" description="Choose what you'd like to post. Both are free while we launch in Dallas–Fort Worth and New Jersey." />
+        <PageHeader title="Share with the community" description="Choose what you'd like to post. Both are free while we launch city by city." />
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="rounded-3xl border border-line bg-surface p-6">
             <h2 className="text-xl font-bold">List a business or professional service</h2>

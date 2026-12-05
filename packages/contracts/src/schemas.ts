@@ -1,3 +1,4 @@
+import { MARKETS } from "./geo";
 import { z } from "zod";
 import {
   CONTACT_METHODS,
@@ -472,7 +473,7 @@ export const partnerAdSchema = z.object({
     .or(z.literal("").transform(() => undefined)),
   months: z.coerce.number().int().min(1).max(12),
   /** City (market) whose pages show the tile. */
-  market: z.enum(["dfw", "nj"]).default("dfw"),
+  market: z.string().refine((v) => MARKETS.some((m) => m.slug === v), "Choose a city from the list.").default("dfw"),
 });
 export type PartnerAdInput = z.infer<typeof partnerAdSchema>;
 

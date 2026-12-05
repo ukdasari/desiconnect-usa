@@ -16,6 +16,12 @@ const CONFIG: ProSectionConfig = {
   listCta: "List your business",
   alertTopic: "realtors",
   license: {
+    default: {
+      lead: "Check the license.",
+      body: "Real estate agents must be licensed by their state. \u201cVerified\u201d means we reviewed it. You can find any state\u2019s license lookup through",
+      linkLabel: "ARELLO, the association of real estate license regulators",
+      href: "https://www.arello.com/",
+    },
     TX: {
       lead: "Check the license.",
       body: "Agents in Texas must be licensed by the Texas Real Estate Commission. “Verified” means we reviewed it. You can look anyone up on the",

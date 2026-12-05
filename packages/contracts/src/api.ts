@@ -464,3 +464,10 @@ export interface PartnerAdDto {
   reviewNote: string | null;
   owner?: { name: string | null; email: string };
 }
+
+/** GET /markets/stats: published listings per city, by top-level category slug (e.g. food, community, shopping). */
+export interface MarketStatsDto {
+  market: string;
+  total: number;
+  byCategory: Record<string, number>;
+}

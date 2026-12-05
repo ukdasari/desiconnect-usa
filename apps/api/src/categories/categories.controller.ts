@@ -1,7 +1,7 @@
 import { Controller, Get, Module, Param, Query } from "@nestjs/common";
 import { ApiOperation, ApiQuery, ApiTags } from "@nestjs/swagger";
 import { Prisma } from "@desiconnect/database";
-import { marketBySlug, type CategoryDto, type SitemapDto } from "@desiconnect/contracts";
+import { MARKETS, marketBySlug, type CategoryDto, type MarketStatsDto, type SitemapDto } from "@desiconnect/contracts";
 import { Public } from "../auth/decorators";
 import { notFound } from "../common/errors";
 import { PrismaService } from "../common/prisma.service";
@@ -100,5 +100,40 @@ export class SitemapController {
   }
 }
 
-@Module({ controllers: [CategoriesController, SitemapController] })
+/** Listing counts for every city at once, for the city chooser on 1stopdesi.com. */
+@ApiTags("categories")
+@Controller("markets")
+export class MarketsController {
+  constructor(private readonly prisma: PrismaService) {}
+
+  @Public()
+  @Get("stats")
+  @ApiOperation({ summary: "Published listings per market, by top-level category slug" })
+  async stats(): Promise<MarketStatsDto[]> {
+    const roots = await this.prisma.category.findMany({ where: { parentId: null }, select: { id: true, slug: true } });
+    const children = await this.prisma.category.findMany({ where: { parentId: { not: null } }, select: { id: true, parentId: true } });
+    const rootOf = new Map<string, string>(roots.map((r) => [r.id, r.slug]));
+    for (const c of children) rootOf.set(c.id, rootOf.get(c.parentId!) ?? "");
+    return Promise.all(
+      MARKETS.map(async (m) => {
+        const rows = await this.prisma.$queryRaw<{ categoryId: string; n: bigint }[]>(Prisma.sql`
+          SELECT l."categoryId", count(*)::bigint AS n
+          FROM listings l JOIN locations loc ON loc.id = l."locationId"
+          WHERE l.status = 'PUBLISHED' AND l."deletedAt" IS NULL
+            AND ST_DWithin(loc.geog, ST_SetSRID(ST_MakePoint(${m.center.longitude}, ${m.center.latitude}), 4326)::geography, ${m.radiusMiles * 1609.344})
+          GROUP BY l."categoryId"`);
+        const byCategory: Record<string, number> = {};
+        let total = 0;
+        for (const r of rows) {
+          const slug = rootOf.get(r.categoryId) ?? "";
+          byCategory[slug] = (byCategory[slug] ?? 0) + Number(r.n);
+          total += Number(r.n);
+        }
+        return { market: m.slug, total, byCategory };
+      }),
+    );
+  }
+}
+
+@Module({ controllers: [CategoriesController, SitemapController, MarketsController] })
 export class CategoriesModule {}

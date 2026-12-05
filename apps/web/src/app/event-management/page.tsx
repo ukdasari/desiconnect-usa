@@ -16,7 +16,7 @@ const CONFIG: ProSectionConfig = {
   listCta: "List your business",
   alertTopic: "event-services",
   license: {
-    TX: {
+    default: {
       lead: "Book with confidence.",
       body: "Get a written quote and contract, ask what the deposit covers, and check recent reviews. For venues and caterers, ask about permits and insurance. Questions about a vendor? Read our",
       linkLabel: "terms of service",

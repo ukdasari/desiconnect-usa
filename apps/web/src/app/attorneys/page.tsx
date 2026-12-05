@@ -16,6 +16,12 @@ const CONFIG: ProSectionConfig = {
   listCta: "List your practice",
   alertTopic: "attorneys",
   license: {
+    default: {
+      lead: "Check the bar license.",
+      body: "\u201cVerified\u201d means we reviewed the attorney\u2019s bar admission. Every state bar has a public lawyer lookup; the American Bar Association lists them in its",
+      linkLabel: "directory of state bars and lawyer finders",
+      href: "https://www.americanbar.org/groups/legal_services/flh-home/flh-bar-directories-and-lawyer-finders/",
+    },
     TX: {
       lead: "Check the bar license.",
       body: "\u201cVerified\u201d means we reviewed the attorney\u2019s bar admission. You can also look anyone up on the",

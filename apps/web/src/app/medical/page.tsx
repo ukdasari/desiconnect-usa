@@ -17,6 +17,12 @@ const CONFIG: ProSectionConfig = {
   alertTopic: "medical",
   notePrefix: "In an emergency, call 911.",
   license: {
+    default: {
+      lead: "Check the license.",
+      body: "\u201cVerified\u201d means we reviewed the provider\u2019s medical or professional license. You can look up any US doctor\u2019s license and board actions on",
+      linkLabel: "DocInfo, from the Federation of State Medical Boards",
+      href: "https://www.docinfo.org/",
+    },
     TX: {
       lead: "Check the license.",
       body: "“Verified” means we reviewed the provider’s medical or professional license. You can look up Texas doctors on the",

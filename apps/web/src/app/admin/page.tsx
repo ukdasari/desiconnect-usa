@@ -19,7 +19,7 @@ export default async function AdminPage() {
 
   return (
     <div className="container-page py-10">
-      <PageHeader title="Moderation" description="Dallas–Fort Worth and New Jersey. Approve listings, verify providers and their licenses, and handle reports." />
+      <PageHeader title="Moderation" description="All cities. Approve listings, verify providers and their licenses, and handle reports." />
       <AdminNav current="/admin" />
 
       <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">

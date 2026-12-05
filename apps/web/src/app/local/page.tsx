@@ -6,7 +6,7 @@ import { LOCAL_CITIES } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Desi services by city",
-  description: "Indian restaurants, attorneys, realtors, doctors, events and more, city by city across Dallas–Fort Worth, New Jersey, Houston, Austin and San Antonio.",
+  description: "Indian restaurants, attorneys, realtors, doctors, events and more, city by city across the US.",
   alternates: { canonical: "/local" },
 };
 

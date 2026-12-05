@@ -19,7 +19,7 @@ import { GetAlertsLink } from "@/components/get-alerts";
 import { SearchView } from "@/components/search-view";
 import { buttonClass } from "@/components/ui";
 import { api } from "@/lib/api";
-import type { Market } from "@desiconnect/contracts";
+import { marketTowns, type Market } from "@desiconnect/contracts";
 import { getMarket, marketQuery } from "@/lib/market";
 import { cn } from "@/lib/cn";
 
@@ -74,7 +74,9 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
   const q = one(params.q);
   const city = one(params.city);
   const market = await getMarket();
-  const cities = CITIES[market.slug] ?? market.cities.slice(0, 10);
+  const towns = marketTowns(market);
+  const cities = (CITIES[market.slug] ?? towns.map((t) => t.city)).slice(0, 10);
+  const stateOf = (c: string) => towns.find((t) => t.city === c)?.state ?? market.state;
   const counts = await Promise.all(CUISINES.map((c) => countFor(c.q, market)));
   const total = counts[0];
   const countOf = (label: string) => counts[CUISINES.findIndex((c) => c.label === label)];
@@ -198,7 +200,7 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
               return (
                 <Link
                   key={c}
-                  href={href({ city: active ? "" : c, state: active ? "" : market.state, zip: "", radiusMiles: active ? "" : "10", page: "" })}
+                  href={href({ city: active ? "" : c, state: active ? "" : stateOf(c), zip: "", radiusMiles: active ? "" : "10", page: "" })}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors",
