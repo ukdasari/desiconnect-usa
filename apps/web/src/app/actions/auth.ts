@@ -43,7 +43,9 @@ export async function register(_prev: ActionState, fd: FormData): Promise<Action
     return fromError(err, formValues(fd));
   }
   await setSession(session.token, session.expiresAt);
-  redirect(safeNext(str(fd, "next")));
+  // New members land on their dashboard with a welcome, unless they were on their way somewhere.
+  const next = str(fd, "next");
+  redirect(next && next !== "/account" ? safeNext(next) : "/account?welcome=1");
 }
 
 /** "Email me a sign-in link": works for new accounts, existing ones and forgotten passwords. */
