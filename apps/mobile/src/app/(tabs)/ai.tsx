@@ -12,17 +12,20 @@ import { space, useTheme } from "@/lib/theme";
 
 type Turn = { role: "user"; text: string } | { role: "assistant"; data: AiChatResponseDto } | { role: "error"; text: string };
 
+/** Example questions; {town} becomes the person's town. */
 const STARTERS = [
-  "Find Telugu-speaking immigration attorneys near Frisco",
+  "Find Telugu-speaking immigration attorneys near {town}",
   "Show Indian cultural events this month",
-  "Find a rental home in Prosper under $2,500",
+  "Find a rental home in {town} under $2,500",
   "Find Indian catering for 200 guests",
 ];
 
 export default function AiScreen() {
   const { c } = useTheme();
   const { status } = useAuth();
-  const { location } = useLocation();
+  const { location, market } = useLocation();
+  const town = location.city ?? (market.slug === "dfw" ? "Frisco" : market.center.city);
+  const starters = STARTERS.map((q) => q.replaceAll("{town}", town));
   const [text, setText] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [conversationId, setConversationId] = useState<string>();
@@ -52,7 +55,7 @@ export default function AiScreen() {
   };
 
   const last = [...turns].reverse().find((t): t is Extract<Turn, { role: "assistant" }> => t.role === "assistant");
-  const suggestions = last?.data.suggestions.length ? last.data.suggestions : turns.length ? [] : STARTERS;
+  const suggestions = last?.data.suggestions.length ? last.data.suggestions : turns.length ? [] : starters;
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === "ios" ? "padding" : undefined} keyboardVerticalOffset={90}>

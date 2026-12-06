@@ -5,7 +5,7 @@ import { LANGUAGES } from "@desiconnect/contracts";
 import { Body, Button, Chip, Field, Notice, Screen } from "@/components/ui";
 import { api, errorMessage, fieldError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { toStateCode } from "@/lib/location";
+import { toStateCode, useLocation } from "@/lib/location";
 import { space } from "@/lib/theme";
 
 export default function EditProfile() {
@@ -14,7 +14,8 @@ export default function EditProfile() {
   const [name, setName] = useState(me?.name ?? "");
   const [phone, setPhone] = useState(me?.phone ?? "");
   const [city, setCity] = useState(me?.city ?? "");
-  const [state, setState] = useState(me?.state ?? "TX");
+  const { location: here, market } = useLocation();
+  const [state, setState] = useState(me?.state ?? here.state ?? market.state);
   const [zip, setZip] = useState(me?.zipCode ?? "");
   const [langs, setLangs] = useState<string[]>(me?.preferredLanguages ?? []);
   const [busy, setBusy] = useState(false);

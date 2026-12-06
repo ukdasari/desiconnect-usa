@@ -5,13 +5,14 @@ import { CATEGORIES, LANGUAGES } from "@desiconnect/contracts";
 import { Body, Button, Chip, Field, Notice, Screen } from "@/components/ui";
 import { api, errorMessage, fieldError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { toStateCode } from "@/lib/location";
+import { toStateCode, useLocation } from "@/lib/location";
 import { space } from "@/lib/theme";
 
 export default function ProviderOnboard() {
   const router = useRouter();
   const { me, reloadMe } = useAuth();
-  const [form, setForm] = useState({ businessName: "", description: "", email: me?.email ?? "", phone: "", website: "", city: "", state: "TX", zipCode: "" });
+  const { location: here, market } = useLocation();
+  const [form, setForm] = useState({ businessName: "", description: "", email: me?.email ?? "", phone: "", website: "", city: here.city ?? "", state: here.state ?? market.state, zipCode: "" });
   const [cats, setCats] = useState<string[]>([]);
   const [langs, setLangs] = useState<string[]>(["English"]);
   const [radius, setRadius] = useState(25);

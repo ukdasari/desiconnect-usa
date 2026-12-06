@@ -1,20 +1,20 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
-import { CATEGORIES, EMPLOYMENT_TYPES, LANGUAGES, TRANSACTION_TYPES, WORK_ARRANGEMENTS, getCategory, type ListingDetailDto } from "@desiconnect/contracts";
+import { CATEGORIES, EMPLOYMENT_TYPES, LANGUAGES, TRANSACTION_TYPES, WORK_ARRANGEMENTS, getCategory, timeZoneForState, timeZoneLabel, type ListingDetailDto } from "@desiconnect/contracts";
 import { Body, Button, Checkbox, Chip, Field, H2, Notice, Screen } from "@/components/ui";
 import { api, errorMessage, fieldError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { enumText } from "@/lib/format";
-import { toStateCode } from "@/lib/location";
+import { toStateCode, useLocation } from "@/lib/location";
 import { space } from "@/lib/theme";
 
-/** "2026-11-14 18:30" in Central time → ISO (DFW pilot). */
-function centralToIso(date: string, time: string): string | undefined {
+/** "2026-11-14 18:30" in the event's local time zone → ISO. */
+function localToIso(date: string, time: string, timeZone: string): string | undefined {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{1,2}:\d{2}$/.test(time)) return undefined;
   const [h, m] = time.split(":");
   const asUtc = new Date(`${date}T${h!.padStart(2, "0")}:${m}:00Z`);
-  const tz = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", timeZoneName: "shortOffset" }).formatToParts(asUtc).find((p) => p.type === "timeZoneName")?.value;
+  const tz = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortOffset" }).formatToParts(asUtc).find((p) => p.type === "timeZoneName")?.value;
   const offset = Number(tz?.match(/GMT([+-]\d+)/)?.[1] ?? -6);
   return new Date(asUtc.getTime() - offset * 3600_000).toISOString();
 }
@@ -22,9 +22,10 @@ function centralToIso(date: string, time: string): string | undefined {
 export default function NewListing() {
   const router = useRouter();
   const { me } = useAuth();
+  const { location: here, market } = useLocation();
   const [category, setCategory] = useState("");
   const [f, setF] = useState({
-    title: "", description: "", city: me?.city ?? "", state: me?.state ?? "TX", zipCode: "", contactPhone: "", priceText: "",
+    title: "", description: "", city: me?.city ?? "", state: me?.state ?? here.state ?? market.state, zipCode: "", contactPhone: "", priceText: "",
     date: "", time: "18:00", venue: "", capacity: "", isFree: true,
     company: "", employmentType: "FULL_TIME", workArrangement: "ONSITE", salaryMin: "", salaryMax: "", skills: "",
     transactionType: "RENT", price: "", beds: "", baths: "",
@@ -35,6 +36,7 @@ export default function NewListing() {
   const set = (k: keyof typeof f) => (v: string | boolean) => setF((x) => ({ ...x, [k]: v }));
   const kind = getCategory(category)?.kind;
   const blocked = kind === "SERVICE" && !me?.providerId;
+  const tz = timeZoneForState(toStateCode(f.state) ?? market.state);
   const num = (v: string) => (v.trim() ? Number(v) : undefined);
 
   const submit = async (draft: boolean) => {
@@ -45,7 +47,7 @@ export default function NewListing() {
         categorySlug: category, title: f.title, description: f.description, city: f.city, state: toStateCode(f.state), zipCode: f.zipCode,
         languages: langs, contactPhone: f.contactPhone, priceText: f.priceText, saveAsDraft: draft,
       };
-      if (kind === "EVENT") body.event = { startAt: centralToIso(f.date, f.time), venue: f.venue, capacity: num(f.capacity), isFree: f.isFree };
+      if (kind === "EVENT") body.event = { startAt: localToIso(f.date, f.time, tz), venue: f.venue, capacity: num(f.capacity), isFree: f.isFree };
       if (kind === "JOB") body.job = { company: f.company, employmentType: f.employmentType, workArrangement: f.workArrangement, salaryMin: num(f.salaryMin), salaryMax: num(f.salaryMax), salaryPeriod: "YEAR", skills: f.skills.split(",").map((s) => s.trim()).filter(Boolean) };
       if (kind === "PROPERTY") body.property = { transactionType: f.transactionType, propertyType: f.transactionType === "ROOMMATE" ? "ROOM" : "HOUSE", price: num(f.price), beds: num(f.beds), baths: num(f.baths) };
       const { data } = await api<ListingDetailDto>("/listings", { method: "POST", body });
@@ -85,7 +87,7 @@ export default function NewListing() {
             <>
               <View style={{ flexDirection: "row", gap: space.md }}>
                 <View style={{ flex: 1 }}><Field label="Date" value={f.date} onChangeText={set("date")} placeholder="2026-11-20" hint="YYYY-MM-DD" error={fieldError(error, "event.startAt")} /></View>
-                <View style={{ flex: 1 }}><Field label="Start (Central)" value={f.time} onChangeText={set("time")} placeholder="18:00" /></View>
+                <View style={{ flex: 1 }}><Field label={`Start (${timeZoneLabel(tz)})`} value={f.time} onChangeText={set("time")} placeholder="18:00" /></View>
               </View>
               <Field label="Venue" value={f.venue} onChangeText={set("venue")} error={fieldError(error, "event.venue")} />
               <Field label="Capacity (optional)" value={f.capacity} onChangeText={set("capacity")} keyboardType="number-pad" hint="RSVPs beyond this join a waitlist" />

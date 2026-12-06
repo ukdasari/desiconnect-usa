@@ -1,6 +1,6 @@
 import * as Location from "expo-location";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { PILOT_MARKET, US_STATES } from "@desiconnect/contracts";
+import { DEFAULT_MARKET, MARKETS as MARKET_LIST, marketForLocation, PILOT_MARKET, US_STATES, type Market } from "@desiconnect/contracts";
 import { KEYS, prefs } from "./storage";
 
 export interface SavedLocation {
@@ -8,6 +8,8 @@ export interface SavedLocation {
   state?: string;
   zip?: string;
   label: string;
+  /** Set when the person picked a 1StopDesi city, e.g. "nj". */
+  market?: string;
 }
 
 export const DEFAULT_LOCATION: SavedLocation = { city: PILOT_MARKET.city, state: PILOT_MARKET.state, label: PILOT_MARKET.name };
@@ -17,6 +19,15 @@ export function toStateCode(region: string | null | undefined): string | undefin
   if (!region) return undefined;
   const r = region.trim();
   return US_STATES.find(([code, name]) => code === r.toUpperCase() || name.toLowerCase() === r.toLowerCase())?.[0];
+}
+
+/** The 1StopDesi city (market) a saved location belongs to; DFW when unknown. */
+export function marketFor(loc: SavedLocation): Market {
+  return loc.market ? marketForSlug(loc.market) : marketForLocation(loc.city, loc.state);
+}
+
+function marketForSlug(slug: string): Market {
+  return MARKET_LIST.find((m) => m.slug === slug) ?? DEFAULT_MARKET;
 }
 
 export function fromZip(zip: string): SavedLocation | null {
@@ -30,6 +41,8 @@ export function locationQuery(loc: SavedLocation) {
 
 interface LocationApi {
   location: SavedLocation;
+  /** The 1StopDesi city this location is in. */
+  market: Market;
   ready: boolean;
   setLocation: (loc: SavedLocation) => Promise<void>;
   /** Asks permission and uses the device position. Returns why it failed, or null on success. */
@@ -41,6 +54,8 @@ const Ctx = createContext<LocationApi | null>(null);
 export function LocationProvider({ children }: { children: ReactNode }) {
   const [location, setLoc] = useState<SavedLocation>(DEFAULT_LOCATION);
   const [ready, setReady] = useState(false);
+
+  const market = useMemo(() => marketFor(location), [location]);
 
   useEffect(() => {
     prefs.get<SavedLocation>(KEYS.location).then((saved) => {
@@ -71,7 +86,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     }
   }, [setLocation]);
 
-  const value = useMemo(() => ({ location, ready, setLocation, requestDeviceLocation }), [location, ready, setLocation, requestDeviceLocation]);
+  const value = useMemo(() => ({ location, market, ready, setLocation, requestDeviceLocation }), [location, market, ready, setLocation, requestDeviceLocation]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

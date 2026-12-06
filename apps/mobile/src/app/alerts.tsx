@@ -10,7 +10,7 @@ import { useApi } from "@/lib/use-api";
 /** Alerts: follow a topic near a place; choose whether alerts are emailed and pushed to this phone. */
 export default function Alerts() {
   const { c } = useTheme();
-  const { location } = useLocation();
+  const { location, market } = useLocation();
   const alerts = useApi<AlertDto[]>("/me/alerts");
   const settings = useApi<NotificationSettingsDto>("/me/notification-settings");
   const [topic, setTopic] = useState("events");
@@ -86,7 +86,7 @@ export default function Alerts() {
         ))}
       </View>
       <Body muted size={13}>{getAlertTopic(topic)?.hint}</Body>
-      <Field label="City (Texas)" value={city} onChangeText={setCity} placeholder="Leave empty for anywhere" error={fieldError(error, "city")} />
+      <Field label={`City (${market.stateName})`} value={city} onChangeText={setCity} placeholder="Leave empty for anywhere" error={fieldError(error, "city")} />
       <View style={{ flexDirection: "row", gap: 8 }}>
         <Chip label="Instant" selected={frequency === "INSTANT"} onPress={() => setFrequency("INSTANT")} />
         <Chip label="Weekly digest" selected={frequency === "WEEKLY"} onPress={() => setFrequency("WEEKLY")} />
@@ -100,7 +100,7 @@ export default function Alerts() {
           setError(null);
           setNotice(null);
           try {
-            await api("/me/alerts", { method: "POST", body: { topic, city: city.trim() || undefined, state: city.trim() ? "TX" : undefined, frequency, radiusMiles: 25 } });
+            await api("/me/alerts", { method: "POST", body: { topic, city: city.trim() || undefined, state: city.trim() ? (location.state ?? market.state) : undefined, frequency, radiusMiles: 25 } });
             setNotice("Alert created.");
             alerts.reload();
           } catch (e) {

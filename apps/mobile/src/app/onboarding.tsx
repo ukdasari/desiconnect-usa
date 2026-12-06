@@ -30,7 +30,7 @@ export default function Onboarding() {
         </Text>
         <Text style={{ color: "rgba(255,255,255,0.85)", fontSize: 16, lineHeight: 23 }}>
           {step === "welcome"
-            ? "Services, events, jobs and homes from the Desi community, starting in Dallas–Fort Worth."
+            ? "Services, events, jobs and homes from the Desi community, in cities across the US."
             : "We use your city to show nearby listings. You can change it any time, and location access is optional."}
         </Text>
       </View>
@@ -50,7 +50,7 @@ export default function Onboarding() {
       ) : (
         <>
           <LocationPicker onDone={finish} />
-          <Button title="Skip for now" variant="ghost" onPress={finish} accessibilityHint="Uses Dallas–Fort Worth until you choose a location" />
+          <Button title="Skip for now" variant="ghost" onPress={finish} accessibilityHint="Uses Dallas–Fort Worth until you choose a city" />
         </>
       )}
     </Screen>
