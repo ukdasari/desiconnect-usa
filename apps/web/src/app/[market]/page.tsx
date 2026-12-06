@@ -5,7 +5,7 @@ import { MarketHome } from "@/components/market-home";
 import { siteUrl } from "@/lib/seo";
 
 /**
- * A market's home page: 1stopdesi.com/nj, 1stopdesi.com/dallas. The proxy makes the market the visitor's area
+ * A market's home page: 1stopdesi.com/nj, 1stopdesi.com/dfw. The proxy makes the market the visitor's area
  * for this request (and remembers it), so the shared home page renders that market's listings and counts.
  */
 export async function generateMetadata({ params }: { params: Promise<{ market: string }> }): Promise<Metadata> {

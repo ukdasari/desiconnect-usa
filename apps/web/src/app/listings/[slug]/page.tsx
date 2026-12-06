@@ -89,7 +89,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
         </Alert>
       ) : null}
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_24rem]">
+      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <article>
           <div className="flex items-start gap-4">
             <CategoryIcon icon={l.category.icon} slug={l.category.slug} size="lg" />
@@ -116,7 +116,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
             </div>
           ) : null}
 
-          <dl className="mt-8 grid gap-x-8 gap-y-4 rounded-3xl border border-line bg-surface p-6 sm:grid-cols-2">
+          <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-4 rounded-3xl border border-line bg-surface p-6 sm:grid-cols-2">
             {l.event ? (
               <>
                 <Fact icon={CalendarDays} label="When">{formatEventWhen(l.event.startAt, l.event.endAt, l.location?.state)}</Fact>

@@ -90,7 +90,7 @@ export async function SearchView({ path, searchParams, fixed = {}, layout = "row
   };
 
   return (
-    <div className={cards ? "mt-8 grid gap-6" : "mt-8 grid gap-8 lg:grid-cols-[17rem_1fr]"}>
+    <div className={cards ? "mt-8 grid gap-6" : "mt-8 grid gap-8 lg:grid-cols-[17rem_minmax(0,1fr)]"}>
       <aside aria-label="Filters">
         <details className="group rounded-3xl border border-line bg-surface lg:open:block" open={!cards}>
           <summary className={cn("flex cursor-pointer list-none items-center gap-2 px-5 py-4 font-semibold [&::-webkit-details-marker]:hidden", !cards && "lg:hidden")}>

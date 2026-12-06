@@ -31,7 +31,7 @@ export default async function ProviderInquiriesPage() {
             <h2 className="text-xl font-bold">{group.title}</h2>
             <ul className="mt-3 space-y-3">
               {group.items.map((i) => (
-                <li key={i.id} className="grid gap-4 rounded-2xl border border-line bg-surface p-5 md:grid-cols-2">
+                <li key={i.id} className="grid grid-cols-1 gap-4 rounded-2xl border border-line bg-surface p-5 md:grid-cols-2">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone={i.status === "NEW" ? "marigold" : i.status === "RESPONDED" ? "leaf" : "neutral"}>{enumText(i.status)}</Badge>

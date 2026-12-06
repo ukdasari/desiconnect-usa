@@ -27,7 +27,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
       {reports.length ? (
         <ul className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface">
           {reports.map((r) => (
-            <li key={r.id} className="grid gap-4 p-5 lg:grid-cols-[1fr_auto]">
+            <li key={r.id} className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_auto]">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="kumkum">{enumText(r.reason)}</Badge>

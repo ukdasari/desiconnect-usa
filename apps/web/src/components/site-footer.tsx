@@ -12,7 +12,7 @@ export async function SiteFooter() {
   const half = Math.ceil(CATEGORIES.length / 2);
   return (
     <footer className="mt-24 border-t border-line bg-surface">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-page grid grid-cols-1 gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_minmax(0,1fr)]">
         <div className="space-y-3">
           <Logo />
           <p className="max-w-xs text-sm text-ink-2">

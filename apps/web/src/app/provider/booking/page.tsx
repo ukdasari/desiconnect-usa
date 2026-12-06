@@ -18,7 +18,7 @@ export default async function BookingSettingsPage() {
     <div className="container-page py-10">
       <Link href="/provider" className="text-sm text-ink-2 hover:underline">Provider dashboard</Link>
       <PageHeader title="Online booking" description="Let customers pick a time from your listings. You confirm each booking, and both of you get an email." />
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem]">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <section className="rounded-3xl border border-line bg-surface p-6"><BookingSettingsForm settings={settings} /></section>
         <aside className="space-y-4 text-sm text-ink-2">
           <div className="rounded-3xl border border-line bg-surface p-5">

@@ -26,7 +26,7 @@ export interface LicenseNote { lead: string; body: string; linkLabel: string; hr
 
 /** Fills {area} and {short} in section copy with the visitor's market. */
 export function forArea(text: string, m: Market): string {
-  return text.replaceAll("{area}", m.name).replaceAll("{short}", m.shortName).replaceAll("{state}", m.stateName);
+  return text.replaceAll("{area}", m.name).replaceAll("{short}", m.shortName).replaceAll("{state}", m.stateName).replaceAll("{town}", m.slug === "dfw" ? "Frisco" : m.slug === "nj" ? "Edison" : m.center.city);
 }
 
 export interface ProSectionConfig {
@@ -122,7 +122,7 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
               ) : null}
             </div>
             <div className="flex flex-wrap gap-3">
-              <Link href={`/ai?q=${encodeURIComponent(c.aiPrompt)}`} className={buttonClass("primary", "md")}>
+              <Link href={`/ai?q=${encodeURIComponent(forArea(c.aiPrompt, market))}`} className={buttonClass("primary", "md")}>
                 <Sparkles className="size-4" aria-hidden /> Ask Desi AI
               </Link>
               <Link
@@ -185,7 +185,7 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
         ) : null}
 
         {/* ---- notices */}
-        <div className="mt-8 grid gap-3 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-2">
           <p className="flex items-start gap-3 rounded-2xl border border-line bg-surface-2/60 px-4 py-3 text-sm text-ink-2">
             <ShieldCheck className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
             <span>

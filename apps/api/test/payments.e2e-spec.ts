@@ -3,7 +3,7 @@ import { auth, createTestApp, loginDemo, registerUser, type TestContext } from "
 
 const V = "/api/v1";
 let ctx: TestContext;
-const PNG = Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex");
+const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
 
 beforeAll(async () => {
   ctx = await createTestApp();

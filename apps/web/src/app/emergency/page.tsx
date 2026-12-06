@@ -60,7 +60,7 @@ export default async function EmergencyPage() {
         ))}
       </ul>
 
-      <div className="mt-12 grid gap-6 md:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
         <section className="rounded-3xl border border-line p-6">
           <h2 className="text-xl font-bold">{consulate.title}</h2>
           <p className="mt-2 text-ink-2">

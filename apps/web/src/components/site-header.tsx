@@ -61,7 +61,7 @@ export async function SiteHeader() {
 
         <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-1">
           <LanguageSwitcher lang={t.lang} label={t("nav.language")} options={LANGS} className="hidden lg:block" />
-          <details className="group relative">
+          <details className="group relative [&:not([open])>:not(summary)]:hidden">
             <summary className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-sm font-medium sm:px-3 [&::-webkit-details-marker]:hidden">
               <MapPin className="size-4 text-marigold-strong" aria-hidden />
               <span className="hidden max-w-32 truncate sm:inline xl:hidden 2xl:inline">{loc.label}</span>
@@ -92,7 +92,7 @@ export async function SiteHeader() {
           <ThemeToggle />
 
           {me ? (
-            <details className="group relative">
+            <details className="group relative [&:not([open])>:not(summary)]:hidden">
               <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full bg-peacock text-sm font-bold text-white [&::-webkit-details-marker]:hidden" aria-label="Account menu">
                 {(me.name ?? me.email).charAt(0).toUpperCase()}
               </summary>
@@ -120,7 +120,7 @@ export async function SiteHeader() {
             </Link>
           )}
 
-          <details className="relative xl:hidden">
+          <details className="relative xl:hidden [&:not([open])>:not(summary)]:hidden">
             <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full hover:bg-surface-2 [&::-webkit-details-marker]:hidden" aria-label="Open menu">
               <Menu className="size-5" aria-hidden />
             </summary>

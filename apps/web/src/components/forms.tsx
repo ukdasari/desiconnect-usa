@@ -49,7 +49,7 @@ export function InquiryForm({ listingId, back, signedIn, ctaLabel, placeholder }
       <Field label="What do you need?" htmlFor="inq-message" error={err(state, "message")} required>
         <Textarea id="inq-message" name="message" required minLength={10} maxLength={2000} placeholder={placeholder} defaultValue={state.values?.message} aria-invalid={invalid(state, "message")} aria-describedby="inq-message-error" />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Best way to reach you" htmlFor="inq-contact">
           <Select id="inq-contact" name="preferredContact" defaultValue={state.values?.preferredContact ?? "EMAIL"}>
             <option value="EMAIL">Email</option>

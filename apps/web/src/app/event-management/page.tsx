@@ -12,7 +12,7 @@ const CONFIG: ProSectionConfig = {
   countNoun: "event vendors listed",
   areaHeading: "What does your event need?",
   areaLabel: "Event service",
-  aiPrompt: "Find a decorator and a DJ for a sangeet for 200 guests in Frisco",
+  aiPrompt: "Find a decorator and a DJ for a sangeet for 200 guests in {town}",
   listCta: "List your business",
   alertTopic: "event-services",
   license: {

@@ -28,7 +28,7 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
     return (
       <div className="container-page py-10">
         <PageHeader title="Share with the community" description="Choose what you'd like to post. Both are free while we launch city by city." />
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="rounded-3xl border border-line bg-surface p-6">
             <h2 className="text-xl font-bold">List a business or professional service</h2>
             <p className="mt-2 text-ink-2">Lawyers, agents, doctors, caterers, tutors, contractors and more. Customers send you requests directly.</p>
@@ -79,7 +79,7 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
         </section>
       ) : null}
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_22rem]">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <section aria-labelledby="listings-h" className="min-w-0">
           <h2 id="listings-h" className="text-xl font-bold">Listings</h2>
           {listings.length ? (

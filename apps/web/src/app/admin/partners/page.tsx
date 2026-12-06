@@ -18,7 +18,7 @@ export default async function AdminPartnersPage() {
       {ads.length ? (
         <ul className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface">
           {ads.map((a) => (
-            <li key={a.id} className="grid gap-4 p-5 lg:grid-cols-[10rem_1fr_auto] lg:items-center">
+            <li key={a.id} className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[10rem_1fr_auto] lg:items-center">
               <div className="flex h-16 items-center justify-center rounded-xl border border-line bg-white px-2" style={a.tileColor ? { backgroundColor: a.tileColor } : undefined}>
                 <img src={a.logoUrl} alt={a.name} className="max-h-12 w-full object-contain" />
               </div>

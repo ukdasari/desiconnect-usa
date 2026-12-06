@@ -15,7 +15,7 @@ export default async function ProfilePage() {
     <div className="container-page py-10">
       <PageHeader title="Profile & security" description={me.email} />
       <AccountNav current="/account/profile" />
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_24rem]">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <section id="profile" aria-labelledby="profile-h" className="rounded-3xl border border-line bg-surface p-6">
           <h2 id="profile-h" className="text-xl font-bold">Profile</h2>
           <p className="mt-1 text-sm text-ink-2">Your phone and location are shared only with providers you send a request to.</p>

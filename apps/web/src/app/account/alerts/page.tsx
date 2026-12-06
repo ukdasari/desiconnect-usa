@@ -29,7 +29,7 @@ export default async function AlertsPage({ searchParams }: { searchParams: Promi
       <PageHeader title="Alerts" description="Hear about new events, jobs, restaurants and more near you, by email, phone and here on 1StopDesi." />
       <AccountNav current="/account/alerts" />
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="space-y-8">
           <section aria-labelledby="mine-h">
             <h2 id="mine-h" className="text-lg font-bold">Your alerts</h2>

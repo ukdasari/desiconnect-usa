@@ -12,7 +12,7 @@ const CONFIG: ProSectionConfig = {
   countNoun: "realtors listed",
   areaHeading: "How can a realtor help?",
   areaLabel: "Realtor specialty",
-  aiPrompt: "Find a Telugu-speaking realtor to help me buy a home in Frisco",
+  aiPrompt: "Find a Telugu-speaking realtor to help me buy a home in {town}",
   listCta: "List your business",
   alertTopic: "realtors",
   license: {

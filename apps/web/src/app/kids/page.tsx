@@ -12,7 +12,7 @@ const CONFIG: ProSectionConfig = {
   countNoun: "kids' programs listed",
   areaHeading: "What are you looking for?",
   areaLabel: "Kids activity",
-  aiPrompt: "Find a Bharatanatyam class and a cricket academy for my 8-year-old near Frisco",
+  aiPrompt: "Find a Bharatanatyam class and a cricket academy for my 8-year-old near {town}",
   listCta: "List your program",
   alertTopic: "kids",
   license: {

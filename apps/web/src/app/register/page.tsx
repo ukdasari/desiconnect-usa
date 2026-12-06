@@ -16,7 +16,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
   const socialError = typeof error === "string" ? (error === "social_refused" ? message : SOCIAL_ERRORS[error]) : undefined;
   if (await getMe()) redirect("/account");
   return (
-    <div className="container-page grid max-w-5xl gap-10 py-14 md:grid-cols-2">
+    <div className="container-page grid grid-cols-1 max-w-5xl gap-10 py-14 md:grid-cols-2">
       <div>
         <h1 className="text-3xl font-bold md:text-4xl">Create your free account</h1>
         <ul className="mt-5 space-y-3 text-ink-2">

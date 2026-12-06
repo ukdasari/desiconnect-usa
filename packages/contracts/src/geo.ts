@@ -73,7 +73,7 @@ export function timeZoneForState(state: string | null | undefined): string {
 }
 
 /**
- * Metro areas, each with its own home page (/dallas, /nj, /houston...), city pages and location picker group.
+ * Metro areas, each with its own home page (/dfw, /nj, /houston...), city pages and location picker group.
  * A town outside the market's main state is written with its state, e.g. "Rockville, MD".
  */
 const m = (slug: string, path: string, name: string, shortName: string, state: StateCode, stateName: string, lat: number, lng: number, radiusMiles: number, cities: string[], live = true): Market => ({
@@ -81,7 +81,7 @@ const m = (slug: string, path: string, name: string, shortName: string, state: S
 });
 
 export const MARKETS: Market[] = [
-  { ...m("dfw", "dallas", "Dallas–Fort Worth", "DFW", "TX", "Texas", 32.9, -96.9, 60, [...PILOT_MARKET.cities]), center: { city: "Dallas", latitude: 32.9, longitude: -96.9 } },
+  { ...m("dfw", "dfw", "Dallas–Fort Worth", "DFW", "TX", "Texas", 32.9, -96.9, 60, [...PILOT_MARKET.cities]), center: { city: "Dallas", latitude: 32.9, longitude: -96.9 } },
   m("nj", "nj", "New Jersey", "NJ", "NJ", "New Jersey", 40.5187, -74.4121, 40, [
     "Edison", "Iselin", "Jersey City", "Hoboken", "Parsippany", "Princeton", "Plainsboro", "Piscataway", "New Brunswick",
     "East Brunswick", "North Brunswick", "Monmouth Junction", "Woodbridge", "Metuchen", "Somerset", "Bridgewater",
@@ -125,6 +125,9 @@ export const DEFAULT_MARKET = MARKETS[0]!;
 export function marketBySlug(slug: string | null | undefined): Market | undefined {
   return slug ? MARKETS.find((m) => m.slug === slug) : undefined;
 }
+
+/** Old market addresses that now redirect (1stopdesi.com/dallas -> /dfw). */
+export const LEGACY_MARKET_PATHS: Record<string, string> = { dallas: "dfw" };
 
 export function marketByPath(path: string | null | undefined): Market | undefined {
   return path ? LIVE_MARKETS.find((m) => m.path === path.toLowerCase()) : undefined;

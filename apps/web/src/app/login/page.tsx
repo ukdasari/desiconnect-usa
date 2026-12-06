@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const linkExpired = error === "link_expired";
   if (await getMe()) redirect(next?.startsWith("/") && !next.startsWith("//") ? next : "/account");
   return (
-    <div className="container-page grid max-w-5xl gap-10 py-14 md:grid-cols-2">
+    <div className="container-page grid grid-cols-1 max-w-5xl gap-10 py-14 md:grid-cols-2">
       <div>
         <h1 className="text-3xl font-bold md:text-4xl">Welcome back</h1>
         <p className="mt-3 text-ink-2">Sign in to contact providers, RSVP to events, apply to jobs and keep track of everything in one place.</p>

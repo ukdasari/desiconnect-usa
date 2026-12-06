@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DesiAi } from "@/components/desi-ai";
-import { getMe } from "@/lib/session";
+import { getLocation, getMe } from "@/lib/session";
 
 export const metadata: Metadata = { title: "Desi AI", description: "Ask for what you need in plain language and get real listings back." };
 
 export default async function AiPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const [{ q }, me] = await Promise.all([searchParams, getMe()]);
   return (
-    <div className="container-page grid gap-10 py-10 lg:grid-cols-[1fr_20rem]">
+    <div className="container-page grid grid-cols-1 gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
       <div className="min-w-0">
         <h1 className="text-3xl font-bold md:text-4xl">Ask Desi AI</h1>
         <p className="prose-measure mt-2 text-ink-2">
           Describe what you&rsquo;re looking for, including language and neighborhood. Desi AI searches 1StopDesi listings and shows you the matches.
         </p>
-        <div className="mt-6"><DesiAi variant="page" initialQuestion={typeof q === "string" ? q.slice(0, 500) : undefined} /></div>
+        <div className="mt-6"><DesiAi variant="page" town={(await getLocation()).city ?? "Frisco"} initialQuestion={typeof q === "string" ? q.slice(0, 500) : undefined} /></div>
       </div>
       <aside className="space-y-5 text-sm lg:pt-16">
         <section className="rounded-3xl border border-line bg-surface p-5">

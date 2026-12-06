@@ -43,7 +43,7 @@ export default async function AppointmentsPage() {
           {g.items.length ? (
             <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
               {g.items.map((a) => (
-                <li key={a.id} className="grid gap-3 p-5 md:grid-cols-[1fr_auto] md:items-center">
+                <li key={a.id} className="grid grid-cols-1 gap-3 p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge tone={TONE[a.status]}>{LABEL[a.status]}</Badge>

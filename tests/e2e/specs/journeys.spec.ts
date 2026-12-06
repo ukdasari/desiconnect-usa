@@ -6,7 +6,7 @@ test.skip(process.env.E2E_AUTH_MODE === "oidc", "Local-auth journeys; OIDC journ
 
 test.describe("discovery", () => {
   test("homepage sentence search turns plain language into filtered results", async ({ page }) => {
-    await page.goto("/dallas");
+    await page.goto("/dfw");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await page.getByLabel("What do you need?").fill("Telugu-speaking immigration attorney");
     await page.getByLabel("Near which city or ZIP code?").fill("Frisco");
@@ -21,7 +21,7 @@ test.describe("discovery", () => {
   });
 
   test("all 18 categories are reachable from the homepage", async ({ page }) => {
-    await page.goto("/dallas");
+    await page.goto("/dfw");
     const index = page.locator("section", { has: page.getByRole("heading", { name: "Browse by what you need" }) });
     await expect(index.getByRole("listitem")).toHaveCount(18);
     await index.getByRole("link", { name: /Home Services/ }).click();
@@ -309,7 +309,7 @@ test.describe("social sign-in", () => {
 
 test.describe("service sections", () => {
   test("Services menu opens each section with its specialties", async ({ page }) => {
-    await page.goto("/dallas");
+    await page.goto("/dfw");
     const nav = page.getByRole("navigation", { name: "Main" });
     for (const [name, heading, tile] of [
       ["Realtors", "Realtors", "Buying a home"],
@@ -383,7 +383,7 @@ test.describe("account dashboard, texts and contact", () => {
   });
 
   test("a visitor sends a Contact us message and an admin resolves it", async ({ browser, page }) => {
-    await page.goto("/dallas");
+    await page.goto("/dfw");
     await page.getByRole("contentinfo").getByRole("link", { name: "Contact us" }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Contact us" })).toBeVisible();
     await page.getByRole("button", { name: "Send message" }).click();
@@ -531,7 +531,7 @@ test.describe("payments, partners and community", () => {
     const name = `Chai Corner ${Date.now()}`;
     await page.getByLabel("Business name").fill(name);
     await page.getByLabel("Website").fill("https://chaicorner.example");
-    await page.getByLabel("Logo").setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from("89504e470d0a1a0a0000000d4948445200000001000000010806000000", "hex") });
+    await page.getByLabel("Logo").setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64") });
     await page.getByRole("button", { name: "Continue to payment" }).click();
     await page.getByRole("button", { name: /^Pay \$99/ }).click();
     await expect(page.getByText(/We'll review your logo/)).toBeVisible();
@@ -547,7 +547,7 @@ test.describe("payments, partners and community", () => {
   });
 
   test("the community hub lists groups and upcoming events", async ({ page }) => {
-    await page.goto("/dallas");
+    await page.goto("/dfw");
     await page.getByRole("navigation", { name: "Main" }).getByText("Services", { exact: true }).click();
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: /^Community/ }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Community" })).toBeVisible();
@@ -558,7 +558,7 @@ test.describe("payments, partners and community", () => {
 test.describe("languages, markets and the real directory", () => {
   test("switching to Telugu translates the menu and home page, and switching back restores English", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/dallas");
+    await page.goto("/dfw");
     await page.getByRole("banner").getByLabel("Language").first().selectOption("te");
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "ఈవెంట్లు" })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("lang", "te");
@@ -589,7 +589,7 @@ test.describe("languages, markets and the real directory", () => {
 });
 
 test.describe("city-wise markets", () => {
-  test("/nj switches the site to New Jersey and /dallas switches it back", async ({ page }) => {
+  test("/nj switches the site to New Jersey and /dfw switches it back", async ({ page }) => {
     await page.goto("/nj");
     await expect(page.locator("main").getByText("New Jersey", { exact: true }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: "Change city" })).toBeVisible();
@@ -603,7 +603,7 @@ test.describe("city-wise markets", () => {
     await expect(page.getByRole("heading", { name: "Indian consular services in New Jersey" })).toBeVisible();
 
     await page.goto("/nj");
-    await page.goto("/dallas");
+    await page.goto("/dfw");
     await page.goto("/attorneys");
     await expect(page.getByRole("link", { name: /State Bar of Texas/ })).toBeVisible();
   });
@@ -641,7 +641,7 @@ test.describe("city chooser", () => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: "Continue to New Jersey" })).toBeVisible();
     await page.getByRole("link", { name: /Dallas–Fort Worth: open the Dallas–Fort Worth site/ }).click();
-    await expect(page).toHaveURL(/\/dallas$/);
+    await expect(page).toHaveURL(/\/dfw$/);
     await expect(page.getByRole("complementary", { name: "Proudly supported by" }).getByRole("img", { name: "Farm2Cook" }).first()).toBeAttached();
   });
 
@@ -678,4 +678,10 @@ test.describe("more cities", () => {
     await page.goto("/attorneys");
     await expect(page.getByRole("link", { name: "directory of state bars and lawyer finders" })).toBeVisible();
   });
+});
+
+test("the old /dallas address redirects to /dfw", async ({ page }) => {
+  await page.goto("/dallas");
+  await expect(page).toHaveURL(/\/dfw$/);
+  await expect(page.locator("main").getByText("Dallas–Fort Worth", { exact: true }).first()).toBeVisible();
 });

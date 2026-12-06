@@ -19,7 +19,7 @@ export function NewAlertForm({ defaults }: { defaults: { topic?: string; city?: 
       <FormMessage state={state} />
       <fieldset>
         <legend className="text-sm font-semibold">What should we tell you about?</legend>
-        <div className="mt-2 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {ALERT_TOPICS.map((x) => (
             <label key={x.key} className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line bg-surface p-3 has-[:checked]:border-peacock has-[:checked]:bg-peacock-soft">
               <input type="radio" name="topic" value={x.key} checked={topic === x.key} onChange={() => setTopic(x.key)} className="mt-1 size-4 accent-[var(--peacock-2)]" />
@@ -33,7 +33,7 @@ export function NewAlertForm({ defaults }: { defaults: { topic?: string; city?: 
       </fieldset>
       <fieldset>
         <legend className="text-sm font-semibold">Where? <span className="font-normal text-ink-2">(leave empty for anywhere)</span></legend>
-        <div className="mt-2 grid gap-2 sm:grid-cols-[1fr_6rem_7rem_10rem]">
+        <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_6rem_7rem_10rem]">
           <Input name="city" aria-label="City" placeholder="City, e.g. Plano" defaultValue={v("city", defaults.city)} />
           <Select name="state" aria-label="State" defaultValue={v("state", defaults.state ?? (defaults.city ? "TX" : ""))}>
             <option value="">State</option>

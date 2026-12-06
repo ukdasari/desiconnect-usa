@@ -36,7 +36,7 @@ export default async function AdminPage() {
       {queue.claims.length ? (
         <QueueSection title={`Listing claims (${queue.claims.length})`} note="Call the business on its public number to confirm the claimant works there before approving. Approval moves the listing to their business profile.">
           {queue.claims.map((c) => (
-            <li key={c.id} className="grid gap-4 p-5 lg:grid-cols-[1fr_auto]">
+            <li key={c.id} className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_auto]">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="peacock">Claim</Badge>
@@ -57,7 +57,7 @@ export default async function AdminPage() {
       {queue.listings.length ? (
         <QueueSection title={`Listings (${queue.listings.length})`}>
           {queue.listings.map((l) => (
-            <li key={l.id} className="grid gap-4 p-5 lg:grid-cols-[1fr_auto]">
+            <li key={l.id} className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_auto]">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="peacock">{l.subcategory?.name ?? l.category.name}</Badge>
@@ -80,7 +80,7 @@ export default async function AdminPage() {
       {queue.providers.length ? (
         <QueueSection title={`Provider profiles (${queue.providers.length})`}>
           {queue.providers.map((p) => (
-            <li key={p.id} className="grid gap-4 p-5 lg:grid-cols-[1fr_auto]">
+            <li key={p.id} className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_auto]">
               <div>
                 <p className="font-semibold"><Link href={`/providers/${p.id}`} className="hover:underline">{p.businessName}</Link> {p.isDemo ? <DemoBadge /> : null}</p>
                 <p className="text-sm text-ink-2">{p.categories.map((c) => c.name).join(", ")}. {p.ownerEmail}, {p.phone}. {p.location ? `${p.location.city}, ${p.location.state}` : ""}</p>
@@ -98,7 +98,7 @@ export default async function AdminPage() {
       {queue.credentials.length ? (
         <QueueSection title={`Credentials to check (${queue.credentials.length})`} note="Look the number up with the issuing state authority before approving.">
           {queue.credentials.map((c) => (
-            <li key={c.id} className="grid gap-4 p-5 lg:grid-cols-[1fr_auto]">
+            <li key={c.id} className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_auto]">
               <div>
                 <p className="font-semibold">{enumText(c.type)}, {c.jurisdiction} {c.licenseNumber}</p>
                 <p className="text-sm text-ink-2">
@@ -115,7 +115,7 @@ export default async function AdminPage() {
       {queue.reviews.length ? (
         <QueueSection title={`Reviews (${queue.reviews.length})`}>
           {queue.reviews.map((r) => (
-            <li key={r.id} className="grid gap-4 p-5 lg:grid-cols-[1fr_auto]">
+            <li key={r.id} className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_auto]">
               <div>
                 <p className="font-semibold">{r.rating} / 5 on {r.listingTitle}</p>
                 <p className="text-sm text-ink-2">{r.authorName}, {relativeTime(r.createdAt)}</p>

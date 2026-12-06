@@ -35,7 +35,7 @@ function sponsorsFor(m: Market, ads: PartnerAdDto[]): Partner[] {
   ];
 }
 
-/** 1stopdesi.com: pick a city. Each city has its own pages, listings and sponsors (/dallas, /nj). */
+/** 1stopdesi.com: pick a city. Each city has its own pages, listings and sponsors (/dfw, /nj). */
 export default async function CityChooser() {
   const raw = (await cookies()).get(LOCATION_COOKIE)?.value;
   let saved: Market | null = null;
@@ -82,7 +82,7 @@ export default async function CityChooser() {
 
       <section className="container-page mt-10" aria-labelledby="cities-heading">
         <h2 id="cities-heading" className="text-2xl font-bold md:text-3xl">Choose your city</h2>
-        <ul className="mt-6 grid gap-5 md:grid-cols-2">
+        <ul className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
           {cities.map(({ m, stats, sponsors }) => (
             <li key={m.slug}>
               <a
@@ -146,7 +146,7 @@ export default async function CityChooser() {
               <a href={`/${m.path}`} className="group flex h-full flex-col rounded-2xl border border-line bg-surface px-4 py-3 hover:border-peacock-2">
                 <span className="font-semibold group-hover:underline">{m.name}</span>
                 <span className="text-xs text-ink-2">{m.stateName}</span>
-                <span className="mt-1.5 text-xs font-semibold text-marigold-strong">{stats.total ? `${stats.total} listings` : "New: add your business"}</span>
+                <span className="mt-1.5 text-xs font-semibold text-marigold-strong">{stats.total ? `${stats.total} ${stats.total === 1 ? "listing" : "listings"}` : "New: add your business"}</span>
               </a>
             </li>
           ))}

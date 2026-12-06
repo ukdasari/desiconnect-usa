@@ -14,7 +14,7 @@ export function ContactForm({ defaults, topic }: { defaults?: { name?: string | 
   return (
     <form action={action} className="space-y-4" noValidate>
       <FormMessage state={state} />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Your name" htmlFor="c-name" required error={state.fieldErrors?.name}>
           <Input id="c-name" name="name" autoComplete="name" required minLength={2} defaultValue={v.name ?? defaults?.name ?? ""} aria-invalid={state.fieldErrors?.name ? true : undefined} />
         </Field>

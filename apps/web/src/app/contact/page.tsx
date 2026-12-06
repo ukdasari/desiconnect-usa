@@ -14,7 +14,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <div className="container-page py-10">
       <PageHeader title="Contact us" description="Write to the 1StopDesi team. We usually reply within 2 business days, and we'll email you a copy with a reference number." />
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem]">
+      <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <section aria-label="Contact form" className="rounded-3xl border border-line bg-surface p-6 md:p-8">
           <ContactForm defaults={me ? { name: me.name, email: me.email, phone: me.phone } : undefined} topic={topic} />
         </section>

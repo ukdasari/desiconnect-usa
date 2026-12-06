@@ -68,7 +68,7 @@ export function OnboardingForm({ defaultEmail }: { defaultEmail: string }) {
         <fieldset>
           <legend className="text-sm font-semibold">Categories <span className="text-kumkum">*</span></legend>
           <p className="text-sm text-ink-2">Choose up to five. Licensed categories need a license before you&rsquo;re verified.</p>
-          <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
             {serviceCategories.map((c) => (
               <label key={c.slug} className="flex cursor-pointer items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm has-[:checked]:border-peacock-2 has-[:checked]:bg-peacock-soft">
                 <input type="checkbox" name="categorySlugs" value={c.slug} className="size-4 accent-[var(--peacock-2)]" />
@@ -85,7 +85,7 @@ export function OnboardingForm({ defaultEmail }: { defaultEmail: string }) {
 
       <section className="space-y-4">
         <h2 className="text-lg font-bold">Contact and service area</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Business email" htmlFor="ob-email" error={e(state, "email")} required>
             <Input id="ob-email" name="email" type="email" required defaultValue={v(state, "email", defaultEmail)} />
           </Field>
@@ -125,7 +125,7 @@ export function CredentialForm() {
   return (
     <form action={action} className="space-y-3">
       <FormMessage state={state} />
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Type" htmlFor="cr-type">
           <Select id="cr-type" name="type" defaultValue={v(state, "type", "BUSINESS_LICENSE")}>
             {CREDENTIAL_TYPES.map((t) => <option key={t} value={t}>{enumText(t)}</option>)}
@@ -199,7 +199,7 @@ export function ListingForm({ listing, defaultCategory, canPostServices }: { lis
       {kind === "EVENT" ? (
         <section className="space-y-4">
           <h2 className="text-lg font-bold">Event details</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Starts (Central time)" htmlFor="lf-start" error={e(state, "event.startAt")} required>
               <Input id="lf-start" name="startAt" type="datetime-local" required defaultValue={v(state, "startAt", local(listing?.event?.startAt, listing?.location?.state))} />
             </Field>
@@ -231,7 +231,7 @@ export function ListingForm({ listing, defaultCategory, canPostServices }: { lis
       {kind === "JOB" ? (
         <section className="space-y-4">
           <h2 className="text-lg font-bold">Job details</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Company" htmlFor="lf-company" error={e(state, "job.company")} required>
               <Input id="lf-company" name="company" required defaultValue={v(state, "company", listing?.job?.company)} />
             </Field>
@@ -264,7 +264,7 @@ export function ListingForm({ listing, defaultCategory, canPostServices }: { lis
       {kind === "PROPERTY" ? (
         <section className="space-y-4">
           <h2 className="text-lg font-bold">Property details</h2>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Field label="Listing type" htmlFor="lf-tt">
               <Select id="lf-tt" name="transactionType" defaultValue={v(state, "transactionType", listing?.property?.transactionType ?? (category === "roommates" ? "ROOMMATE" : category === "for-sale" ? "SALE" : "RENT"))}>
                 {TRANSACTION_TYPES.map((t) => <option key={t} value={t}>{({ RENT: "For rent", SALE: "For sale", ROOMMATE: "Room / roommate" })[t]}</option>)}
@@ -288,7 +288,7 @@ export function ListingForm({ listing, defaultCategory, canPostServices }: { lis
 
       <section className="space-y-4">
         <h2 className="text-lg font-bold">Location and contact</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {kind !== "EVENT" ? (
             <Field label="Street address (optional)" htmlFor="lf-addr" hint="Only the city is shown publicly.">
               <Input id="lf-addr" name="addressLine" defaultValue={v(state, "addressLine", listing?.location.addressLine ?? "")} />

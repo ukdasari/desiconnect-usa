@@ -12,14 +12,16 @@ type Turn =
   | { role: "assistant"; data: AiChatResponseDto }
   | { role: "error"; text: string };
 
+/** Example questions; {town} becomes the visitor's city. */
 const STARTERS = [
-  "Find Telugu-speaking immigration attorneys near Frisco",
+  "Find Telugu-speaking immigration attorneys near {town}",
   "Show Indian cultural events near me this month",
-  "Find a rental home in Prosper under $2,500",
+  "Find a rental home in {town} under $2,500",
   "Find Indian catering for 200 guests",
 ];
 
-export function DesiAi({ variant = "panel", initialQuestion }: { variant?: "panel" | "page"; initialQuestion?: string }) {
+export function DesiAi({ variant = "panel", initialQuestion, town = "Frisco" }: { variant?: "panel" | "page"; initialQuestion?: string; town?: string }) {
+  const starters = STARTERS.map((q) => q.replaceAll("{town}", town));
   const [turns, setTurns] = useState<Turn[]>([]);
   const [text, setText] = useState("");
   const [conversationId, setConversationId] = useState<string>();
@@ -56,7 +58,7 @@ export function DesiAi({ variant = "panel", initialQuestion }: { variant?: "pane
   }, [turns, pending]);
 
   const last = [...turns].reverse().find((t): t is Extract<Turn, { role: "assistant" }> => t.role === "assistant");
-  const suggestions = last?.data.suggestions.length ? last.data.suggestions : turns.length ? [] : STARTERS;
+  const suggestions = last?.data.suggestions.length ? last.data.suggestions : turns.length ? [] : starters;
 
   return (
     <section

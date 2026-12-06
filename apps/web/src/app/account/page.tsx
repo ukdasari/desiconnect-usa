@@ -71,7 +71,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       ) : null}
       {me.suspended ? <Alert tone="danger" className="mt-6">Your account is suspended, so you can browse but not post or send requests.</Alert> : null}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_22rem]">
+      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-6">
           <section aria-label="Member card" className="flex flex-col gap-5 rounded-3xl bg-peacock p-6 text-white sm:flex-row sm:items-center sm:justify-between">
             <div>

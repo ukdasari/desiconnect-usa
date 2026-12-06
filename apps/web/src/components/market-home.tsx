@@ -34,7 +34,7 @@ async function safeList(path: string, query: Record<string, string | number | un
 /** Categories that have their own section page. */
 const SECTION_PAGES: Record<string, string> = { lawyers: "/attorneys", healthcare: "/medical", realtors: "/realtors", "event-services": "/event-management", kids: "/kids" };
 
-/** A city's home page (/dallas, /nj): search, categories with that city's counts, events, jobs and homes nearby. */
+/** A city's home page (/dfw, /nj): search, categories with that city's counts, events, jobs and homes nearby. */
 export async function MarketHome() {
   const [loc, t, market] = await Promise.all([getLocation(), getT(), getMarket()]);
   const mh = (href: string) => marketHref(market, href);
@@ -158,7 +158,7 @@ export async function MarketHome() {
       </section>
 
       {/* Events + Desi AI */}
-      <section className="container-page mt-16 grid gap-10 lg:grid-cols-[1fr_28rem]">
+      <section className="container-page mt-16 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_28rem]">
         <div>
           <div className="flex items-end justify-between gap-4">
             <h2 className="text-2xl font-bold md:text-3xl">Coming up near {loc.label}</h2>
@@ -174,7 +174,7 @@ export async function MarketHome() {
             )}
           </div>
 
-          <div className="mt-12 grid gap-10 md:grid-cols-2">
+          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
             <div>
               <div className="flex items-end justify-between">
                 <h2 className="text-xl font-bold">New jobs</h2>
@@ -195,7 +195,7 @@ export async function MarketHome() {
             </div>
           </div>
         </div>
-        <DesiAi />
+        <DesiAi town={market.slug === "dfw" ? "Frisco" : market.slug === "nj" ? "Edison" : market.center.city} />
       </section>
 
       {/* Emergency */}
@@ -215,13 +215,13 @@ export async function MarketHome() {
 
       {/* For providers: a real sequence, so numbered steps are appropriate. */}
       <section className="container-page mt-16" aria-labelledby="providers-heading">
-        <div className="grid gap-8 rounded-3xl bg-surface p-6 md:grid-cols-[1fr_1.4fr] md:p-10">
+        <div className="grid grid-cols-1 gap-8 rounded-3xl bg-surface p-6 md:grid-cols-[minmax(0,1fr)_1.4fr] md:p-10">
           <div>
             <h2 id="providers-heading" className="text-2xl font-bold md:text-3xl">Run a Desi business? Get found by the people looking for you.</h2>
             <p className="mt-3 text-ink-2">Listing is free while we launch in {market.name}.</p>
             <ButtonLink href="/provider/onboarding" className="mt-6">List your business</ButtonLink>
           </div>
-          <ol className="grid gap-6 sm:grid-cols-3">
+          <ol className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {[
               ["Create your profile", "Add your services, languages and the area you cover."],
               ["Get verified", "Licensed professionals submit their license; we check it with the state."],

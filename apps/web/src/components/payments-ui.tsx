@@ -14,7 +14,7 @@ export function FeatureForm({ listingId, options }: { listingId: string; options
     <form action={action} className="space-y-3">
       <input type="hidden" name="listingId" value={listingId} />
       <FormMessage state={state} />
-      <fieldset className="grid gap-2 sm:grid-cols-2">
+      <fieldset className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <legend className="sr-only">How long</legend>
         {options.map((o, i) => (
           <label key={o.days} className="flex cursor-pointer items-center gap-3 rounded-2xl border border-line p-3 has-[:checked]:border-peacock-2 has-[:checked]:bg-peacock-soft">
@@ -54,7 +54,7 @@ export function PartnerAdForm({ monthCents, markets, defaultMarket }: { monthCen
   return (
     <form action={action} className="space-y-4">
       <FormMessage state={state} />
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Field label="Business name" htmlFor="pa-name" required error={state.fieldErrors?.name}>
           <Input id="pa-name" name="name" required minLength={2} maxLength={80} defaultValue={v.name} />
         </Field>

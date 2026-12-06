@@ -37,7 +37,7 @@ export default async function CommunityPage() {
         </div>
       </section>
 
-      <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_22rem]">
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <section aria-labelledby="orgs-h" className="min-w-0">
           <h2 id="orgs-h" className="text-xl font-bold">Associations and groups</h2>
           {orgs.length ? (

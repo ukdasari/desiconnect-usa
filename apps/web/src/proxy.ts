@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { DEFAULT_MARKET, marketByPath, marketForLocation, type Market } from "@desiconnect/contracts";
+import { DEFAULT_MARKET, LEGACY_MARKET_PATHS, marketByPath, marketForLocation, type Market } from "@desiconnect/contracts";
 import { isMarketable } from "@/lib/market-path";
 import { AUTH_MODE, client, COOKIES, oidcConfig, sessionCookies, toTokenSet } from "@/lib/oidc";
 
@@ -27,7 +27,7 @@ function savedMarket(request: NextRequest): Market {
   }
 }
 
-/** Visiting a market's pages (/nj, /nj/restaurants, /dallas) makes that market the visitor's area, unless they already picked a town in it. */
+/** Visiting a market's pages (/nj, /nj/restaurants, /dfw) makes that market the visitor's area, unless they already picked a town in it. */
 function marketLocation(request: NextRequest, market: Market): string | null {
   // Only a real visit changes the area, never a background prefetch of a link to the page.
   if (isPrefetch(request.headers)) return null;
@@ -76,6 +76,11 @@ export async function proxy(request: NextRequest) {
   if (signedOut) for (const name of [COOKIES.session, COOKIES.refresh, COOKIES.expires, COOKIES.idToken]) request.cookies.delete(name);
 
   const { pathname, search } = request.nextUrl;
+  // Old market addresses: /dallas and /dallas/... now live at /dfw.
+  const legacy = /^\/([a-z-]+)(\/.*)?$/.exec(pathname);
+  if (legacy && LEGACY_MARKET_PATHS[legacy[1]!]) {
+    return NextResponse.redirect(new URL(`/${LEGACY_MARKET_PATHS[legacy[1]!]}${legacy[2] ?? ""}${search}`, request.url), 308);
+  }
   const inMarket = marketPath(pathname);
   const area = inMarket ? marketLocation(request, inMarket.market) : null;
   if (area) request.cookies.set(LOCATION_COOKIE, area);

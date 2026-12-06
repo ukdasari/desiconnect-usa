@@ -65,7 +65,7 @@ export default async function ManageListingPage({ params, searchParams }: { para
           {applications.length ? (
             <ul className="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
               {applications.map((a) => (
-                <li key={a.id} className="grid gap-3 p-5 md:grid-cols-[1fr_auto] md:items-start">
+                <li key={a.id} className="grid grid-cols-1 gap-3 p-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
                   <div>
                     <p className="font-semibold">{a.applicant?.name ?? "Applicant"} <span className="font-normal text-ink-2">{a.applicant?.email}{a.phone ? `, ${a.phone}` : ""}</span></p>
                     <p className="text-sm text-ink-2">Applied {relativeTime(a.createdAt)}</p>
@@ -113,7 +113,7 @@ export default async function ManageListingPage({ params, searchParams }: { para
         {inquiries.length ? (
           <ul className="mt-3 space-y-3">
             {inquiries.map((i) => (
-              <li key={i.id} className="grid gap-4 rounded-2xl border border-line bg-surface p-5 md:grid-cols-2">
+              <li key={i.id} className="grid grid-cols-1 gap-4 rounded-2xl border border-line bg-surface p-5 md:grid-cols-2">
                 <div>
                   <p className="font-semibold">{i.requester?.name ?? "Customer"}</p>
                   <p className="text-sm text-ink-2">{i.requester?.email}{i.phone ? `, ${i.phone}` : ""}. Prefers {i.preferredContact.toLowerCase()}. {relativeTime(i.createdAt)}.</p>

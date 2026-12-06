@@ -34,7 +34,7 @@ export function NavMenu({ label, items }: { label: string; items: { href: string
   }, []);
 
   return (
-    <details ref={ref} className="group relative">
+    <details ref={ref} className="group relative [&:not([open])>:not(summary)]:hidden">
       <summary
         className={cn(
           "flex cursor-pointer list-none items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-[0.95rem] font-medium hover:bg-surface-2 hover:text-ink [&::-webkit-details-marker]:hidden",
