@@ -478,3 +478,10 @@ export const partnerAdSchema = z.object({
 export type PartnerAdInput = z.infer<typeof partnerAdSchema>;
 
 export const reviewPartnerAdSchema = z.object({ decision: z.enum(["APPROVE", "REJECT"]), note: optionalText(300) });
+
+/** Block a business: hides its listings from you and stops its messages. */
+export const blockProviderSchema = z.object({
+  providerId: z.string().uuid(),
+  /** Optional: why, so the 1StopDesi team can review the business. */
+  details: z.string().trim().max(1000).optional(),
+});

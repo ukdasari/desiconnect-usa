@@ -141,6 +141,8 @@ export interface ListingSummaryDto {
   job: JobDetailsDto | null;
   property: PropertyDetailsDto | null;
   isFavorite?: boolean;
+  /** True when the signed-in viewer has blocked this business. */
+  isBlocked?: boolean;
   publishedAt: string | null;
   /** Free-form labels (cuisine, "Halal", "Vegetarian"…). */
   tags: string[];
@@ -470,4 +472,11 @@ export interface MarketStatsDto {
   market: string;
   total: number;
   byCategory: Record<string, number>;
+}
+
+/** A business the signed-in member has blocked. */
+export interface BlockedProviderDto {
+  providerId: string;
+  businessName: string;
+  blockedAt: string;
 }

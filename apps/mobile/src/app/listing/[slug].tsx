@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { useLayoutEffect, useState } from "react";
-import { Linking, Pressable, Share, StyleSheet, Text, View } from "react-native";
+import { Alert, Linking, Pressable, Share, StyleSheet, Text, View } from "react-native";
 import { isUnclaimedListing, REGULATED_DISCLAIMER, type ListingDetailDto, type RegistrationDto } from "@desiconnect/contracts";
 import { CategoryIcon, SaveButton } from "@/components/listing-card";
 import { Badge, Body, Button, Card, ErrorState, H1, H2, Loading, Notice, Screen } from "@/components/ui";
@@ -24,7 +24,7 @@ export default function ListingScreen() {
 
   if (loading && !l) return <Loading label="Loading listing" />;
   if (error || !l) return <Screen><ErrorState message={error ?? "Listing not found"} onRetry={reload} /></Screen>;
-  return <ListingBody l={l} />;
+  return <ListingBody l={l} onChanged={reload} />;
 }
 
 function HeaderActions({ listing }: { listing: ListingDetailDto }) {
@@ -45,15 +45,54 @@ function HeaderActions({ listing }: { listing: ListingDetailDto }) {
   );
 }
 
-function ListingBody({ l }: { l: ListingDetailDto }) {
+function ListingBody({ l, onChanged }: { l: ListingDetailDto; onChanged: () => void }) {
   const { c } = useTheme();
   const router = useRouter();
   const { me } = useAuth();
   const requireAuth = useRequireAuth();
   const isOwner = me?.id === l.ownerId;
+  const provider = l.provider;
+
+  const block = () => {
+    if (!provider) return;
+    Alert.alert(
+      `Block ${provider.businessName}?`,
+      "You won't see their listings and they can't message you. The 1StopDesi team will also review the business. You can unblock them in Profile.",
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Block",
+          style: "destructive",
+          onPress: async () => {
+            try {
+              await api("/me/blocks", { method: "POST", body: { providerId: provider.id } });
+              Alert.alert("Blocked", `You won't see ${provider.businessName} anymore.`, [{ text: "OK", onPress: () => (router.canGoBack() ? router.back() : onChanged()) }]);
+            } catch (e) {
+              Alert.alert("Couldn't block", errorMessage(e));
+            }
+          },
+        },
+      ],
+    );
+  };
+  const unblock = async () => {
+    if (!provider) return;
+    try {
+      await api(`/me/blocks/${provider.id}`, { method: "DELETE" });
+      onChanged();
+    } catch (e) {
+      Alert.alert("Couldn't unblock", errorMessage(e));
+    }
+  };
 
   return (
     <Screen>
+      {l.isBlocked ? (
+        <Notice tone="warning" title="You blocked this business">
+          Their listings are hidden from you and they can't message you.
+        </Notice>
+      ) : null}
+      {l.isBlocked ? <Button title="Unblock" variant="secondary" icon="lock-open-outline" onPress={unblock} /> : null}
       {l.isDemo ? <Notice title="Demonstration listing">This shows how listings work. The business, contact details and any license number are not real.</Notice> : null}
       {isOwner && l.status !== "PUBLISHED" ? <Notice tone="warning" title={`Only you can see this (${enumText(l.status).toLowerCase()})`}>{l.rejectionReason ?? undefined}</Notice> : null}
 
@@ -144,6 +183,7 @@ function ListingBody({ l }: { l: ListingDetailDto }) {
         {l.ratingCount ? `${l.ratingAverage} out of 5 from ${l.ratingCount} reviews.` : "No reviews yet. Reviews appear after moderation."}
       </Body>
       {!isOwner && me ? <Button title="Report this listing" variant="ghost" icon="flag-outline" onPress={() => router.push({ pathname: "/report", params: { listingId: l.id } })} /> : null}
+      {!isOwner && me && provider && !l.isBlocked ? <Button title="Block this business" variant="ghost" icon="ban-outline" onPress={block} /> : null}
     </Screen>
   );
 }

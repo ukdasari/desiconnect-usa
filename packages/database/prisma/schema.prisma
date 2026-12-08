@@ -263,6 +263,7 @@ model User {
   registrations       EventRegistration[]
   appointments        Appointment[]
   favorites           Favorite[]
+  blocks              UserBlock[]
   reviews             Review[]
   notifications       Notification[]
   reports             Report[]             @relation("ReportReporter")
@@ -432,6 +433,7 @@ model Provider {
   listings     Listing[]
   appointments Appointment[]
   claims       ListingClaim[]
+  blockedBy    UserBlock[]
 
   /// One business profile per owner for the MVP.
   @@unique([ownerId])
@@ -704,6 +706,20 @@ model Review {
 
   @@unique([listingId, authorId])
   @@map("reviews")
+}
+
+/// A member blocked a business: its listings are hidden from them and it can't message them.
+model UserBlock {
+  userId     String   @db.Uuid
+  providerId String   @db.Uuid
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider Provider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+
+  @@id([userId, providerId])
+  @@index([providerId])
+  @@map("user_blocks")
 }
 
 model Favorite {

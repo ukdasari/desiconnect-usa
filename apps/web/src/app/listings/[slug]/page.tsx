@@ -12,6 +12,7 @@ import { Alert, Badge, ButtonLink, DemoBadge, FeaturedBadge, VerificationBadge }
 import { apiOrNull } from "@/lib/api";
 import { enumText, formatDate, formatEventWhen, money, salary } from "@/lib/format";
 import { getMe } from "@/lib/session";
+import { blockProvider, unblockProvider } from "@/app/actions/profile";
 import { JsonLd } from "@/components/json-ld";
 import { ContactLink, ShareButtons, TrackView } from "@/components/listing-activity";
 import { siteUrl } from "@/lib/seo";
@@ -67,6 +68,16 @@ export default async function ListingPage({ params, searchParams }: Props) {
     <div className="container-page py-10">
       {structured ? <JsonLd data={structured} /> : null}
       {!isOwner && l.status === "PUBLISHED" && !l.isDemo ? <TrackView listingId={l.id} /> : null}
+      {l.isBlocked && l.provider ? (
+        <Alert tone="warning" title="You blocked this business" className="mb-6">
+          Their listings are hidden from you and they can&rsquo;t message you.{" "}
+          <form action={unblockProvider} className="inline">
+            <input type="hidden" name="providerId" value={l.provider.id} />
+            <input type="hidden" name="back" value={`/listings/${l.slug}`} />
+            <button className="font-semibold underline">Unblock</button>
+          </form>
+        </Alert>
+      ) : null}
       <nav aria-label="Breadcrumb" className="text-sm text-ink-2">
         <Link href={`/c/${l.category.slug}`} className="hover:underline">{l.category.name}</Link>
         {l.subcategory ? (
@@ -309,6 +320,16 @@ export default async function ListingPage({ params, searchParams }: Props) {
             <details className="px-1 text-sm">
               <summary className="cursor-pointer text-ink-2 underline">Report this listing</summary>
               <div className="mt-3"><ReportForm listingId={l.id} back={back} /></div>
+            </details>
+          ) : null}
+          {me && !isOwner && l.provider && !l.isBlocked ? (
+            <details className="px-1 text-sm">
+              <summary className="cursor-pointer text-ink-2 underline">Block this business</summary>
+              <form action={blockProvider} className="mt-3 space-y-3 rounded-2xl border border-line bg-surface p-4">
+                <input type="hidden" name="providerId" value={l.provider.id} />
+                <p className="text-ink-2">You won&rsquo;t see {l.provider.businessName}&rsquo;s listings and they can&rsquo;t message you. The 1StopDesi team will also review the business. You can unblock them in Profile &amp; security.</p>
+                <button className="rounded-xl bg-kumkum px-4 py-2 font-semibold text-white hover:opacity-90">Block {l.provider.businessName}</button>
+              </form>
             </details>
           ) : null}
         </aside>

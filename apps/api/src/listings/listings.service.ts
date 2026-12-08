@@ -51,7 +51,10 @@ export class ListingsService {
     const isFavorite = viewer
       ? !!(await this.prisma.favorite.findUnique({ where: { userId_listingId: { userId: viewer.id, listingId: listing.id } } }))
       : undefined;
-    return toListingDetail(listing, { isFavorite });
+    const isBlocked = viewer && listing.providerId
+      ? !!(await this.prisma.userBlock.findUnique({ where: { userId_providerId: { userId: viewer.id, providerId: listing.providerId } } }))
+      : undefined;
+    return { ...toListingDetail(listing, { isFavorite }), isBlocked };
   }
 
   async create(user: AuthUser, input: CreateListing): Promise<ListingDetailDto> {

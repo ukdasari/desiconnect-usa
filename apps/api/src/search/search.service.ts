@@ -27,6 +27,8 @@ export class SearchService {
 
   async search(query: SearchQuery, viewerId?: string | null): Promise<SearchResult> {
     const where: Prisma.Sql[] = [Prisma.sql`l.status = 'PUBLISHED'`, Prisma.sql`l."deletedAt" IS NULL`];
+    // Businesses the viewer has blocked never show up for them.
+    if (viewerId) where.push(Prisma.sql`(l."providerId" IS NULL OR l."providerId" NOT IN (SELECT b."providerId" FROM user_blocks b WHERE b."userId" = ${viewerId}::uuid))`);
 
     // ---- category (a top-level slug includes all of its subcategories)
     let kind = query.kind ?? null;

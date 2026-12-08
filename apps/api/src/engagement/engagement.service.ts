@@ -24,7 +24,7 @@ import { NotificationsService } from "../notifications/notifications.service";
 import { sniffDocumentType, StorageService } from "../storage/storage.service";
 
 const inquiryInclude = {
-  listing: { select: { id: true, slug: true, title: true, ownerId: true, category: { select: { slug: true, parent: { select: { slug: true } } } } } },
+  listing: { select: { id: true, slug: true, title: true, ownerId: true, providerId: true, category: { select: { slug: true, parent: { select: { slug: true } } } } } },
   requester: { select: { name: true, email: true } },
   messages: { orderBy: { createdAt: "asc" } },
 } satisfies Prisma.InquiryInclude;
@@ -83,6 +83,7 @@ export class EngagementService {
       throw forbidden("You can only close your own request");
     }
     const responding = isOwner && !!input.providerResponse;
+    if (responding && inquiry.listing.ownerId === user.id && (await this.requesterBlocked(inquiry))) throw forbidden("This person is no longer accepting messages from your business.");
     const updated = await this.prisma.inquiry.update({
       where: { id },
       data: {
@@ -135,6 +136,12 @@ export class EngagementService {
   }
 
   /** A follow-up message from either side. Notifies the other side by email (and text, if they opted in). */
+  /** True when the person who sent this request has blocked the business behind the listing. */
+  private async requesterBlocked(inquiry: { requesterId: string; listing: { providerId: string | null } }) {
+    if (!inquiry.listing.providerId) return false;
+    return !!(await this.prisma.userBlock.findUnique({ where: { userId_providerId: { userId: inquiry.requesterId, providerId: inquiry.listing.providerId } } }));
+  }
+
   async addInquiryMessage(user: AuthUser, id: string, body: string): Promise<InquiryDto> {
     const inquiry = await this.prisma.inquiry.findUnique({ where: { id }, include: inquiryInclude });
     if (!inquiry) throw notFound("Request");
@@ -142,6 +149,7 @@ export class EngagementService {
     const isRequester = inquiry.requesterId === user.id;
     if (!isOwner && !isRequester) throw notFound("Request");
     if (inquiry.status === "CLOSED" || inquiry.status === "SPAM") throw badRequest("This request is closed. Send a new request to continue.");
+    if (isOwner && (await this.requesterBlocked(inquiry))) throw forbidden("This person is no longer accepting messages from your business.");
     const updated = await this.prisma.$transaction(async (tx) => {
       await tx.inquiryMessage.create({ data: { inquiryId: id, authorId: user.id, body } });
       return tx.inquiry.update({

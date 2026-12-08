@@ -1,6 +1,6 @@
 import { Controller, Delete, Get, HttpCode, Param, Patch, Post } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { changePasswordSchema, deleteAccountSchema, registerDeviceSchema, updateProfileSchema, type UpdateProfileInput } from "@desiconnect/contracts";
+import { blockProviderSchema, changePasswordSchema, deleteAccountSchema, type BlockedProviderDto, registerDeviceSchema, updateProfileSchema, type UpdateProfileInput } from "@desiconnect/contracts";
 import type { z } from "zod";
 import { AuditService } from "../audit/audit.service";
 import { AuthService } from "../auth/auth.service";
@@ -13,7 +13,7 @@ import { listingSummaryInclude, toListingSummary } from "../listings/listing.map
 import { ListingsService } from "../listings/listings.service";
 import { AccountService } from "./account.service";
 import { DashboardService } from "./dashboard.service";
-import { badRequest } from "../common/errors";
+import { badRequest, notFound } from "../common/errors";
 
 @ApiTags("me")
 @ApiBearerAuth()
@@ -107,11 +107,53 @@ export class MeController {
     return this.listings.mine(user);
   }
 
+  @Get("blocks")
+  @ApiOperation({ summary: "Businesses I've blocked" })
+  async blocks(@CurrentUser() user: AuthUser): Promise<BlockedProviderDto[]> {
+    const rows = await this.prisma.userBlock.findMany({
+      where: { userId: user.id },
+      include: { provider: { select: { businessName: true } } },
+      orderBy: { createdAt: "desc" },
+    });
+    return rows.map((r) => ({ providerId: r.providerId, businessName: r.provider.businessName, blockedAt: r.createdAt.toISOString() }));
+  }
+
+  @Post("blocks")
+  @HttpCode(200)
+  @ApiOperation({ summary: "Block a business: hides its listings from me, stops its messages, and flags it to the 1StopDesi team" })
+  @ApiZodBody(blockProviderSchema)
+  async block(@CurrentUser() user: AuthUser, @ZodBody(blockProviderSchema) body: z.infer<typeof blockProviderSchema>) {
+    const provider = await this.prisma.provider.findUnique({ where: { id: body.providerId }, select: { id: true, ownerId: true } });
+    if (!provider) throw notFound("Business");
+    if (provider.ownerId === user.id) throw badRequest("You can't block your own business");
+    await this.prisma.$transaction([
+      this.prisma.userBlock.upsert({
+        where: { userId_providerId: { userId: user.id, providerId: provider.id } },
+        create: { userId: user.id, providerId: provider.id },
+        update: {},
+      }),
+      // Every block reaches the moderation queue so the team can act on abusive businesses.
+      this.prisma.report.create({
+        data: { reporterId: user.id, targetType: "PROVIDER", targetId: provider.id, reason: "OTHER", details: `Blocked by a member${body.details ? `: ${body.details}` : ""}` },
+      }),
+    ]);
+    await this.audit.log({ actorId: user.id, action: "provider.blocked", resourceType: "provider", resourceId: provider.id });
+    return { blocked: true };
+  }
+
+  @Delete("blocks/:providerId")
+  @HttpCode(200)
+  @ApiOperation({ summary: "Unblock a business" })
+  async unblock(@CurrentUser() user: AuthUser, @Param("providerId") providerId: string) {
+    await this.prisma.userBlock.deleteMany({ where: { userId: user.id, providerId } });
+    return { blocked: false };
+  }
+
   @Get("favorites")
   @ApiOperation({ summary: "Saved listings" })
   async favorites(@CurrentUser() user: AuthUser) {
     const rows = await this.prisma.favorite.findMany({
-      where: { userId: user.id, listing: { status: "PUBLISHED", deletedAt: null } },
+      where: { userId: user.id, listing: { status: "PUBLISHED", deletedAt: null, NOT: { provider: { blockedBy: { some: { userId: user.id } } } } } },
       include: { listing: { include: listingSummaryInclude } },
       orderBy: { createdAt: "desc" },
     });
