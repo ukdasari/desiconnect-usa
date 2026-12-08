@@ -474,9 +474,13 @@ export interface MarketStatsDto {
   byCategory: Record<string, number>;
 }
 
-/** A business the signed-in member has blocked. */
+/** A business (or a single unclaimed listing) the signed-in member has blocked. */
 export interface BlockedProviderDto {
-  providerId: string;
+  /** The business id, or the listing id when kind is "listing". Pass it to DELETE /me/blocks/:id. */
+  id: string;
+  kind: "business" | "listing";
+  /** @deprecated use id */
+  providerId?: string;
   businessName: string;
   blockedAt: string;
 }

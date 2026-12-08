@@ -29,6 +29,7 @@ export class SearchService {
     const where: Prisma.Sql[] = [Prisma.sql`l.status = 'PUBLISHED'`, Prisma.sql`l."deletedAt" IS NULL`];
     // Businesses the viewer has blocked never show up for them.
     if (viewerId) where.push(Prisma.sql`(l."providerId" IS NULL OR l."providerId" NOT IN (SELECT b."providerId" FROM user_blocks b WHERE b."userId" = ${viewerId}::uuid))`);
+    if (viewerId) where.push(Prisma.sql`l.id NOT IN (SELECT lb."listingId" FROM listing_blocks lb WHERE lb."userId" = ${viewerId}::uuid)`);
 
     // ---- category (a top-level slug includes all of its subcategories)
     let kind = query.kind ?? null;

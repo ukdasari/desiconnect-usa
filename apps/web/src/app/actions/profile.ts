@@ -68,17 +68,18 @@ export async function deleteAccount(_prev: ActionState, fd: FormData): Promise<A
 
 /** Block a business: hides its listings from this member and stops its messages. */
 export async function blockProvider(fd: FormData) {
+  const listingId = str(fd, "listingId");
   const providerId = str(fd, "providerId");
-  if (!providerId) return;
-  await api("/me/blocks", { method: "POST", body: { providerId } });
+  if (!listingId && !providerId) return;
+  await api("/me/blocks", { method: "POST", body: listingId ? { listingId } : { providerId } });
   revalidatePath("/", "layout");
   redirect("/account/profile?blocked=1#blocked");
 }
 
 export async function unblockProvider(fd: FormData) {
-  const providerId = str(fd, "providerId");
-  if (!providerId) return;
-  await api(`/me/blocks/${encodeURIComponent(providerId)}`, { method: "DELETE" });
+  const id = str(fd, "id");
+  if (!id) return;
+  await api(`/me/blocks/${encodeURIComponent(id)}`, { method: "DELETE" });
   revalidatePath("/", "layout");
   const back = str(fd, "back");
   if (back?.startsWith("/listings/")) redirect(back);

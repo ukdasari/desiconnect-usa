@@ -481,7 +481,10 @@ export const reviewPartnerAdSchema = z.object({ decision: z.enum(["APPROVE", "RE
 
 /** Block a business: hides its listings from you and stops its messages. */
 export const blockProviderSchema = z.object({
-  providerId: z.string().uuid(),
+  /** Block this business... */
+  providerId: z.string().uuid().optional(),
+  /** ...or the business behind this listing (or just the listing, if no business has claimed it). */
+  listingId: z.string().uuid().optional(),
   /** Optional: why, so the 1StopDesi team can review the business. */
   details: z.string().trim().max(1000).optional(),
-});
+}).refine((b) => !!b.providerId !== !!b.listingId, { message: "Send providerId or listingId" });

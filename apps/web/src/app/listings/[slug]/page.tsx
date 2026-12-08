@@ -68,11 +68,11 @@ export default async function ListingPage({ params, searchParams }: Props) {
     <div className="container-page py-10">
       {structured ? <JsonLd data={structured} /> : null}
       {!isOwner && l.status === "PUBLISHED" && !l.isDemo ? <TrackView listingId={l.id} /> : null}
-      {l.isBlocked && l.provider ? (
-        <Alert tone="warning" title="You blocked this business" className="mb-6">
-          Their listings are hidden from you and they can&rsquo;t message you.{" "}
+      {l.isBlocked ? (
+        <Alert tone="warning" title={l.provider ? "You blocked this business" : "You blocked this listing"} className="mb-6">
+          {l.provider ? "Their listings are hidden from you and they can’t message you." : "It’s hidden from your results."}{" "}
           <form action={unblockProvider} className="inline">
-            <input type="hidden" name="providerId" value={l.provider.id} />
+            <input type="hidden" name="id" value={l.id} />
             <input type="hidden" name="back" value={`/listings/${l.slug}`} />
             <button className="font-semibold underline">Unblock</button>
           </form>
@@ -322,13 +322,16 @@ export default async function ListingPage({ params, searchParams }: Props) {
               <div className="mt-3"><ReportForm listingId={l.id} back={back} /></div>
             </details>
           ) : null}
-          {me && !isOwner && l.provider && !l.isBlocked ? (
+          {me && !isOwner && !l.isBlocked ? (
             <details className="px-1 text-sm">
-              <summary className="cursor-pointer text-ink-2 underline">Block this business</summary>
+              <summary className="cursor-pointer text-ink-2 underline">Block this {l.provider ? "business" : "listing"}</summary>
               <form action={blockProvider} className="mt-3 space-y-3 rounded-2xl border border-line bg-surface p-4">
-                <input type="hidden" name="providerId" value={l.provider.id} />
-                <p className="text-ink-2">You won&rsquo;t see {l.provider.businessName}&rsquo;s listings and they can&rsquo;t message you. The 1StopDesi team will also review the business. You can unblock them in Profile &amp; security.</p>
-                <button className="rounded-xl bg-kumkum px-4 py-2 font-semibold text-white hover:opacity-90">Block {l.provider.businessName}</button>
+                <input type="hidden" name="listingId" value={l.id} />
+                <p className="text-ink-2">
+                  You won&rsquo;t see {l.provider ? `${l.provider.businessName}’s listings` : "this listing"}
+                  {l.provider ? " and they can’t message you" : ""}. The 1StopDesi team will also review it. You can unblock in Profile &amp; security.
+                </p>
+                <button className="rounded-xl bg-kumkum px-4 py-2 font-semibold text-white hover:opacity-90">Block {l.provider?.businessName ?? "this listing"}</button>
               </form>
             </details>
           ) : null}

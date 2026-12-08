@@ -39,17 +39,17 @@ export default async function ProfilePage() {
             <div className="mt-4"><DeleteAiHistory /></div>
           </section>
           <section id="blocked" aria-labelledby="blocked-h" className="rounded-3xl border border-line bg-surface p-6">
-            <h2 id="blocked-h" className="text-xl font-bold">Blocked businesses</h2>
+            <h2 id="blocked-h" className="text-xl font-bold">Blocked businesses and listings</h2>
             {blocks.length ? (
               <ul className="mt-3 divide-y divide-line">
                 {blocks.map((b) => (
-                  <li key={b.providerId} className="flex items-center justify-between gap-3 py-3">
+                  <li key={b.id} className="flex items-center justify-between gap-3 py-3">
                     <div>
                       <p className="font-semibold">{b.businessName}</p>
-                      <p className="text-sm text-ink-2">Blocked {formatDate(b.blockedAt)}</p>
+                      <p className="text-sm text-ink-2">{b.kind === "listing" ? "Listing" : "Business"} · blocked {formatDate(b.blockedAt)}</p>
                     </div>
                     <form action={unblockProvider}>
-                      <input type="hidden" name="providerId" value={b.providerId} />
+                      <input type="hidden" name="id" value={b.id} />
                       <button className="text-sm font-semibold underline">Unblock</button>
                     </form>
                   </li>

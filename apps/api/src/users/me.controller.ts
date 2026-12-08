@@ -108,44 +108,74 @@ export class MeController {
   }
 
   @Get("blocks")
-  @ApiOperation({ summary: "Businesses I've blocked" })
+  @ApiOperation({ summary: "Businesses and listings I've blocked" })
   async blocks(@CurrentUser() user: AuthUser): Promise<BlockedProviderDto[]> {
-    const rows = await this.prisma.userBlock.findMany({
-      where: { userId: user.id },
-      include: { provider: { select: { businessName: true } } },
-      orderBy: { createdAt: "desc" },
-    });
-    return rows.map((r) => ({ providerId: r.providerId, businessName: r.provider.businessName, blockedAt: r.createdAt.toISOString() }));
+    const [businesses, listings] = await Promise.all([
+      this.prisma.userBlock.findMany({ where: { userId: user.id }, include: { provider: { select: { businessName: true } } } }),
+      this.prisma.listingBlock.findMany({ where: { userId: user.id }, include: { listing: { select: { title: true } } } }),
+    ]);
+    return [
+      ...businesses.map((r) => ({ id: r.providerId, providerId: r.providerId, kind: "business" as const, businessName: r.provider.businessName, blockedAt: r.createdAt.toISOString() })),
+      ...listings.map((r) => ({ id: r.listingId, kind: "listing" as const, businessName: r.listing.title, blockedAt: r.createdAt.toISOString() })),
+    ].sort((x, y) => y.blockedAt.localeCompare(x.blockedAt));
   }
 
   @Post("blocks")
   @HttpCode(200)
-  @ApiOperation({ summary: "Block a business: hides its listings from me, stops its messages, and flags it to the 1StopDesi team" })
+  @ApiOperation({
+    summary: "Block a business (or a listing nobody has claimed): hides it from me, stops its messages, and flags it to the 1StopDesi team",
+  })
   @ApiZodBody(blockProviderSchema)
   async block(@CurrentUser() user: AuthUser, @ZodBody(blockProviderSchema) body: z.infer<typeof blockProviderSchema>) {
-    const provider = await this.prisma.provider.findUnique({ where: { id: body.providerId }, select: { id: true, ownerId: true } });
-    if (!provider) throw notFound("Business");
-    if (provider.ownerId === user.id) throw badRequest("You can't block your own business");
+    let providerId = body.providerId;
+    let listing: { id: string; ownerId: string; providerId: string | null } | null = null;
+    if (body.listingId) {
+      listing = await this.prisma.listing.findFirst({ where: { id: body.listingId, deletedAt: null }, select: { id: true, ownerId: true, providerId: true } });
+      if (!listing) throw notFound("Listing");
+      providerId = listing.providerId ?? undefined;
+    }
+    const reason = `Blocked by a member${body.details ? `: ${body.details}` : ""}`;
+    if (providerId) {
+      // A listing that belongs to a business: block the whole business.
+      const provider = await this.prisma.provider.findUnique({ where: { id: providerId }, select: { id: true, ownerId: true } });
+      if (!provider) throw notFound("Business");
+      if (provider.ownerId === user.id) throw badRequest("You can't block your own business");
+      await this.prisma.$transaction([
+        this.prisma.userBlock.upsert({
+          where: { userId_providerId: { userId: user.id, providerId: provider.id } },
+          create: { userId: user.id, providerId: provider.id },
+          update: {},
+        }),
+        // Every block reaches the moderation queue so the team can act on abusive businesses.
+        this.prisma.report.create({ data: { reporterId: user.id, targetType: "PROVIDER", targetId: provider.id, reason: "OTHER", details: reason } }),
+      ]);
+      await this.audit.log({ actorId: user.id, action: "provider.blocked", resourceType: "provider", resourceId: provider.id });
+      return { blocked: true, kind: "business", id: provider.id };
+    }
+    // An unclaimed listing: block just that listing.
+    if (listing!.ownerId === user.id) throw badRequest("You can't block your own listing");
     await this.prisma.$transaction([
-      this.prisma.userBlock.upsert({
-        where: { userId_providerId: { userId: user.id, providerId: provider.id } },
-        create: { userId: user.id, providerId: provider.id },
+      this.prisma.listingBlock.upsert({
+        where: { userId_listingId: { userId: user.id, listingId: listing!.id } },
+        create: { userId: user.id, listingId: listing!.id },
         update: {},
       }),
-      // Every block reaches the moderation queue so the team can act on abusive businesses.
-      this.prisma.report.create({
-        data: { reporterId: user.id, targetType: "PROVIDER", targetId: provider.id, reason: "OTHER", details: `Blocked by a member${body.details ? `: ${body.details}` : ""}` },
-      }),
+      this.prisma.report.create({ data: { reporterId: user.id, targetType: "LISTING", targetId: listing!.id, reason: "OTHER", details: reason } }),
     ]);
-    await this.audit.log({ actorId: user.id, action: "provider.blocked", resourceType: "provider", resourceId: provider.id });
-    return { blocked: true };
+    await this.audit.log({ actorId: user.id, action: "listing.blocked", resourceType: "listing", resourceId: listing!.id });
+    return { blocked: true, kind: "listing", id: listing!.id };
   }
 
-  @Delete("blocks/:providerId")
+  @Delete("blocks/:id")
   @HttpCode(200)
-  @ApiOperation({ summary: "Unblock a business" })
-  async unblock(@CurrentUser() user: AuthUser, @Param("providerId") providerId: string) {
-    await this.prisma.userBlock.deleteMany({ where: { userId: user.id, providerId } });
+  @ApiOperation({ summary: "Unblock a business or listing (pass a business id, a listing id, or the listing id of a blocked business)" })
+  async unblock(@CurrentUser() user: AuthUser, @Param("id") id: string) {
+    const listing = await this.prisma.listing.findUnique({ where: { id }, select: { providerId: true } }).catch(() => null);
+    const providerIds = [id, ...(listing?.providerId ? [listing.providerId] : [])];
+    await this.prisma.$transaction([
+      this.prisma.userBlock.deleteMany({ where: { userId: user.id, providerId: { in: providerIds } } }),
+      this.prisma.listingBlock.deleteMany({ where: { userId: user.id, listingId: id } }),
+    ]);
     return { blocked: false };
   }
 
@@ -153,7 +183,7 @@ export class MeController {
   @ApiOperation({ summary: "Saved listings" })
   async favorites(@CurrentUser() user: AuthUser) {
     const rows = await this.prisma.favorite.findMany({
-      where: { userId: user.id, listing: { status: "PUBLISHED", deletedAt: null, NOT: { provider: { blockedBy: { some: { userId: user.id } } } } } },
+      where: { userId: user.id, listing: { status: "PUBLISHED", deletedAt: null, NOT: [{ provider: { blockedBy: { some: { userId: user.id } } } }, { blockedBy: { some: { userId: user.id } } }] } },
       include: { listing: { include: listingSummaryInclude } },
       orderBy: { createdAt: "desc" },
     });

@@ -264,6 +264,7 @@ model User {
   appointments        Appointment[]
   favorites           Favorite[]
   blocks              UserBlock[]
+  listingBlocks       ListingBlock[]
   reviews             Review[]
   notifications       Notification[]
   reports             Report[]             @relation("ReportReporter")
@@ -544,6 +545,7 @@ model Listing {
   featuredUntil DateTime?     @db.Timestamptz(3)
   stats         ListingStat[]
 
+  blockedBy      ListingBlock[]
   @@index([categoryId, status])
   @@index([status, kind, publishedAt])
   @@index([ownerId])
@@ -720,6 +722,20 @@ model UserBlock {
   @@id([userId, providerId])
   @@index([providerId])
   @@map("user_blocks")
+}
+
+/// A member blocked a single listing that has no business account behind it (an unclaimed directory listing).
+model ListingBlock {
+  userId    String   @db.Uuid
+  listingId String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([userId, listingId])
+  @@index([listingId])
+  @@map("listing_blocks")
 }
 
 model Favorite {

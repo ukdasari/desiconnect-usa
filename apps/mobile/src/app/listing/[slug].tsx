@@ -52,11 +52,12 @@ function ListingBody({ l, onChanged }: { l: ListingDetailDto; onChanged: () => v
   const requireAuth = useRequireAuth();
   const isOwner = me?.id === l.ownerId;
   const provider = l.provider;
+  // Block the business behind the listing, or just this listing when nobody has claimed it.
+  const blockName = provider?.businessName ?? l.title;
 
   const block = () => {
-    if (!provider) return;
     Alert.alert(
-      `Block ${provider.businessName}?`,
+      `Block ${blockName}?`,
       "You won't see their listings and they can't message you. The 1StopDesi team will also review the business. You can unblock them in Profile.",
       [
         { text: "Cancel", style: "cancel" },
@@ -65,8 +66,8 @@ function ListingBody({ l, onChanged }: { l: ListingDetailDto; onChanged: () => v
           style: "destructive",
           onPress: async () => {
             try {
-              await api("/me/blocks", { method: "POST", body: { providerId: provider.id } });
-              Alert.alert("Blocked", `You won't see ${provider.businessName} anymore.`, [{ text: "OK", onPress: () => (router.canGoBack() ? router.back() : onChanged()) }]);
+              await api("/me/blocks", { method: "POST", body: { listingId: l.id } });
+              Alert.alert("Blocked", `You won't see ${blockName} anymore.`, [{ text: "OK", onPress: () => (router.canGoBack() ? router.back() : onChanged()) }]);
             } catch (e) {
               Alert.alert("Couldn't block", errorMessage(e));
             }
@@ -76,9 +77,8 @@ function ListingBody({ l, onChanged }: { l: ListingDetailDto; onChanged: () => v
     );
   };
   const unblock = async () => {
-    if (!provider) return;
     try {
-      await api(`/me/blocks/${provider.id}`, { method: "DELETE" });
+      await api(`/me/blocks/${l.id}`, { method: "DELETE" });
       onChanged();
     } catch (e) {
       Alert.alert("Couldn't unblock", errorMessage(e));
@@ -183,7 +183,7 @@ function ListingBody({ l, onChanged }: { l: ListingDetailDto; onChanged: () => v
         {l.ratingCount ? `${l.ratingAverage} out of 5 from ${l.ratingCount} reviews.` : "No reviews yet. Reviews appear after moderation."}
       </Body>
       {!isOwner && me ? <Button title="Report this listing" variant="ghost" icon="flag-outline" onPress={() => router.push({ pathname: "/report", params: { listingId: l.id } })} /> : null}
-      {!isOwner && me && provider && !l.isBlocked ? <Button title="Block this business" variant="ghost" icon="ban-outline" onPress={block} /> : null}
+      {!isOwner && me && !l.isBlocked ? <Button title="Block this business" variant="ghost" icon="ban-outline" onPress={block} /> : null}
     </Screen>
   );
 }

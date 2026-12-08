@@ -20,15 +20,17 @@ export default function HomeScreen() {
   const categories = useApi<CategoryDto[]>("/categories", { anonymous: true });
   const events = useApi<ListingSummaryDto[]>("/events", { query: { ...near, pageSize: 3 } }, [location.label]);
   const jobs = useApi<ListingSummaryDto[]>("/jobs", { query: { ...near, pageSize: 3, sort: "newest" } }, [location.label]);
+  const food = useApi<ListingSummaryDto[]>("/search", { query: { ...near, category: "food", pageSize: 3, sort: "distance" } }, [location.label]);
+  const services = useApi<ListingSummaryDto[]>("/search", { query: { ...near, kind: "SERVICE", pageSize: 3 } }, [location.label]);
 
-  const refreshing = categories.refreshing || events.refreshing || jobs.refreshing;
+  const refreshing = categories.refreshing || events.refreshing || jobs.refreshing || food.refreshing || services.refreshing;
   const search = () => router.push({ pathname: "/explore", params: { q } });
 
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: c.background }}
       contentContainerStyle={{ paddingBottom: insets.bottom + space.xxl, gap: space.xl }}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { categories.reload(); events.reload(); jobs.reload(); }} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { categories.reload(); events.reload(); jobs.reload(); food.reload(); services.reload(); }} />}
       keyboardShouldPersistTaps="handled"
     >
       <View style={[styles.hero, { backgroundColor: c.peacock, paddingTop: insets.top + space.lg }]}>
@@ -76,21 +78,32 @@ export default function HomeScreen() {
         {categories.error ? <Body muted>{categories.error}</Body> : null}
       </View>
 
-      <View style={{ paddingHorizontal: space.lg, gap: space.md }}>
-        <H2 action={<Button title="All" variant="ghost" onPress={() => router.push({ pathname: "/explore", params: { section: "EVENT" } })} />}>Coming up near you</H2>
-        {events.data?.length ? events.data.map((e) => <ListingCard key={e.id} item={e} />) : !events.loading ? <EmptyState title="No upcoming events nearby yet" /> : null}
-      </View>
-
-      <View style={{ paddingHorizontal: space.lg, gap: space.md }}>
-        <H2 action={<Button title="All" variant="ghost" onPress={() => router.push({ pathname: "/explore", params: { section: "JOB" } })} />}>New jobs</H2>
-        {jobs.data?.length ? jobs.data.map((j) => <ListingCard key={j.id} item={j} />) : !jobs.loading ? <EmptyState title="No jobs posted near you yet" /> : null}
-      </View>
+      {/* Sections appear only when there is something nearby to show. */}
+      <Section title="Coming up near you" items={events.data} onAll={() => router.push({ pathname: "/explore", params: { section: "EVENT" } })} />
+      <Section title="Desi food near you" items={food.data} onAll={() => router.push({ pathname: "/explore", params: { category: "food" } })} />
+      <Section title="New jobs" items={jobs.data} onAll={() => router.push({ pathname: "/explore", params: { section: "JOB" } })} />
+      <Section title="Trusted local services" items={services.data} onAll={() => router.push({ pathname: "/explore", params: { section: "SERVICE" } })} />
+      {!events.loading && !food.loading && !jobs.loading && !services.loading && !events.data?.length && !food.data?.length && !jobs.data?.length && !services.data?.length ? (
+        <View style={{ paddingHorizontal: space.lg }}>
+          <EmptyState title="We're still adding listings here" body="Try a nearby city, or browse a category above." />
+        </View>
+      ) : null}
 
       <Pressable accessibilityRole="button" accessibilityLabel="Emergency: call 911" onPress={() => Linking.openURL("tel:911")} style={[styles.emergency, { borderColor: c.danger, backgroundColor: c.dangerSoft }]}>
         <Ionicons name="call" size={20} color={c.danger} />
         <Text style={{ color: c.text, flex: 1, fontWeight: "600" }}>In danger? Call 911. In crisis? Call or text 988.</Text>
       </Pressable>
     </ScrollView>
+  );
+}
+
+function Section({ title, items, onAll }: { title: string; items?: ListingSummaryDto[] | null; onAll: () => void }) {
+  if (!items?.length) return null;
+  return (
+    <View style={{ paddingHorizontal: space.lg, gap: space.md }}>
+      <H2 action={<Button title="All" variant="ghost" onPress={onAll} />}>{title}</H2>
+      {items.map((l) => <ListingCard key={l.id} item={l} />)}
+    </View>
   );
 }
 

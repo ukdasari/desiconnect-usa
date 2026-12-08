@@ -51,8 +51,9 @@ export class ListingsService {
     const isFavorite = viewer
       ? !!(await this.prisma.favorite.findUnique({ where: { userId_listingId: { userId: viewer.id, listingId: listing.id } } }))
       : undefined;
-    const isBlocked = viewer && listing.providerId
-      ? !!(await this.prisma.userBlock.findUnique({ where: { userId_providerId: { userId: viewer.id, providerId: listing.providerId } } }))
+    const isBlocked = viewer
+      ? !!(await this.prisma.listingBlock.findUnique({ where: { userId_listingId: { userId: viewer.id, listingId: listing.id } } })) ||
+        (!!listing.providerId && !!(await this.prisma.userBlock.findUnique({ where: { userId_providerId: { userId: viewer.id, providerId: listing.providerId } } })))
       : undefined;
     return { ...toListingDetail(listing, { isFavorite }), isBlocked };
   }

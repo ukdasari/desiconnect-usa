@@ -15,7 +15,7 @@ export default function Blocked() {
 
   const unblock = async (b: BlockedProviderDto) => {
     try {
-      await api(`/me/blocks/${b.providerId}`, { method: "DELETE" });
+      await api(`/me/blocks/${b.id}`, { method: "DELETE" });
       reload();
     } catch (e) {
       Alert.alert("Couldn't unblock", errorMessage(e));
@@ -24,13 +24,13 @@ export default function Blocked() {
 
   return (
     <ScrollView style={{ backgroundColor: c.background }} contentContainerStyle={{ padding: space.lg, gap: space.md }} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={reload} />}>
-      <Body muted>Blocked businesses don&apos;t appear in your searches and can&apos;t message you.</Body>
+      <Body muted>Blocked businesses and listings don&apos;t appear in your searches, and blocked businesses can&apos;t message you.</Body>
       {data?.length ? (
         data.map((b) => (
-          <View key={b.providerId} style={{ flexDirection: "row", alignItems: "center", gap: space.md, borderBottomWidth: 1, borderColor: c.border, paddingBottom: space.md }}>
+          <View key={b.id} style={{ flexDirection: "row", alignItems: "center", gap: space.md, borderBottomWidth: 1, borderColor: c.border, paddingBottom: space.md }}>
             <View style={{ flex: 1, gap: 2 }}>
               <Text style={{ color: c.text, fontWeight: "700" }}>{b.businessName}</Text>
-              <Text style={{ color: c.textMuted, fontSize: 13 }}>Blocked {formatDate(b.blockedAt)}</Text>
+              <Text style={{ color: c.textMuted, fontSize: 13 }}>{b.kind === "listing" ? "Listing" : "Business"} · blocked {formatDate(b.blockedAt)}</Text>
             </View>
             <Button title="Unblock" variant="secondary" onPress={() => unblock(b)} />
           </View>

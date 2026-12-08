@@ -43,7 +43,7 @@ describe("blocking a business", () => {
     expect(report?.details).toContain("Kept calling me");
 
     const list = await ctx.http.get(`${V}/me/blocks`).set(auth(member.token)).expect(200);
-    expect(list.body.data).toEqual([expect.objectContaining({ providerId: business.id, businessName: business.businessName })]);
+    expect(list.body.data).toEqual([expect.objectContaining({ id: business.id, kind: "business", businessName: business.businessName })]);
 
     // A business owner can't block themselves.
     await ctx.http.post(`${V}/me/blocks`).set(auth(provider.token)).send({ providerId: business.id }).expect(400);
@@ -51,5 +51,32 @@ describe("blocking a business", () => {
     await ctx.http.delete(`${V}/me/blocks/${business.id}`).set(auth(member.token)).expect(200);
     expect(await seen()).toContain(listing.id);
     await ctx.http.post(`${V}/inquiries/${inquiry.body.data.id}/messages`).set(auth(provider.token)).send({ body: "Yes, we can." }).expect(201);
+  });
+
+  it("blocks a single unclaimed listing when no business is behind it", async () => {
+    const member = await registerUser(ctx, "Listing Blocker");
+    const listing = await ctx.prisma.listing.findFirstOrThrow({ where: { providerId: null, status: "PUBLISHED", deletedAt: null } });
+    const seen = async () => (await ctx.http.get(`${V}/search`).query({ q: listing.title.slice(0, 20), pageSize: 50 }).set(auth(member.token)).expect(200)).body.data.map((l: { id: string }) => l.id);
+    expect(await seen()).toContain(listing.id);
+
+    const res = await ctx.http.post(`${V}/me/blocks`).set(auth(member.token)).send({ listingId: listing.id }).expect(200);
+    expect(res.body.data).toMatchObject({ blocked: true, kind: "listing", id: listing.id });
+    expect(await seen()).not.toContain(listing.id);
+    expect((await ctx.http.get(`${V}/listings/${listing.slug}`).set(auth(member.token)).expect(200)).body.data.isBlocked).toBe(true);
+    expect((await ctx.http.get(`${V}/me/blocks`).set(auth(member.token)).expect(200)).body.data).toEqual([expect.objectContaining({ id: listing.id, kind: "listing", businessName: listing.title })]);
+    expect(await ctx.prisma.report.count({ where: { reporterId: member.id, targetType: "LISTING", targetId: listing.id } })).toBe(1);
+
+    await ctx.http.delete(`${V}/me/blocks/${listing.id}`).set(auth(member.token)).expect(200);
+    expect(await seen()).toContain(listing.id);
+  });
+
+  it("a listing that belongs to a business blocks the business", async () => {
+    const member = await registerUser(ctx, "Via Listing");
+    const listing = await ctx.prisma.listing.findFirstOrThrow({ where: { providerId: { not: null }, status: "PUBLISHED", deletedAt: null, owner: { email: { not: "user@1stopdesi.example" } } } });
+    const res = await ctx.http.post(`${V}/me/blocks`).set(auth(member.token)).send({ listingId: listing.id }).expect(200);
+    expect(res.body.data).toMatchObject({ kind: "business", id: listing.providerId });
+    // Unblocking by the listing id clears the business block too.
+    await ctx.http.delete(`${V}/me/blocks/${listing.id}`).set(auth(member.token)).expect(200);
+    expect((await ctx.http.get(`${V}/me/blocks`).set(auth(member.token)).expect(200)).body.data).toEqual([]);
   });
 });
