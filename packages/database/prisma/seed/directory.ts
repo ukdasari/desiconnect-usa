@@ -10,7 +10,10 @@
 // - Nobody has claimed these listings yet. Owners can claim and correct them.
 // Re-check periodically: stores move and contact details change.
 
-export type DirectoryCategory = "temples" | "grocery" | "organizations" | "restaurants" | "drivers-license";
+export type DirectoryCategory =
+  | "temples" | "grocery" | "organizations" | "restaurants" | "drivers-license"
+  | "clothing" | "jewelry" | "sweets-bakery" | "catering" | "music-dance" | "languages"
+  | "priests" | "decor" | "venues" | "travel-agents";
 
 export interface DirectorySeed {
   name: string;
