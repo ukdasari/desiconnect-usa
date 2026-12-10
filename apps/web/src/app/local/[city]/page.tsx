@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { CategoryDto } from "@desiconnect/contracts";
 import { CategoryIcon } from "@/components/category-icon";
+import { TexasDmvTip } from "@/components/texas-dmv-tip";
 import { PageHeader } from "@/components/ui";
 import { apiOrNull } from "@/lib/api";
 import { findCity, LOCAL_CATEGORIES, LOCAL_CITIES } from "@/lib/seo";
@@ -28,6 +29,7 @@ export default async function CityPage({ params }: Props) {
     <div className="container-page py-10">
       <nav aria-label="Breadcrumb" className="mb-3 text-sm text-ink-2"><Link href="/local" className="hover:underline">Cities</Link></nav>
       <PageHeader title={`Desi ${city.name}, ${city.state}`} description={`Businesses, events, jobs and homes from the community in and around ${city.name}.`} />
+      <TexasDmvTip state={city.state} className="mt-6" />
       <h2 className="mt-8 text-xl font-bold">What are you looking for?</h2>
       <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {LOCAL_CATEGORIES.map((c) => (

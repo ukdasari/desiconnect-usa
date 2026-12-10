@@ -15,6 +15,7 @@ import { RESTAURANTS, type RestaurantSeed } from "./restaurants";
 import { DIRECTORY, type DirectorySeed } from "./directory";
 import { NJ_DIRECTORY } from "./nj-directory";
 import { METRO_DIRECTORY } from "./metro-directory";
+import { TEXAS_SERVICES } from "./texas-services";
 
 const prisma = new PrismaClient();
 
@@ -419,14 +420,16 @@ async function seedRestaurants() {
 /** Real DFW temples, Indian grocery stores and community organizations from public listings (see directory.ts). */
 export const DIRECTORY_SOURCE = "import:dfw-directory";
 
-const DIRECTORY_KIND: Record<DirectorySeed["category"], string> = { temples: "temple", grocery: "store", organizations: "organization", restaurants: "restaurant" };
+const DIRECTORY_KIND: Record<DirectorySeed["category"], string> = { temples: "temple", grocery: "store", organizations: "organization", restaurants: "restaurant", "drivers-license": "service" };
 const STATE_NAMES: Record<string, string> = { TX: "Texas", NJ: "New Jersey", NY: "New York", CA: "California", IL: "Illinois", VA: "Virginia", MD: "Maryland", DC: "Washington, DC", GA: "Georgia", WA: "Washington", MA: "Massachusetts", PA: "Pennsylvania", MI: "Michigan", AZ: "Arizona", NC: "North Carolina", MN: "Minnesota", OH: "Ohio", FL: "Florida", CO: "Colorado" };
 
 export function directoryDescription(d: DirectorySeed): string {
   const kind = DIRECTORY_KIND[d.category];
   return [
-    `${d.about} ${d.name} is in ${d.city}, ${STATE_NAMES[d.state ?? "TX"] ?? d.state}.`,
-    `1StopDesi listed this ${kind} from public information. It hasn't claimed or confirmed this listing yet, so check details${d.category === "organizations" ? " and upcoming events" : " and hours"} before you go.`,
+    d.category === "drivers-license"
+      ? `${d.about} ${d.name} works online for people anywhere in ${STATE_NAMES[d.state ?? "TX"] ?? d.state}.`
+      : `${d.about} ${d.name} is in ${d.city}, ${STATE_NAMES[d.state ?? "TX"] ?? d.state}.`,
+    `1StopDesi listed this ${kind} from public information. It hasn't claimed or confirmed this listing yet, so check details${d.category === "organizations" ? " and upcoming events" : d.category === "drivers-license" ? " and prices on its website" : " and hours"} before you ${d.category === "drivers-license" ? "sign up" : "go"}.`,
     `Run this ${kind}? Contact 1StopDesi to claim the listing and keep it up to date.`,
   ].join("\n\n");
 }
@@ -436,7 +439,7 @@ function directoryId(d: DirectorySeed): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-b${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
-const ALL_DIRECTORY: DirectorySeed[] = [...DIRECTORY, ...NJ_DIRECTORY, ...METRO_DIRECTORY];
+const ALL_DIRECTORY: DirectorySeed[] = [...DIRECTORY, ...NJ_DIRECTORY, ...METRO_DIRECTORY, ...TEXAS_SERVICES];
 
 async function seedDirectory() {
   const owner = await prisma.user.findUnique({ where: { email: DIRECTORY_EMAIL } });
@@ -488,7 +491,7 @@ async function seedDirectory() {
     });
     created++;
   }
-  console.log(`✓ ${ALL_DIRECTORY.length} directory listings: DFW ${DIRECTORY.length}, NJ ${NJ_DIRECTORY.length}, other cities ${METRO_DIRECTORY.length} (${created} new, ${updated} updated, ${claimed} claimed)`);
+  console.log(`✓ ${ALL_DIRECTORY.length} directory listings: DFW ${DIRECTORY.length}, NJ ${NJ_DIRECTORY.length}, other cities ${METRO_DIRECTORY.length}, Texas-wide services ${TEXAS_SERVICES.length} (${created} new, ${updated} updated, ${claimed} claimed)`);
 }
 
 async function main() {

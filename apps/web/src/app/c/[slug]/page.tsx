@@ -1,3 +1,4 @@
+import { TexasDmvTip } from "@/components/texas-dmv-tip";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -62,6 +63,7 @@ export default async function CategoryPage({
       </nav>
 
       {category.regulated ? <Alert className="mt-5" tone="info" title="Check credentials before you hire">{REGULATED_DISCLAIMER}</Alert> : null}
+      {slug === "immigration" || slug === "travel" ? <TexasDmvTip className="mt-5" /> : null}
 
       <SearchView path={`/c/${slug}`} searchParams={sp} fixed={{ category: activeSub && category.subcategories.some((s) => s.slug === activeSub) ? activeSub : slug }} />
     </div>

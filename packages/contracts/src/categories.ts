@@ -237,6 +237,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "airport-rides", name: "Airport Rides" },
       { slug: "movers", name: "Movers" },
       { slug: "visa-services", name: "Visa & Passport Services" },
+      { slug: "drivers-license", name: "Driver's License & DMV" },
     ],
   },
   {

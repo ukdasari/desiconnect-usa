@@ -659,18 +659,20 @@ test.describe("city chooser", () => {
 });
 
 test.describe("more cities", () => {
-  test("Houston, Chicago and the Bay Area have their own pages, sponsors slot and local listings", async ({ page }) => {
+  test("Houston, Chicago and the Bay Area have their own pages, sponsors and local listings", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
     await page.getByRole("link", { name: /^Houston/ }).first().click();
     await expect(page).toHaveURL(/\/houston$/);
     await expect(page.locator("main").getByText("Houston", { exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("complementary", { name: "Proudly supported by" }).getByText("Become a Houston sponsor")).toBeVisible();
+    // Texas-wide sponsors (EarlyDMV) show on every Texas city.
+    await expect(page.getByRole("complementary", { name: "Proudly supported by" }).getByRole("link", { name: /EarlyDMV/ }).first()).toBeAttached();
     await page.goto("/restaurants");
     await expect(page).toHaveURL(/\/houston\/restaurants$/);
     await expect(page.getByRole("link", { name: /Shri Balaji Bhavan/ }).first()).toBeVisible();
 
     await page.goto("/chicago");
+    await expect(page.getByRole("complementary", { name: "Proudly supported by" }).getByText("Become a Chicago sponsor")).toBeVisible();
     await page.goto("/search?q=Balaji");
     await expect(page).toHaveURL(/\/chicago\/search/);
     await expect(page.getByRole("link", { name: /Sri Venkateswara Swami \(Balaji\) Temple of Greater Chicago/ }).first()).toBeVisible();

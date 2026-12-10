@@ -5,6 +5,7 @@
 import agFintax from "@/assets/partners/agfintax.png";
 import farm2cook from "@/assets/partners/farm2cook.png";
 import baseraGrand from "@/assets/partners/basera-grand.png";
+import earlyDmv from "@/assets/partners/earlydmv.png";
 import insuguru from "@/assets/partners/insuguru.png";
 import jatara from "@/assets/partners/jatara.png";
 import ruchira from "@/assets/partners/ruchira.png";
@@ -33,6 +34,9 @@ export interface Partner {
 
 export const PARTNERS_HEADING = "Proudly supported by";
 
+/** City pages in Texas, for partners that serve the whole state. */
+const TEXAS_MARKETS = ["dfw", "houston", "austin", "san-antonio"];
+
 export const PARTNERS: Partner[] = [
   { name: "Vinessa Events", kind: "Weddings, events & catering, Plano", href: "https://vinessaevents.com/", logo: vinessaEvents, tall: true },
   { name: "Basera Grand Kitchen + Bar", kind: "Indian kitchen + bar", href: "https://baseragrand.com/", logo: baseraGrand, tile: "#0d0d0d", tall: true },
@@ -44,6 +48,8 @@ export const PARTNERS: Partner[] = [
   { name: "Farm2Cook", kind: "Fresh halal meat store, Frisco & Plano", href: "https://farm2cook.com/", logo: farm2cook, tall: true },
   { name: "Ruchira Indian Cuisine", kind: "Indian restaurant", href: "https://www.ruchiraindiancuisine.com/", logo: ruchira },
   { name: "Yolo Entertainments", kind: "Entertainment & events", logo: yoloEntertainments, tile: "#10236f", tall: true },
+  // Texas-wide: earlier Texas DPS (driver's license) appointments, shown on every Texas city.
+  ...TEXAS_MARKETS.map((market) => ({ name: "EarlyDMV", kind: "Earlier Texas DPS appointments", href: "https://earlydmv.com/", logo: earlyDmv, market })),
 ];
 
 export const imageSrc = (img: ImageSource) => (typeof img === "string" ? img : img.src);
