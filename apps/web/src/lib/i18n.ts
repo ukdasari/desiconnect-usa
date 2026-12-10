@@ -33,14 +33,14 @@ const STRINGS = {
   "nav.language": { en: "Language", te: "భాష", hi: "भाषा" },
 
   "home.title": {
-    en: "Find the people who get it, from your next tax preparer to tonight’s garba.",
-    te: "మిమ్మల్ని అర్థం చేసుకునే వారిని కనుగొనండి: టాక్స్ ప్రిపేరర్ నుండి ఈ రాత్రి గర్బా వరకు.",
-    hi: "ऐसे लोग खोजें जो आपको समझते हैं: टैक्स प्रिपेयरर से लेकर आज रात के गरबा तक।",
+    en: "Everything Desi in your city, from biryani and sarees to tonight’s garba.",
+    te: "మీ నగరంలో దేశీ అంతా ఒకే చోట: బిర్యానీ, చీరల నుండి ఈ రాత్రి గర్బా వరకు.",
+    hi: "आपके शहर का सब कुछ देसी, एक ही जगह: बिरयानी और साड़ियों से लेकर आज रात के गरबा तक।",
   },
   "home.subtitle": {
-    en: "Services, events, jobs and homes from the Desi community, with verified professionals and a way to reach them in one step.",
-    te: "దేశీ సమాజం నుండి సేవలు, ఈవెంట్లు, ఉద్యోగాలు మరియు ఇళ్లు. ధృవీకరించిన నిపుణులను ఒక్క అడుగులో సంప్రదించండి.",
-    hi: "देसी समुदाय की सेवाएं, कार्यक्रम, नौकरियां और घर। सत्यापित पेशेवरों से एक ही कदम में संपर्क करें।",
+    en: "Restaurants, groceries, temples, pandits, dance classes, events, jobs and homes near you, all in one place. Save your favorites, RSVP to events and contact businesses directly.",
+    te: "మీ దగ్గరి రెస్టారెంట్లు, కిరాణా దుకాణాలు, దేవాలయాలు, పూజారులు, డ్యాన్స్ క్లాసులు, ఈవెంట్లు, ఉద్యోగాలు మరియు ఇళ్లు ఒకే చోట. ఇష్టమైనవి సేవ్ చేయండి, ఈవెంట్లకు RSVP చేయండి, వ్యాపారాలను నేరుగా సంప్రదించండి.",
+    hi: "आपके पास के रेस्टोरेंट, किराना, मंदिर, पंडित, डांस क्लास, कार्यक्रम, नौकरियां और घर, सब एक ही जगह। पसंदीदा सेव करें, कार्यक्रमों में RSVP करें और व्यवसायों से सीधे संपर्क करें।",
   },
   "home.need": { en: "I need", te: "నాకు కావాలి", hi: "मुझे चाहिए" },
   "home.needPlaceholder": { en: "a Telugu-speaking immigration lawyer", te: "తెలుగు మాట్లాడే ఇమ్మిగ్రేషన్ లాయర్", hi: "हिंदी बोलने वाला इमिग्रेशन वकील" },
