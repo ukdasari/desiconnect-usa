@@ -6,6 +6,8 @@ import { getLocation, getMe } from "@/lib/session";
 import { getT, LANGS, type MessageKey } from "@/lib/i18n";
 import { marketForLocation } from "@desiconnect/contracts";
 import { marketHref } from "@/lib/market-path";
+import { Suspense } from "react";
+import { CloseMenusOnNavigate } from "./close-menus-on-navigate";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
 import { NavMenu } from "./nav-menu";
@@ -44,6 +46,9 @@ export async function SiteHeader() {
   const services = SERVICES.map((n) => ({ ...label(n), hint: t(`${n.key}.hint` as MessageKey) }));
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
+      <Suspense fallback={null}>
+        <CloseMenusOnNavigate />
+      </Suspense>
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-full focus:bg-surface focus:px-4 focus:py-2">
         Skip to content
       </a>

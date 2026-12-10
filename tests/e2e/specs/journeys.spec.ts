@@ -35,7 +35,7 @@ test.describe("discovery", () => {
     const rows = page.getByRole("region", { name: "Results" }).getByRole("article");
     await expect(rows.first()).toContainText("Prosper");
     await page.goto("/search?q=zzznomatchzzz&anywhere=1");
-    await expect(page.getByText("Nothing matches these filters yet")).toBeVisible();
+    await expect(page.getByText("Nothing here yet")).toBeVisible();
     await expect(page.getByRole("link", { name: "Search the whole USA" })).toBeVisible();
   });
 
@@ -166,7 +166,7 @@ test.describe("organizer → moderation → publish", () => {
     // Not public yet.
     const anon = await browser.newPage();
     await anon.goto(`/search?q=${encodeURIComponent(title)}&anywhere=1`);
-    await expect(anon.getByText("Nothing matches these filters yet")).toBeVisible();
+    await expect(anon.getByText("Nothing here yet")).toBeVisible();
 
     const admin = await browser.newPage();
     await signIn(admin, "admin@1stopdesi.example");
