@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Users } from "lucide-react";
 import type { ListingSummaryDto } from "@desiconnect/contracts";
-import { ListingMini, ListingRow } from "@/components/listing";
+import { ListingCard, ListingGrid, ListingMini } from "@/components/listing";
 import { ButtonLink, EmptyState } from "@/components/ui";
 import { apiOrNull } from "@/lib/api";
 import { getMe } from "@/lib/session";
@@ -41,7 +41,7 @@ export default async function CommunityPage() {
         <section aria-labelledby="orgs-h" className="min-w-0">
           <h2 id="orgs-h" className="text-xl font-bold">Associations and groups</h2>
           {orgs.length ? (
-            <div className="mt-2">{orgs.map((l) => <ListingRow key={l.id} listing={l} back="/community" signedIn={!!me} />)}</div>
+            <ListingGrid className="mt-3 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">{orgs.map((l) => <ListingCard key={l.id} listing={l} back="/community" signedIn={!!me} />)}</ListingGrid>
           ) : (
             <div className="mt-3"><EmptyState title="No groups listed yet" action={<ButtonLink href="/provider/onboarding" size="sm">List your association</ButtonLink>}>Associations, temples and volunteer groups can list themselves free and post events.</EmptyState></div>
           )}

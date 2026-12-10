@@ -1,4 +1,28 @@
 import { Baby, KeyRound, PartyPopper,
+  BookOpen,
+  Building2,
+  CakeSlice,
+  Calculator,
+  Camera,
+  Car,
+  ChefHat,
+  Eye,
+  Flame,
+  Flower2,
+  Gem,
+  HandHeart,
+  Languages,
+  Laptop,
+  Leaf,
+  Luggage,
+  Music,
+  Pill,
+  Shirt,
+  ShoppingCart,
+  Smile,
+  Soup,
+  Sparkles,
+  Truck,
   Briefcase,
   CalendarHeart,
   Circle,
@@ -42,11 +66,45 @@ const ICONS: Record<string, LucideIcon> = {
   users: Users,
 };
 
-export function CategoryIcon({ icon, slug, size = "md", className }: { icon: string; slug: string; size?: "sm" | "md" | "lg"; className?: string }) {
-  const Icon = ICONS[icon] ?? Circle;
+/** Sharper icons for subcategories, so a sweets shop and a saree store don't share one shopping bag. */
+const SUB_ICONS: Record<string, LucideIcon> = {
+  grocery: ShoppingCart,
+  clothing: Shirt,
+  jewelry: Gem,
+  "puja-items": Flame,
+  "sweets-bakery": CakeSlice,
+  catering: ChefHat,
+  tiffin: Soup,
+  restaurants: Utensils,
+  "music-dance": Music,
+  languages: Languages,
+  tutoring: BookOpen,
+  "it-training": Laptop,
+  priests: Flame,
+  decor: Flower2,
+  venues: Building2,
+  "photo-video": Camera,
+  mehndi: Sparkles,
+  "bridal-makeup": Sparkles,
+  "travel-agents": Luggage,
+  "drivers-license": Car,
+  movers: Truck,
+  temples: Landmark,
+  organizations: Users,
+  volunteering: HandHeart,
+  dentists: Smile,
+  "eye-care": Eye,
+  pharmacies: Pill,
+  ayurveda: Leaf,
+  "tax-preparation": Calculator,
+  cpa: Calculator,
+};
+
+export function CategoryIcon({ icon, slug, sub, size = "md", className }: { icon: string; slug: string; sub?: string | null; size?: "sm" | "md" | "lg" | "xl"; className?: string }) {
+  const Icon = (sub ? SUB_ICONS[sub] : undefined) ?? ICONS[icon] ?? Circle;
   const color = categoryAccent[slug] ?? "#15525c";
-  const box = { sm: "size-8 rounded-lg", md: "size-11 rounded-xl", lg: "size-14 rounded-2xl" }[size];
-  const glyph = { sm: "size-4", md: "size-5", lg: "size-7" }[size];
+  const box = { sm: "size-8 rounded-lg", md: "size-11 rounded-xl", lg: "size-14 rounded-2xl", xl: "size-16 rounded-2xl" }[size];
+  const glyph = { sm: "size-4", md: "size-5", lg: "size-7", xl: "size-8" }[size];
   return (
     <span
       className={cn("inline-flex shrink-0 items-center justify-center", box, className)}

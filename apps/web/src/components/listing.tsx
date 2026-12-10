@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Bath, BedDouble, Briefcase, Heart, Languages, MapPin, Ruler, Ticket } from "lucide-react";
+import { ArrowRight, Bath, BedDouble, Briefcase, Heart, Languages, MapPin, Navigation, Ruler, Ticket } from "lucide-react";
+import { categoryAccent } from "@desiconnect/ui";
 import type { ListingSummaryDto } from "@desiconnect/contracts";
 import { toggleFavorite } from "@/app/actions/engagement";
 import { cn } from "@/lib/cn";
@@ -85,6 +86,91 @@ export function ListingRow({ listing, back, signedIn }: { listing: ListingSummar
       </div>
     </article>
   );
+}
+
+function directionsUrl(l: ListingSummaryDto) {
+  const q = [l.title, l.location.addressLine, l.location.city, l.location.state].filter(Boolean).join(", ");
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+}
+
+/** Result tile: a tinted band with the category icon (or the date, for events), then the name and the one or two facts that matter. */
+export function ListingCard({ listing: l, back, signedIn }: { listing: ListingSummaryDto; back: string; signedIn: boolean }) {
+  const color = categoryAccent[l.category.slug] ?? "#15525c";
+  const remote = l.job?.workArrangement === "REMOTE";
+  const detail = l.event
+    ? l.event.venue
+    : l.job
+      ? `${l.job.company} · ${enumText(l.job.employmentType)}`
+      : l.property
+        ? [l.property.beds !== null ? `${l.property.beds} bd` : null, l.property.baths !== null ? `${l.property.baths} ba` : null, l.property.sqft ? `${l.property.sqft.toLocaleString("en-US")} sq ft` : null].filter(Boolean).join(" · ")
+        : l.provider?.businessName && l.provider.businessName !== l.title
+          ? l.provider.businessName
+          : null;
+  return (
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-24px_rgba(14,59,67,0.45)]">
+      <div className="relative flex h-24 items-center justify-center" style={{ backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)` }}>
+        {l.event ? (
+          <DateBlock iso={l.event.startAt} state={l.location?.state} className="shadow-sm" />
+        ) : (
+          <CategoryIcon icon={l.category.icon} slug={l.category.slug} sub={l.subcategory?.slug} size="xl" className="bg-surface shadow-sm" />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color }}>{l.subcategory?.name ?? l.category.name}</span>
+          {l.provider ? <VerificationBadge status={l.provider.verification} /> : null}
+          {l.featured ? <FeaturedBadge /> : null}
+          {l.isDemo ? <DemoBadge /> : null}
+        </div>
+        <h3 className="mt-0.5 line-clamp-2 text-[15px] font-bold leading-snug">
+          <Link href={listingHref(l)} className="after:absolute after:inset-0 after:z-0 hover:underline">
+            {l.title}
+          </Link>
+        </h3>
+        {detail ? <p className="mt-0.5 line-clamp-1 text-xs text-ink-2">{detail}</p> : null}
+        <p className="mt-1 flex items-start gap-1 text-xs text-ink-2">
+          <MapPin className="mt-px size-3.5 shrink-0" aria-hidden />
+          <span className="line-clamp-2">
+            {remote ? "Remote" : placeLabel(l.location)}
+            {l.distanceMiles !== null && !remote ? <span className="text-ink-2/80"> · {l.distanceMiles} mi</span> : null}
+          </span>
+        </p>
+        {l.languages.length ? (
+          <p className="mt-1 flex items-start gap-1 text-xs text-ink-2">
+            <Languages className="mt-px size-3.5 shrink-0" aria-hidden />
+            <span className="line-clamp-1">{l.languages.slice(0, 3).join(", ")}</span>
+          </p>
+        ) : null}
+        <Price listing={l} className="mt-1 text-xs" />
+        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+          <span className="inline-flex items-center gap-1 text-xs font-semibold text-peacock-2 group-hover:gap-1.5 dark:text-marigold">
+            Details <ArrowRight className="size-3.5 transition-all" aria-hidden />
+          </span>
+          {!remote && !l.job ? (
+            <a
+              href={directionsUrl(l)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-10 inline-flex size-8 items-center justify-center rounded-full border border-line text-ink-2 hover:border-ink-2 hover:text-ink"
+              aria-label={`Directions to ${l.title} (opens Google Maps)`}
+              title="Directions"
+            >
+              <Navigation className="size-3.5" aria-hidden />
+            </a>
+          ) : null}
+        </div>
+      </div>
+      {/* Last in the DOM so the listing name is the card's first link; shown top-right. */}
+      <div className="absolute right-1.5 top-1.5 z-10 scale-90 rounded-full bg-surface/90 backdrop-blur">
+        <FavoriteButton listing={l} back={back} signedIn={signedIn} />
+      </div>
+    </article>
+  );
+}
+
+/** Grid wrapper so every page lays tiles out the same way. */
+export function ListingGrid({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cn("grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5", className)}>{children}</div>;
 }
 
 function Price({ listing: l, className }: { listing: ListingSummaryDto; className?: string }) {

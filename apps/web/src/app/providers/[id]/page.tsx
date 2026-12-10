@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BadgeCheck, Globe, Languages, Mail, MapPin, Phone } from "lucide-react";
 import type { ListingSummaryDto, ProviderDto } from "@desiconnect/contracts";
-import { ListingRow } from "@/components/listing";
+import { ListingCard, ListingGrid } from "@/components/listing";
 import { Alert, Badge, DemoBadge, EmptyState, VerificationBadge } from "@/components/ui";
 import { apiOrNull } from "@/lib/api";
 import { enumText, formatDate } from "@/lib/format";
@@ -40,7 +40,7 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
 
           <h2 className="mt-10 text-xl font-bold">Listings</h2>
           {p.listings.length ? (
-            <div className="mt-2">{p.listings.map((l) => <ListingRow key={l.id} listing={l} back={`/providers/${p.id}`} signedIn={!!me} />)}</div>
+            <ListingGrid className="mt-3 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">{p.listings.map((l) => <ListingCard key={l.id} listing={l} back={`/providers/${p.id}`} signedIn={!!me} />)}</ListingGrid>
           ) : (
             <div className="mt-4"><EmptyState title="No published listings yet" /></div>
           )}

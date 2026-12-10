@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ListingSummaryDto } from "@desiconnect/contracts";
 import { JsonLd } from "@/components/json-ld";
-import { ListingRow } from "@/components/listing";
+import { ListingCard, ListingGrid } from "@/components/listing";
 import { ButtonLink, EmptyState, PageHeader } from "@/components/ui";
 import { apiOrNull } from "@/lib/api";
 import { findCity, findLocalCategory, LOCAL_CITIES, siteUrl } from "@/lib/seo";
@@ -65,14 +65,14 @@ export default async function LocalCategoryPage({ params }: Props) {
         <Link href={`/local/${city.slug}`} className="hover:underline">{city.name}</Link>
       </nav>
       <PageHeader title={`${category.label} in ${city.name}, ${city.state}`} description={category.tagline ?? undefined}>
-        <ButtonLink href={searchHref} variant="secondary" size="sm">Search with filters</ButtonLink>
+        <ButtonLink href={searchHref} variant="secondary" size="sm">See all nearby</ButtonLink>
       </PageHeader>
       <section aria-labelledby="results-h" className="mt-6">
         <h2 id="results-h" className="text-sm font-normal text-ink-2">
           <span className="font-semibold text-ink">{listings.length} {listings.length === 1 ? "listing" : "listings"}</span> within 15 miles of {city.name}
         </h2>
         {listings.length ? (
-          <div className="mt-2">{listings.map((l) => <ListingRow key={l.id} listing={l} back={back} signedIn={!!me} />)}</div>
+          <ListingGrid className="mt-4">{listings.map((l) => <ListingCard key={l.id} listing={l} back={back} signedIn={!!me} />)}</ListingGrid>
         ) : (
           <div className="mt-4">
             <EmptyState title={`No ${category.label.toLowerCase()} listed in ${city.name} yet`} action={<ButtonLink href="/provider/onboarding" size="sm">List your business</ButtonLink>}>

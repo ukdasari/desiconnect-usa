@@ -7,7 +7,7 @@ import {
 } from "@desiconnect/contracts";
 import { api, ApiError } from "@/lib/api";
 import { getLocation, getMe } from "@/lib/session";
-import { ListingRow } from "./listing";
+import { ListingCard, ListingGrid } from "./listing";
 import { RestaurantCard } from "./restaurant-card";
 import { Alert, Button, EmptyState, Input } from "./ui";
 
@@ -107,9 +107,9 @@ export async function SearchView({ path, searchParams, fixed = {}, layout = "row
                   {results.map((l) => <RestaurantCard key={l.id} listing={l} back={back} signedIn={!!me} />)}
                 </div>
               ) : (
-                <div className="mt-2">
-                  {results.map((l) => <ListingRow key={l.id} listing={l} back={back} signedIn={!!me} />)}
-                </div>
+                <ListingGrid className="mt-4">
+                  {results.map((l) => <ListingCard key={l.id} listing={l} back={back} signedIn={!!me} />)}
+                </ListingGrid>
               )
             ) : (
               <div className="mt-4">
