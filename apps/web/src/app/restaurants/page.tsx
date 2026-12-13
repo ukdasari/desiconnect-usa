@@ -107,38 +107,38 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
       {/* ---- banner */}
       <section className="relative isolate overflow-hidden bg-peacock text-white" aria-labelledby="restaurants-heading">
         <KolamPattern className="absolute inset-0 -z-10 h-full w-full text-[#7fb7b4]" />
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_30%,transparent_0%,var(--peacock)_72%)]" aria-hidden />
-        <div className="container-page py-12 md:py-16">
-          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90">
-                <MapPin className="size-4" aria-hidden /> {market.name}
-              </p>
-              <h1 id="restaurants-heading" className="mt-4 flex items-start gap-4 text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">
-                <span className="mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-marigold text-[#1b1206] shadow-lg sm:size-11" aria-hidden>
-                  <UtensilsCrossed className="size-5" />
-                </span>
-                <span>Desi restaurants</span>
-              </h1>
-              <p className="mt-4 text-lg text-white/80">
-                Biryani and karahi spots, dosa houses, chaat counters and fine dining, across {market.name}.
-              </p>
-              {stats.length ? (
-                <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                  {stats.map((s) => (
-                    <div key={s.label}>
-                      <dt className="sr-only">{s.label}</dt>
-                      <dd>
-                        <span className="font-display text-3xl font-bold text-marigold">{s.value}</span>{" "}
-                        <span className="text-white/80">{s.label}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : null}
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/ai?q=Find%20Pakistani%20restaurants%20near%20me" className={buttonClass("primary", "md")}>
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_40%,transparent_0%,var(--peacock)_70%)]" aria-hidden />
+        <div className="container-page py-7 md:py-9">
+          <div className="max-w-4xl">
+            <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-semibold">
+                <MapPin className="size-3.5" aria-hidden /> {market.name}
+              </span>
+            </p>
+            <h1 id="restaurants-heading" className="flex items-center gap-3 text-[1.6rem] font-bold leading-[1.1] sm:text-[2rem] md:text-[2.4rem]">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-marigold text-[#1b1206] md:size-10" aria-hidden>
+                <UtensilsCrossed className="size-5" />
+              </span>
+              <span>Desi restaurants</span>
+            </h1>
+            <p className="mt-3 text-white/80 md:text-[1.05rem]">
+              Biryani and karahi spots, dosa houses, chaat counters and fine dining, across {market.name}.
+            </p>
+            {stats.length ? (
+              <dl className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
+                {stats.map((s) => (
+                  <div key={s.label}>
+                    <dt className="sr-only">{s.label}</dt>
+                    <dd>
+                      <span className="font-display text-2xl font-bold text-marigold">{s.value}</span>{" "}
+                      <span className="text-white/80">{s.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            ) : null}
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link href="/ai?q=Find%20Desi%20restaurants%20near%20me" className={buttonClass("primary", "md")}>
                 <Sparkles className="size-4" aria-hidden /> Ask Desi AI
               </Link>
               <Link
