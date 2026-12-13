@@ -23,7 +23,7 @@ import { marketTowns, type Market } from "@desiconnect/contracts";
 import { getMarket, marketQuery } from "@/lib/market";
 import { cn } from "@/lib/cn";
 
-export const metadata: Metadata = { title: "Indian & Pakistani restaurants" };
+export const metadata: Metadata = { title: "Desi restaurants" };
 
 type Params = Record<string, string | string[] | undefined>;
 
@@ -118,7 +118,7 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
                 <span className="mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-marigold text-[#1b1206] shadow-lg sm:size-11" aria-hidden>
                   <UtensilsCrossed className="size-5" />
                 </span>
-                <span>Indian &amp; Pakistani restaurants</span>
+                <span>Desi restaurants</span>
               </h1>
               <p className="mt-4 text-lg text-white/80">
                 Biryani and karahi spots, dosa houses, chaat counters and fine dining, across {market.name}.

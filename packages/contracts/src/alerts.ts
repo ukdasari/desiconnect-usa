@@ -19,7 +19,7 @@ export interface AlertTopic {
 export const ALERT_TOPICS: AlertTopic[] = [
   { key: "events", label: "Events", categories: ["events"], defaultFrequency: "INSTANT", hint: "Festivals, garba, concerts, meetups" },
   { key: "jobs", label: "Jobs", categories: ["jobs"], defaultFrequency: "INSTANT", hint: "New job postings" },
-  { key: "restaurants", label: "Restaurants", categories: ["restaurants"], defaultFrequency: "WEEKLY", hint: "New Indian and Pakistani restaurants" },
+  { key: "restaurants", label: "Restaurants", categories: ["restaurants"], defaultFrequency: "WEEKLY", hint: "New Desi restaurants" },
   { key: "attorneys", label: "Attorneys", categories: ["lawyers", "immigration"], defaultFrequency: "WEEKLY", hint: "Immigration, family and business lawyers" },
   { key: "kids", label: "Kids & family", categories: ["kids", "music-dance", "languages", "tutoring"], defaultFrequency: "WEEKLY", hint: "Sports, classes, camps and childcare" },
   { key: "event-services", label: "Event management", categories: ["event-services", "catering"], defaultFrequency: "WEEKLY", hint: "Planners, decor, catering, DJs, photographers" },
