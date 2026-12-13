@@ -1,3 +1,4 @@
+import { AppStoreLink } from "./app-store-link";
 import Link from "next/link";
 import { MapPin, Phone, Search } from "lucide-react";
 import { type CategoryDto, type ListingSummaryDto } from "@desiconnect/contracts";
@@ -74,6 +75,7 @@ export async function MarketHome() {
               <a href="/" className="text-white/75 underline-offset-2 hover:text-white hover:underline">
                 Change city
               </a>
+              <AppStoreLink tone="dark" className="ml-auto" />
             </p>
             <h1 className="text-[1.6rem] font-bold leading-[1.1] sm:text-[2rem] md:text-[2.4rem]">
               {t("home.title")}

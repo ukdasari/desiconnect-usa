@@ -1,3 +1,4 @@
+import { AppStoreLink } from "./app-store-link";
 import Link from "next/link";
 import { CATEGORIES } from "@desiconnect/contracts";
 import { getT, LANGS } from "@/lib/i18n";
@@ -18,6 +19,7 @@ export async function SiteFooter() {
           <p className="max-w-xs text-sm text-ink-2">
             A community marketplace for Indians and South Asians in the United States, live in cities across the country.
           </p>
+          <AppStoreLink />
           <LanguageSwitcher lang={t.lang} label={t("nav.language")} options={LANGS} className="inline-block" />
           <p className="text-sm text-ink-2">In an emergency, call 911. For mental health crisis support, call or text 988.</p>
         </div>

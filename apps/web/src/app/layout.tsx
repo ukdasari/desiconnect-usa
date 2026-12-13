@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   // Absolute links for the share image (app/opengraph-image.png) when the site is shared.
   metadataBase: new URL(process.env.APP_URL || "http://localhost:3000"),
   openGraph: { siteName: "1StopDesi", type: "website" },
+  // Safari on iPhone shows its "Open in the App Store" banner for the live app.
+  itunes: { appId: "6838508041" },
   title: { default: "1StopDesi — services, events, jobs and homes for the Desi community", template: "%s | 1StopDesi" },
   description:
     "Find trusted South Asian service providers, events, jobs and rentals across the USA, city by city. Contact providers, apply and RSVP in one place.",

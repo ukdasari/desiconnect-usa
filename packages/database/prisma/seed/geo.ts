@@ -138,6 +138,7 @@ export const NJ_CITIES: GeoSeed[] = [
   ["Parsippany", "NJ", 40.8579, -74.426],
   ["Plainsboro", "NJ", 40.333, -74.585],
   ["Piscataway", "NJ", 40.549, -74.463],
+  ["Monroe Township", "NJ", 40.329, -74.431],
   ["New Brunswick", "NJ", 40.4862, -74.4518],
   ["East Brunswick", "NJ", 40.4279, -74.416],
   ["North Brunswick", "NJ", 40.4498, -74.4826],

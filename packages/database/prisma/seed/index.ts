@@ -17,6 +17,7 @@ import { NJ_DIRECTORY } from "./nj-directory";
 import { METRO_DIRECTORY } from "./metro-directory";
 import { TEXAS_SERVICES } from "./texas-services";
 import { DFW_SERVICES } from "./dfw-services";
+import { COMMUNITY_EVENTS, type CommunityEventSeed } from "./community-events";
 
 const prisma = new PrismaClient();
 
@@ -503,12 +504,57 @@ async function seedDirectory() {
   console.log(`✓ ${ALL_DIRECTORY.length} directory listings: DFW ${DIRECTORY.length + DFW_SERVICES.length}, NJ ${NJ_DIRECTORY.length}, other cities ${METRO_DIRECTORY.length}, Texas-wide services ${TEXAS_SERVICES.length} (${created} new, ${updated} updated, ${claimed} claimed)`);
 }
 
+function eventId(e: CommunityEventSeed): string {
+  const h = createHash("sha1").update(`community-event:${e.title.toLowerCase()}|${e.startAt}|${e.city.toLowerCase()}`).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
+/** Real upcoming community events (owned by the directory account until the organizer claims them). */
+async function seedCommunityEvents() {
+  const owner = await prisma.user.findUnique({ where: { email: DIRECTORY_EMAIL } });
+  if (!owner) throw new Error("Directory user is missing; seedRestaurants runs first");
+  let created = 0, updated = 0, skipped = 0;
+  for (const e of COMMUNITY_EVENTS) {
+    const category = await prisma.category.findUnique({ where: { slug: e.sub } });
+    if (!category) throw new Error(`Category '${e.sub}' is missing`);
+    const id = eventId(e);
+    const description = [
+      e.about,
+      `Organized by ${e.organizer}. 1StopDesi listed this event from public information and is not the organizer, so check the date, time and tickets with the organizer before you go.`,
+    ].join("\n\n");
+    const listingData = {
+      title: e.title, description, languages: e.languages, priceText: e.isFree ? "Free" : (e.priceText ?? null),
+      website: e.source, source: `seed:community-events:${e.source}`.slice(0, 500), categoryId: category.id,
+    };
+    const eventData = {
+      startAt: new Date(e.startAt), endAt: e.endAt ? new Date(e.endAt) : null, venue: e.venue, isFree: e.isFree, ticketUrl: e.isFree ? null : e.source,
+    };
+    const existing = await prisma.listing.findUnique({ where: { id }, select: { ownerId: true } });
+    if (existing && existing.ownerId !== owner.id) { skipped++; continue; }
+    if (existing) {
+      await prisma.listing.update({ where: { id }, data: { ...listingData, event: { update: eventData } } });
+      updated++;
+      continue;
+    }
+    const location = await createLocation(e.city, e.title, e.address, !!e.address, e.state);
+    await prisma.listing.create({
+      data: {
+        id, slug: listingSlug(e.title, id), ownerId: owner.id, kind: "EVENT", locationId: location.id, status: "PUBLISHED",
+        isDemo: false, submittedAt: new Date(), publishedAt: new Date(), ...listingData, event: { create: eventData },
+      },
+    });
+    created++;
+  }
+  console.log(`✓ ${COMMUNITY_EVENTS.length} community events (${created} new, ${updated} updated, ${skipped} claimed)`);
+}
+
 async function main() {
   await seedCategories();
   await seedGeo();
   if (process.env.SEED_RESTAURANTS !== "false") {
     await seedRestaurants();
     await seedDirectory();
+    await seedCommunityEvents();
   }
   const demoFlag = process.env.SEED_DEMO;
   const isProd = process.env.NODE_ENV === "production";

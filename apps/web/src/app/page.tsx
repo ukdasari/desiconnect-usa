@@ -3,6 +3,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { ArrowRight, MapPin } from "lucide-react";
 import { LIVE_MARKETS, marketForLocation, type Market, type MarketStatsDto, type PartnerAdDto } from "@desiconnect/contracts";
+import { AppStoreLink } from "@/components/app-store-link";
 import { JsonLd } from "@/components/json-ld";
 import { KolamPattern } from "@/components/kolam";
 import { apiOrNull } from "@/lib/api";
@@ -71,8 +72,9 @@ export default async function CityChooser() {
             <p className="mt-3 text-lg text-white/80">
               Restaurants, temples, grocery stores, trusted professionals, events and local sponsors. Pick your city to see what&rsquo;s near you.
             </p>
+            <AppStoreLink tone="dark" className="mt-4" />
             {saved ? (
-              <a href={`/${saved.path}`} className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-marigold px-6 text-base font-bold text-[#1b1206] hover:bg-marigold-strong hover:text-white">
+              <a href={`/${saved.path}`} className="mt-4 ml-3 inline-flex h-12 items-center gap-2 rounded-full bg-marigold px-6 text-base font-bold text-[#1b1206] hover:bg-marigold-strong hover:text-white">
                 Continue to {saved.name} <ArrowRight className="size-5" aria-hidden />
               </a>
             ) : null}
