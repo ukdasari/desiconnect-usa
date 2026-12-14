@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bug, Droplets, Hammer, Home, PaintRoller, Sun, Tractor, Wrench, Zap, Sparkles } from "lucide-react";
+import { Bug, Droplets, Hammer, Home, Sun, Tractor, Wrench, Zap, Sparkles } from "lucide-react";
 import { ProSection, TONES, type ProSectionConfig } from "@/components/pro-section";
 
 export const metadata: Metadata = { title: "Home Repair & Services" };
