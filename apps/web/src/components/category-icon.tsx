@@ -151,6 +151,17 @@ const SUB_ICONS: Record<string, LucideIcon> = {
   "home-chefs": ChefHat,
   "college-counseling": GraduationCap,
   "funeral-services": Flower2,
+  childcare: Baby,
+  nannies: HandHeart,
+  "postpartum-care": Baby,
+  "after-school": BookOpen,
+  "martial-arts": ShieldCheck,
+  "art-classes": Paintbrush,
+  abacus: Calculator,
+  "public-speaking": Users,
+  "child-therapy": Heart,
+  "birthday-parties": PartyPopper,
+  "cricket-academies": Sparkles,
 };
 
 export function CategoryIcon({ icon, slug, sub, size = "md", className }: { icon: string; slug: string; sub?: string | null; size?: "sm" | "md" | "lg" | "xl"; className?: string }) {
