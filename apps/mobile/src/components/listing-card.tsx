@@ -29,6 +29,10 @@ export const CATEGORY_ICONS: Record<string, IconName> = {
   wrench: "construct-outline",
   landmark: "cash-outline",
   users: "people-outline",
+  car: "car-outline",
+  scissors: "cut-outline",
+  laptop: "laptop-outline",
+  "paw-print": "paw-outline",
 };
 
 export function CategoryIcon({ icon, slug, size = 44 }: { icon: string; slug: string; size?: number }) {

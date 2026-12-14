@@ -25,6 +25,8 @@ export const ALERT_TOPICS: AlertTopic[] = [
   { key: "event-services", label: "Event management", categories: ["event-services", "catering"], defaultFrequency: "WEEKLY", hint: "Planners, decor, catering, DJs, photographers" },
   { key: "realtors", label: "Realtors", categories: ["realtors"], defaultFrequency: "WEEKLY", hint: "Agents for buying, selling and leasing" },
   { key: "medical", label: "Medical", categories: ["healthcare"], defaultFrequency: "WEEKLY", hint: "Doctors, dentists and clinics" },
+  { key: "home-services", label: "Home repair", categories: ["home-services"], defaultFrequency: "WEEKLY", hint: "Roofers, plumbers, AC, remodelers, lawn care" },
+  { key: "auto", label: "Auto services", categories: ["auto"], defaultFrequency: "WEEKLY", hint: "Mechanics, body shops, tires, dealers" },
   { key: "real-estate", label: "Real estate", categories: ["real-estate"], defaultFrequency: "WEEKLY", hint: "Rentals, homes for sale, roommates" },
   { key: "everything", label: "Everything new", categories: [], defaultFrequency: "WEEKLY", hint: "All new listings in your area" },
 ];

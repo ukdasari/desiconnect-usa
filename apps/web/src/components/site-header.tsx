@@ -19,6 +19,8 @@ const SERVICES: { href: string; key: MessageKey }[] = [
   { href: "/realtors", key: "nav.realtors" },
   { href: "/medical", key: "nav.medical" },
   { href: "/event-management", key: "nav.eventManagement" },
+  { href: "/home-services", key: "nav.homeServices" },
+  { href: "/auto", key: "nav.auto" },
   { href: "/kids", key: "nav.kids" },
   { href: "/community", key: "nav.community" },
 ];

@@ -24,7 +24,7 @@ export interface CategoryDefinition {
   subcategories: SubcategoryDefinition[];
 }
 
-/** The 15 primary categories. Seeded into the `categories` table; slugs are stable identifiers. */
+/** The primary categories. Seeded into the `categories` table; slugs are stable identifiers. */
 export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: "events",
@@ -59,6 +59,8 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "bridal-makeup", name: "Bridal Makeup" },
       { slug: "venues", name: "Venues & Banquet Halls" },
       { slug: "priests", name: "Priests & Pandits" },
+      { slug: "invitations", name: "Invitations & Printing" },
+      { slug: "astrology", name: "Astrology & Vastu" },
     ],
   },
   {
@@ -207,6 +209,8 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "eye-care", name: "Eye Care" },
       { slug: "physical-therapy", name: "Physical Therapy" },
       { slug: "pharmacies", name: "Pharmacies" },
+      { slug: "home-health", name: "Home Health & Elder Care" },
+      { slug: "yoga-fitness", name: "Yoga & Fitness" },
     ],
   },
   {
@@ -222,6 +226,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "catering", name: "Catering" },
       { slug: "tiffin", name: "Tiffin Services" },
       { slug: "sweets-bakery", name: "Sweets & Bakery" },
+      { slug: "home-chefs", name: "Home Chefs & Cooking Classes" },
     ],
   },
   {
@@ -238,6 +243,9 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "movers", name: "Movers" },
       { slug: "visa-services", name: "Visa & Passport Services" },
       { slug: "drivers-license", name: "Driver's License & DMV" },
+      { slug: "courier-shipping", name: "Courier & Shipping to India" },
+      { slug: "notary", name: "Notary" },
+      { slug: "translation", name: "Translation & Apostille" },
     ],
   },
   {
@@ -253,6 +261,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "music-dance", name: "Music & Dance" },
       { slug: "languages", name: "Language Classes" },
       { slug: "it-training", name: "IT Training" },
+      { slug: "college-counseling", name: "SAT & College Counseling" },
     ],
   },
   {
@@ -275,7 +284,7 @@ export const CATEGORIES: CategoryDefinition[] = [
   {
     slug: "home-services",
     name: "Home Services",
-    tagline: "HVAC, plumbing, cleaning and repairs",
+    tagline: "Repairs, roofing, remodeling, lawn and more",
     icon: "wrench",
     kind: "SERVICE",
     regulated: false,
@@ -286,6 +295,88 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "electrical", name: "Electrical" },
       { slug: "cleaning", name: "Cleaning" },
       { slug: "handyman", name: "Handyman & Repairs" },
+      { slug: "roofing", name: "Roofing" },
+      { slug: "remodeling", name: "Remodeling & Contractors" },
+      { slug: "painting", name: "Painting" },
+      { slug: "flooring", name: "Flooring & Tile" },
+      { slug: "foundation", name: "Foundation Repair" },
+      { slug: "windows-doors", name: "Windows & Doors" },
+      { slug: "garage-doors", name: "Garage Doors" },
+      { slug: "fencing", name: "Fencing" },
+      { slug: "appliance-repair", name: "Appliance Repair" },
+      { slug: "pest-control", name: "Pest Control" },
+      { slug: "water-heaters", name: "Water Heaters" },
+      { slug: "solar", name: "Solar" },
+      { slug: "security-smart-home", name: "Security & Smart Home" },
+      { slug: "interior-design", name: "Interior Design" },
+      { slug: "landscaping", name: "Landscaping & Lawn Care" },
+      { slug: "tree-service", name: "Tree Service" },
+      { slug: "irrigation", name: "Irrigation & Sprinklers" },
+      { slug: "pool-service", name: "Pool Service" },
+      { slug: "gutters", name: "Gutters" },
+      { slug: "pressure-washing", name: "Pressure Washing" },
+      { slug: "holiday-lighting", name: "Holiday Lighting" },
+    ],
+  },
+  {
+    slug: "auto",
+    name: "Auto Services",
+    tagline: "Mechanics, body shops, tires, detailing",
+    icon: "car",
+    kind: "SERVICE",
+    regulated: false,
+    expectedCredentials: [],
+    subcategories: [
+      { slug: "car-repair", name: "Car Repair & Mechanics" },
+      { slug: "body-shop", name: "Body Shop & Collision" },
+      { slug: "tires", name: "Tires & Alignment" },
+      { slug: "oil-change", name: "Oil Change" },
+      { slug: "car-wash", name: "Car Wash & Detailing" },
+      { slug: "towing", name: "Towing & Roadside" },
+      { slug: "car-dealers", name: "Car Dealers" },
+      { slug: "driving-schools", name: "Driving Schools" },
+    ],
+  },
+  {
+    slug: "beauty",
+    name: "Beauty & Personal Care",
+    tagline: "Salons, threading, spas, tailoring",
+    icon: "scissors",
+    kind: "SERVICE",
+    regulated: false,
+    expectedCredentials: [],
+    subcategories: [
+      { slug: "salons", name: "Salons & Threading" },
+      { slug: "spas", name: "Spas & Massage" },
+      { slug: "tailoring", name: "Tailoring & Blouse Stitching" },
+    ],
+  },
+  {
+    slug: "tech-services",
+    name: "Tech Help",
+    tagline: "Computer and phone repair, IT support, websites",
+    icon: "laptop",
+    kind: "SERVICE",
+    regulated: false,
+    expectedCredentials: [],
+    subcategories: [
+      { slug: "computer-repair", name: "Computer & Phone Repair" },
+      { slug: "it-support", name: "IT Support" },
+      { slug: "web-design", name: "Web Design & Marketing" },
+    ],
+  },
+  {
+    slug: "pets",
+    name: "Pets",
+    tagline: "Vets, groomers, pet sitting",
+    icon: "paw-print",
+    kind: "SERVICE",
+    regulated: false,
+    expectedCredentials: [],
+    subcategories: [
+      { slug: "veterinarians", name: "Veterinarians" },
+      { slug: "pet-grooming", name: "Groomers" },
+      { slug: "pet-sitting", name: "Pet Sitting & Boarding" },
     ],
   },
   {
@@ -301,6 +392,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "cpa", name: "CPAs & Accounting" },
       { slug: "financial-planning", name: "Financial Planning" },
       { slug: "mortgage", name: "Mortgage" },
+      { slug: "money-transfer", name: "Money Transfer to India" },
     ],
   },
   {
@@ -316,6 +408,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "temples", name: "Temples & Places of Worship" },
       { slug: "volunteering", name: "Volunteering" },
       { slug: "announcements", name: "Announcements" },
+      { slug: "funeral-services", name: "Funeral & Cremation" },
     ],
   },
 ];

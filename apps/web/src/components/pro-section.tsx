@@ -101,27 +101,27 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
       <section className="relative isolate overflow-hidden bg-peacock text-white" aria-labelledby={headingId}>
         <KolamPattern className="absolute inset-0 -z-10 h-full w-full text-[#7fb7b4]" />
         <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_15%_30%,transparent_0%,var(--peacock)_72%)]" aria-hidden />
-        <div className="container-page py-12 md:py-16">
-          <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-white/90">
-                <MapPin className="size-4" aria-hidden /> {market.name}
+        <div className="container-page py-7 md:py-9">
+          <div className="max-w-4xl">
+            <p className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-semibold">
+                <MapPin className="size-3.5" aria-hidden /> {market.name}
+              </span>
+            </p>
+            <h1 id={headingId} className="flex items-center gap-3 text-[1.6rem] font-bold leading-[1.1] sm:text-[2rem] md:text-[2.4rem]">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-marigold text-[#1b1206] md:size-10" aria-hidden>
+                <Icon className="size-5" />
+              </span>
+              <span>{c.title}</span>
+            </h1>
+            <p className="mt-3 text-white/80 md:text-[1.05rem]">{forArea(c.blurb, market)}</p>
+            {counts[0] ? (
+              <p className="mt-4">
+                <span className="font-display text-2xl font-bold text-marigold">{counts[0]}</span>{" "}
+                <span className="text-white/80">{c.countNoun}</span>
               </p>
-              <h1 id={headingId} className="mt-4 flex items-start gap-4 text-[2.1rem] font-bold leading-[1.05] sm:text-5xl">
-                <span className="mt-1 inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-marigold text-[#1b1206] shadow-lg sm:size-11" aria-hidden>
-                  <Icon className="size-5" />
-                </span>
-                <span>{c.title}</span>
-              </h1>
-              <p className="mt-4 text-lg text-white/80">{forArea(c.blurb, market)}</p>
-              {counts[0] ? (
-                <p className="mt-6">
-                  <span className="font-display text-3xl font-bold text-marigold">{counts[0]}</span>{" "}
-                  <span className="text-white/80">{c.countNoun}</span>
-                </p>
-              ) : null}
-            </div>
-            <div className="flex flex-wrap gap-3">
+            ) : null}
+            <div className="mt-5 flex flex-wrap gap-3">
               <Link href={`/ai?q=${encodeURIComponent(forArea(c.aiPrompt, market))}`} className={buttonClass("primary", "md")}>
                 <Sparkles className="size-4" aria-hidden /> Ask Desi AI
               </Link>

@@ -20,13 +20,13 @@ test.describe("discovery", () => {
     await expect(rows.first()).toContainText("Telugu");
   });
 
-  test("all 18 categories are reachable from the homepage", async ({ page }) => {
+  test("all 22 categories are reachable from the homepage", async ({ page }) => {
     await page.goto("/dfw");
     const index = page.locator("section", { has: page.getByRole("heading", { name: "Browse by what you need" }) });
-    await expect(index.getByRole("listitem")).toHaveCount(18);
+    await expect(index.getByRole("listitem")).toHaveCount(22);
     await index.getByRole("link", { name: /Home Services/ }).click();
-    await expect(page.getByRole("heading", { level: 1, name: "Home Services" })).toBeVisible();
-    await page.getByRole("link", { name: "HVAC", exact: true }).click();
+    await expect(page.getByRole("heading", { level: 1, name: "Home Repair & Services" })).toBeVisible();
+    await page.getByRole("link", { name: /AC & heating/ }).click();
     await expect(page.getByRole("region", { name: "Results" }).getByRole("article").first()).toContainText(/AC repair/);
   });
 

@@ -33,7 +33,7 @@ async function safeList(path: string, query: Record<string, string | number | un
 }
 
 /** Categories that have their own section page. */
-const SECTION_PAGES: Record<string, string> = { lawyers: "/attorneys", healthcare: "/medical", realtors: "/realtors", "event-services": "/event-management", kids: "/kids" };
+const SECTION_PAGES: Record<string, string> = { lawyers: "/attorneys", healthcare: "/medical", realtors: "/realtors", "event-services": "/event-management", kids: "/kids", "home-services": "/home-services", auto: "/auto" };
 
 /** A city's home page (/dfw, /nj): search, categories with that city's counts, events, jobs and homes nearby. */
 export async function MarketHome() {

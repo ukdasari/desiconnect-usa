@@ -73,6 +73,8 @@ const SECTION_PAGES: Record<string, string> = {
   realtors: "/realtors",
   "event-services": "/event-management",
   kids: "/kids",
+  "home-services": "/home-services",
+  auto: "/auto",
 };
 const SHORTCUTS = [
   "food",

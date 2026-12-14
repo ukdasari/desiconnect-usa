@@ -1,6 +1,6 @@
 // Rule-based intent parsing for Desi AI. Pure functions (no I/O) so they are easy to test.
 // An LLM provider may refine the intent, but safety detection always runs here first.
-import { LANGUAGES, US_STATES, type AiIntent, type TransactionType } from "@desiconnect/contracts";
+import { CATEGORIES, LANGUAGES, US_STATES, type AiIntent, type TransactionType } from "@desiconnect/contracts";
 
 export type SafetyFlag = NonNullable<import("@desiconnect/contracts").AiChatResponseDto["safety"]>;
 
@@ -77,6 +77,60 @@ const CATEGORY_RULES: [RegExp, string][] = [
   [/\b(sweets?|mithai|bakery)\b/i, "sweets-bakery"],
   [/\b(restaurants?|eater(y|ies)|biryani|dosas?|karahi|nihari|dhaba|places? to eat)\b/i, "restaurants"],
   [/\bfood\b/i, "food"],
+  // auto (before home repairs: "car repair" is not a handyman job)
+  [/\b(body shop|collision|dent repair|auto body)\b/i, "body-shop"],
+  [/\b(tow(ing)?|tow truck|roadside)\b/i, "towing"],
+  [/\b(tires?|tyres?|wheel alignment|alignment)\b/i, "tires"],
+  [/\boil change\b/i, "oil-change"],
+  [/\b(car wash|detailing|auto detail\w*)\b/i, "car-wash"],
+  [/\b(car|auto) dealer\w*|\b(used|new) cars?\b/i, "car-dealers"],
+  [/\bdriving (school|lessons?|instructor)s?\b/i, "driving-schools"],
+  [/\b(mechanic|car repair|auto repair|check engine|brakes?|transmission|car service)\w*\b/i, "car-repair"],
+  // beauty, tech, pets
+  [/\b(salon|threading|eyebrow|haircut|hair cut|waxing|facial|beauty parlou?r)s?\b/i, "salons"],
+  [/\b(spa|massage)s?\b/i, "spas"],
+  [/\b(tailor\w*|alteration\w*|blouse stitch\w*|stitching)\b/i, "tailoring"],
+  [/\b(computer|laptop|phone|iphone|screen) repair\b/i, "computer-repair"],
+  [/\b(it support|tech support|network setup|wifi setup)\b/i, "it-support"],
+  [/\b(web ?site|web design|seo|digital marketing)\b/i, "web-design"],
+  [/\b(vet|veterinar\w*|animal hospital)s?\b/i, "veterinarians"],
+  [/\b((dog|cat|pet) groom\w*|groomers?)\b/i, "pet-grooming"],
+  [/\b(pet sitt\w*|dog walk\w*|boarding|kennel)\b/i, "pet-sitting"],
+  // documents and money
+  [/\bnotary\b/i, "notary"],
+  [/\b(translat\w*|apostille|attestation)\b/i, "translation"],
+  [/\b(courier|ship(ping)? to india|parcel to india)\b/i, "courier-shipping"],
+  [/\b(money transfer|send money|remittance)\b/i, "money-transfer"],
+  // home repair and outdoor
+  [/\b(roof\w*|shingles?|hail damage)\b/i, "roofing"],
+  [/\b(remodel\w*|renovat\w*|general contractor|contractors?|kitchen remodel|bathroom remodel)\b/i, "remodeling"],
+  [/\bpaint(er|ers|ing)\b/i, "painting"],
+  [/\b(floor\w*|tile|tiling|hardwood|carpet)\b/i, "flooring"],
+  [/\bfoundation\b/i, "foundation"],
+  [/\b(windows?|doors?) (repair|replacement|install\w*)\b/i, "windows-doors"],
+  [/\bgarage door\w*\b/i, "garage-doors"],
+  [/\bfenc(e|es|ing)\b/i, "fencing"],
+  [/\b(appliance|washer|dryer|fridge|refrigerator|dishwasher|oven) repair\b/i, "appliance-repair"],
+  [/\b(pest|termite|exterminator|roach|rodent|mosquito)\w*\b/i, "pest-control"],
+  [/\bwater heater\w*\b/i, "water-heaters"],
+  [/\bsolar\b/i, "solar"],
+  [/\b(security camera|alarm system|smart home|home security)\b/i, "security-smart-home"],
+  [/\binterior design\w*\b/i, "interior-design"],
+  [/\b(landscap\w*|lawn\w*|mowing|yard work)\b/i, "landscaping"],
+  [/\b(tree (service|trimming|removal)|arborist)\b/i, "tree-service"],
+  [/\b(sprinkler|irrigation)\w*\b/i, "irrigation"],
+  [/\bpool (service|cleaning|repair)\b/i, "pool-service"],
+  [/\bgutters?\b/i, "gutters"],
+  [/\bpressure wash\w*|\bpower wash\w*/i, "pressure-washing"],
+  [/\b(christmas|holiday|diwali) lights?\b/i, "holiday-lighting"],
+  // other new services
+  [/\b(home health|elder care|caregiver|senior care|nursing care)\b/i, "home-health"],
+  [/\b(yoga|gym|fitness|personal trainer)\b/i, "yoga-fitness"],
+  [/\b(invitation card|wedding card|printing)s?\b/i, "invitations"],
+  [/\b(astrolog\w*|horoscope|jathakam|kundli|vastu)\b/i, "astrology"],
+  [/\b(home chef|cooking class)\w*\b/i, "home-chefs"],
+  [/\b(college counsel\w*|admissions? counsel\w*|college applications?)\b/i, "college-counseling"],
+  [/\b(funeral|cremation|antim sanskar)\w*\b/i, "funeral-services"],
   // home services
   [/\b(hvac|a\/?c repair|ac (is )?(not|broken)|air condition\w*|furnace|heating)\b/i, "hvac"],
   [/\bplumb\w*\b/i, "plumbing"],
@@ -133,9 +187,11 @@ const TOP_LEVEL: Record<string, string> = {
   temples: "community", volunteering: "community", organizations: "community",
 };
 
+const PARENT_OF: Record<string, string> = Object.fromEntries(CATEGORIES.flatMap((c) => c.subcategories.map((sub) => [sub.slug, c.slug])));
+
 export function topLevelOf(slug: string | null): string | null {
   if (!slug) return null;
-  return TOP_LEVEL[slug] ?? slug;
+  return TOP_LEVEL[slug] ?? PARENT_OF[slug] ?? slug;
 }
 
 export function detectCategory(message: string): string | null {
@@ -286,6 +342,12 @@ const LABELS: Record<string, string> = {
   tutoring: "tutors", "music-dance": "music and dance classes", "it-training": "IT training providers", "home-services": "home service pros",
   hvac: "HVAC companies", plumbing: "plumbers", cleaning: "cleaning services", "finance-taxes": "finance and tax professionals",
   "tax-preparation": "tax preparers", cpa: "CPAs", mortgage: "mortgage professionals", community: "community organizations",
+  roofing: "roofers", remodeling: "contractors and remodelers", painting: "painters", flooring: "flooring installers",
+  landscaping: "landscapers", "pest-control": "pest control services", "appliance-repair": "appliance repair services",
+  auto: "auto services", "car-repair": "mechanics and auto repair shops", "body-shop": "body shops", towing: "towing services",
+  "car-dealers": "car dealers", "driving-schools": "driving schools", beauty: "beauty and personal care", salons: "salons",
+  tailoring: "tailors", "tech-services": "tech help", "computer-repair": "computer and phone repair shops", pets: "pet services",
+  veterinarians: "veterinarians", notary: "notaries", translation: "translation and apostille services", astrology: "astrologers",
   temples: "temples and places of worship", volunteering: "volunteer opportunities", organizations: "community organizations",
 };
 
