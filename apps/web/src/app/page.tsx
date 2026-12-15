@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SOCIAL_SAME_AS } from "@/lib/social-links";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { ArrowRight, MapPin } from "lucide-react";
@@ -59,7 +60,7 @@ export default async function CityChooser() {
     <>
       <JsonLd
         data={[
-          { "@context": "https://schema.org", "@type": "Organization", name: "1StopDesi", url: base, logo: `${base}/icon.png` },
+          { "@context": "https://schema.org", "@type": "Organization", name: "1StopDesi", url: base, logo: `${base}/icon.png`, email: "support@1stopdesi.com", sameAs: SOCIAL_SAME_AS },
           { "@context": "https://schema.org", "@type": "WebSite", name: "1StopDesi", url: base },
         ]}
       />

@@ -6,6 +6,7 @@ import { getMarket } from "@/lib/market";
 import { marketHref } from "@/lib/market-path";
 import { LanguageSwitcher } from "./language-switcher";
 import { Logo } from "./logo";
+import { SOCIAL_LINKS } from "@/lib/social-links";
 
 export async function SiteFooter() {
   const [t, market] = await Promise.all([getT(), getMarket()]);
@@ -20,6 +21,23 @@ export async function SiteFooter() {
             A community marketplace for Indians and South Asians in the United States, live in cities across the country.
           </p>
           <AppStoreLink />
+          {SOCIAL_LINKS.length > 0 && (
+            <div className="flex items-center gap-2" aria-label="Follow 1StopDesi">
+              {SOCIAL_LINKS.map((s) => (
+                <a
+                  key={s.name}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`1StopDesi on ${s.name}`}
+                  title={`1StopDesi on ${s.name}`}
+                  className="grid h-9 w-9 place-items-center rounded-full border border-line text-ink-2 transition hover:border-ink hover:text-ink"
+                >
+                  <SocialIcon name={s.name} />
+                </a>
+              ))}
+            </div>
+          )}
           <LanguageSwitcher lang={t.lang} label={t("nav.language")} options={LANGS} className="inline-block" />
           <p className="text-sm text-ink-2">In an emergency, call 911. For mental health crisis support, call or text 988.</p>
         </div>
@@ -65,5 +83,28 @@ function FooterList({ title, items }: { title: string; items: { href: string; la
         ))}
       </ul>
     </div>
+  );
+}
+
+function SocialIcon({ name }: { name: "Facebook" | "Instagram" | "X" }) {
+  const common = { width: 18, height: 18, viewBox: "0 0 24 24", "aria-hidden": true, fill: "currentColor" } as const;
+  if (name === "Facebook")
+    return (
+      <svg {...common}>
+        <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21h2.9z" />
+      </svg>
+    );
+  if (name === "Instagram")
+    return (
+      <svg {...common} fill="none" stroke="currentColor" strokeWidth={1.8}>
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  return (
+    <svg {...common}>
+      <path d="M17.8 3.5h3l-6.6 7.5 7.7 9.5h-6l-4.7-6-5.4 6h-3l7-8L2.3 3.5h6.1l4.3 5.5 5.1-5.5zm-1 15.3h1.7L7.3 5.1H5.5l11.3 13.7z" />
+    </svg>
   );
 }

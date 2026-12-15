@@ -1,4 +1,5 @@
 import { AppStoreLink } from "./app-store-link";
+import { SOCIAL_SAME_AS } from "@/lib/social-links";
 import Link from "next/link";
 import { MapPin, Phone, Search } from "lucide-react";
 import { type CategoryDto, type ListingSummaryDto } from "@desiconnect/contracts";
@@ -52,7 +53,7 @@ export async function MarketHome() {
     <>
       <JsonLd
         data={[
-          { "@context": "https://schema.org", "@type": "Organization", name: "1StopDesi", url: base, logo: `${base}/icon.png` },
+          { "@context": "https://schema.org", "@type": "Organization", name: "1StopDesi", url: base, logo: `${base}/icon.png`, email: "support@1stopdesi.com", sameAs: SOCIAL_SAME_AS },
           {
             "@context": "https://schema.org",
             "@type": "WebSite",
