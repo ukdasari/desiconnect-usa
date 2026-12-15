@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/seo";
 import { NextResponse } from "next/server";
 import { getToken } from "@/lib/session";
 
@@ -8,7 +9,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const token = await getToken();
-  if (!token) return NextResponse.redirect(new URL("/login", _req.url));
+  if (!token) return NextResponse.redirect(new URL("/login", siteUrl()));
   const res = await fetch(`${API_URL}/applications/${id}/resume`, { headers: { authorization: `Bearer ${token}` }, cache: "no-store" });
   if (!res.ok || !res.body) return NextResponse.json({ error: "Resume not available" }, { status: res.status === 404 ? 404 : 502 });
   return new NextResponse(res.body, {

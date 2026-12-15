@@ -1,10 +1,11 @@
+import { siteUrl } from "@/lib/seo";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_MODE, client, COOKIES, oidcConfig, redirectUri, sessionCookies, toTokenSet } from "@/lib/oidc";
 
 const API_URL = process.env.API_URL ?? "http://localhost:4000/api/v1";
 
 function fail(req: NextRequest, code: string) {
-  const res = NextResponse.redirect(new URL(`/login?error=${encodeURIComponent(code)}`, req.url));
+  const res = NextResponse.redirect(new URL(`/login?error=${encodeURIComponent(code)}`, siteUrl()));
   res.cookies.delete(COOKIES.flow);
   return res;
 }
@@ -14,7 +15,7 @@ function fail(req: NextRequest, code: string) {
  * establish the platform account (POST /auth/session), and finally stores tokens in httpOnly cookies.
  */
 export async function GET(req: NextRequest) {
-  if (AUTH_MODE !== "oidc") return NextResponse.redirect(new URL("/login", req.url));
+  if (AUTH_MODE !== "oidc") return NextResponse.redirect(new URL("/login", siteUrl()));
   const providerError = req.nextUrl.searchParams.get("error");
   if (providerError) return fail(req, providerError === "access_denied" ? "cancelled" : "provider_error");
 
@@ -54,7 +55,7 @@ export async function GET(req: NextRequest) {
   if (session.status === 403) return fail(req, "email_unverified");
   if (!session.ok) return fail(req, "account_error");
 
-  const res = NextResponse.redirect(new URL(flow.next || "/account", req.url));
+  const res = NextResponse.redirect(new URL(flow.next || "/account", siteUrl()));
   for (const [name, value, opts] of sessionCookies(tokenSet)) res.cookies.set(name, value, opts);
   res.cookies.delete(COOKIES.flow);
   return res;

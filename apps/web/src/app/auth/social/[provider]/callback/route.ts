@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/seo";
 import { NextResponse, type NextRequest } from "next/server";
 import type { SessionDto } from "@desiconnect/contracts";
 import { api, ApiError } from "@/lib/api";
@@ -17,7 +18,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ prov
   const fail = (code: string, message?: string) => {
     const qs = new URLSearchParams({ error: code, next: flow?.next ?? "/account" });
     if (message) qs.set("message", message.slice(0, 300));
-    const res = NextResponse.redirect(new URL(`/login?${qs}`, req.url));
+    const res = NextResponse.redirect(new URL(`/login?${qs}`, siteUrl()));
     res.cookies.delete(SOCIAL_COOKIE);
     return res;
   };
@@ -39,7 +40,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ prov
     if (err instanceof ApiError && err.status < 500) return fail("social_refused", err.message);
     return fail("api_unavailable");
   }
-  const res = NextResponse.redirect(new URL(flow.next, req.url));
+  const res = NextResponse.redirect(new URL(flow.next, siteUrl()));
   res.cookies.delete(SOCIAL_COOKIE);
   return res;
 }

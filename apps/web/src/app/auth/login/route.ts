@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/seo";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_MODE, client, COOKIES, cookieOptions, oidcConfig, redirectUri, settings } from "@/lib/oidc";
 import { oidcConnections } from "@/lib/social";
@@ -9,13 +10,13 @@ function safeNext(value: string | null) {
 /** Starts an OIDC sign-in: authorization code flow with PKCE, state and nonce. */
 export async function GET(req: NextRequest) {
   const next = safeNext(req.nextUrl.searchParams.get("next"));
-  if (AUTH_MODE !== "oidc") return NextResponse.redirect(new URL(`/login?next=${encodeURIComponent(next)}`, req.url));
+  if (AUTH_MODE !== "oidc") return NextResponse.redirect(new URL(`/login?next=${encodeURIComponent(next)}`, siteUrl()));
 
   let config;
   try {
     config = await oidcConfig();
   } catch {
-    return NextResponse.redirect(new URL("/login?error=provider_unavailable", req.url));
+    return NextResponse.redirect(new URL("/login?error=provider_unavailable", siteUrl()));
   }
   const s = settings();
   const verifier = client.randomPKCECodeVerifier();
