@@ -1,5 +1,58 @@
 [
   {
+    "title": "Inder Sahani Live Stand-Up Comedy",
+    "organizer": "The Cosmic Events",
+    "sub": "concerts",
+    "city": "Coppell",
+    "state": "TX",
+    "venue": "Coppell High School",
+    "address": "185 W Parkway Blvd",
+    "startAt": "2026-12-19T20:00:00-06:00",
+    "endAt": "2026-12-19T21:30:00-06:00",
+    "isFree": false,
+    "priceText": "From $25",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "An evening of Hindi stand-up comedy with Inder Sahani in the Dallas–Fort Worth area. Doors open an hour before the show.",
+    "source": "https://events.sulekha.com/inder-sahani-live-stand-up-comedy-in-tx_event-in_coppell-tx_403191"
+  },
+  {
+    "title": "Bhai Please by Jittin – Standup Comedy",
+    "organizer": "Komic Karma Entertainment LLC",
+    "sub": "concerts",
+    "city": "North Brunswick",
+    "state": "NJ",
+    "venue": "Komic Karma Club",
+    "address": "774 Shoppes Boulevard",
+    "startAt": "2026-12-19T20:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $25",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "Comedian Jittin performs his stand-up set Bhai Please at North Brunswick's Komic Karma Club.",
+    "source": "https://simplydesi.us/event/bhai-please-by-jittin-standup-comedy-in-new-jersey-new-jersey"
+  },
+  {
+    "title": "Bollywood Night – Jingle Jhatka 3.0",
+    "organizer": "Bollywood Bash",
+    "sub": "concerts",
+    "city": "Hoboken",
+    "state": "NJ",
+    "venue": "Madd Hatter Hoboken",
+    "address": "221 Washington Street",
+    "startAt": "2026-12-24T21:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $20",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "A Christmas Eve Bollywood dance night with DJs at the Madd Hatter in Hoboken.",
+    "source": "https://simplydesi.us/event/bollywood-night-jingle-jhatka-30madd-hatter-hoboken-new-jersey"
+  },
+  {
     "title": "Tamasha's Bollywood Xmas at Palomino Ranch",
     "organizer": "Event organizer on Sulekha Events",
     "sub": "concerts",
@@ -140,6 +193,59 @@
     ],
     "about": "A South Indian-music New Year's Eve party in Woodbridge.",
     "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "Jersey's Bollywood NYE 2027 with Live Bonfire",
+    "organizer": "Tamasha Nights by DJ Browny",
+    "sub": "concerts",
+    "city": "Woodbridge",
+    "state": "NJ",
+    "venue": "Lake Chateau Banquets",
+    "address": "1002 U.S. 9",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $45",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "A Bollywood New Year's Eve party with two rooms, two DJs and an outdoor bonfire to ring in 2027.",
+    "source": "https://simplydesi.us/event/jerseys-bollywood-nye-2027-with-live-bon-fire-at-lake-chateau-banquets-new-jersey"
+  },
+  {
+    "title": "Envision 2027 – Grand New Year's Eve Celebration",
+    "organizer": "Envision",
+    "sub": "festivals",
+    "city": "Monmouth Junction",
+    "state": "NJ",
+    "venue": "Ember Premier Banquets",
+    "address": "U.S. 1",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $55",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A New Year's Eve celebration for the Desi community at Ember Premier Banquets in Monmouth Junction.",
+    "source": "https://simplydesi.us/event/envision-2027-grand-new-years-eve-celebration-in-new-jersey-new-jersey"
+  },
+  {
+    "title": "New Year's Eve 2027 Celebration at Social Hub by Dhaba",
+    "organizer": "The Imperia",
+    "sub": "festivals",
+    "city": "Parsippany",
+    "state": "NJ",
+    "venue": "Social Hub by Dhaba",
+    "address": "U.S. 46",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $100",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A New Year's Eve party at Social Hub by Dhaba in Parsippany to welcome 2027.",
+    "source": "https://simplydesi.us/event/new-years-eve-2027-celebration-at-social-hub-by-dhaba-parsippany-nj-new-jersey"
   },
   {
     "title": "NYE 2027 – Biggest Premium Bollywood New Year's Eve Gala in McKinney",
@@ -373,6 +479,23 @@
     "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
   },
   {
+    "title": "Holi Ki Mehfil with Bismil Live in Dallas",
+    "organizer": "Organizer not listed",
+    "sub": "festivals",
+    "city": "Lewisville",
+    "state": "TX",
+    "venue": "Dew Event Center",
+    "startAt": "2027-03-20T11:00:00-05:00",
+    "endAt": "2027-03-20T18:00:00-05:00",
+    "isFree": false,
+    "languages": [
+      "Hindi",
+      "Urdu"
+    ],
+    "about": "A daytime Holi celebration with a live Sufi and Bollywood music set by singer Bismil.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_dallas-tx"
+  },
+  {
     "title": "RANG DE – Most Electrifying Holi Color Festival 2027",
     "organizer": "Topshot Events",
     "sub": "festivals",
@@ -389,6 +512,75 @@
     ],
     "about": "A Holi color festival with live DJs, dance performances, Indian street food and vendor stalls.",
     "source": "https://events.sulekha.com/rang-de-most-electrifying-holi-color-festival-2027_event-in_coppell-tx_403240"
+  },
+  {
+    "title": "A Concept Show by Madhur Virli in Dallas",
+    "organizer": "Organizer not listed",
+    "sub": "concerts",
+    "city": "Coppell",
+    "state": "TX",
+    "venue": "Coppell Arts Center",
+    "startAt": "2027-03-26T19:30:00-05:00",
+    "endAt": "2027-03-26T21:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $35",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "Comedian Madhur Virli brings his concept comedy show to the Coppell Arts Center.",
+    "source": "https://simplydesi.us/dallas/events"
+  },
+  {
+    "title": "Harsh O Ullas – A Standup Solo by Harsh Gujral – New Jersey",
+    "organizer": "Reality Entertainment LLC",
+    "sub": "concerts",
+    "city": "East Brunswick",
+    "state": "NJ",
+    "venue": "Jo Ann Magistro Performing Arts Center (JMPAC)",
+    "address": "200 Rues Ln",
+    "startAt": "2027-03-27T19:30:00-04:00",
+    "isFree": false,
+    "priceText": "$35",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "Harsh Gujral performs his solo Hindi stand-up show, built on everyday observations and crowd work.",
+    "source": "https://simplydesi.us/event/harsh-o-ullas-a-standup-solo-by-harsh-gujral-new-jersey-new-jersey"
+  },
+  {
+    "title": "Atul Khatri Stand-Up Comedy Show 2027 – Dallas",
+    "organizer": "Organizer not listed",
+    "sub": "concerts",
+    "city": "Coppell",
+    "state": "TX",
+    "venue": "Coppell Arts Center",
+    "startAt": "2027-04-10T19:30:00-05:00",
+    "endAt": "2027-04-10T21:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $35",
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "about": "Mumbai comedian Atul Khatri performs a stand-up set on his 2027 US tour stop in the Dallas area.",
+    "source": "https://simplydesi.us/dallas/events"
+  },
+  {
+    "title": "Harsh O Ullas – A Standup Solo by Harsh Gujral – Dallas",
+    "organizer": "Organizer not listed",
+    "sub": "concerts",
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Texas Theatre",
+    "startAt": "2027-04-18T19:00:00-05:00",
+    "endAt": "2027-04-18T20:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $35",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "Harsh Gujral's solo stand-up show Harsh O Ullas comes to Dallas's Texas Theatre.",
+    "source": "https://simplydesi.us/dallas/events"
   },
   {
     "title": "NATS 9th America Telugu Sambaralu",
