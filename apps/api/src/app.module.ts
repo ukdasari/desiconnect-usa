@@ -18,6 +18,7 @@ import { HealthController } from "./health/health.controller";
 import { AdminModule, AlertsModule, ClaimsModule, EngagementModule, ListingsModule, ProvidersModule, UsersModule } from "./modules";
 import { NotificationsModule } from "./notifications/notifications.module";
 import { SearchModule } from "./search/search.module";
+import { CommunityEventsModule } from "./community-events/community-events";
 import { StorageModule } from "./storage/storage.service";
 
 const env = loadEnv();
@@ -58,6 +59,7 @@ const env = loadEnv();
     ClaimsModule,
     AlertsModule,
     BookingModule,
+    CommunityEventsModule,
     PaymentsModule,
     AiModule,
   ],

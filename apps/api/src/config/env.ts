@@ -79,6 +79,11 @@ export const envSchema = z
     /** Requests per minute per visitor. */
     RATE_LIMIT_PER_MINUTE: z.coerce.number().int().min(10).default(120),
     /** Shared secret the website sends so the API can rate-limit by the visitor's IP. Use 32+ random characters. */
+    /** Where the 12-hourly sync downloads the community events list (a raw JSON file kept in the repo). */
+    COMMUNITY_EVENTS_URL: z
+      .string()
+      .url()
+      .default("https://raw.githubusercontent.com/ukdasari/desiconnect-usa/main/packages/database/prisma/seed/community-events.json"),
     INTERNAL_API_KEY: z.string().optional().default("").refine((v) => v === "" || v.length >= 24, "INTERNAL_API_KEY must be at least 24 characters"),
     /** Disable rate limiting (automated tests only). */
     DISABLE_RATE_LIMIT: bool,

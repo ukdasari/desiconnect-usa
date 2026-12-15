@@ -536,7 +536,14 @@ async function seedCommunityEvents() {
       updated++;
       continue;
     }
-    const location = await createLocation(e.city, e.title, e.address, !!e.address, e.state);
+    let location;
+    try {
+      location = await createLocation(e.city, e.title, e.address, !!e.address, e.state);
+    } catch {
+      console.warn(`  skipped "${e.title}": ${e.city}, ${e.state} is not in the gazetteer`);
+      skipped++;
+      continue;
+    }
     await prisma.listing.create({
       data: {
         id, slug: listingSlug(e.title, id), ownerId: owner.id, kind: "EVENT", locationId: location.id, status: "PUBLISHED",
@@ -545,7 +552,7 @@ async function seedCommunityEvents() {
     });
     created++;
   }
-  console.log(`✓ ${COMMUNITY_EVENTS.length} community events (${created} new, ${updated} updated, ${skipped} claimed)`);
+  console.log(`✓ ${COMMUNITY_EVENTS.length} community events (${created} new, ${updated} updated, ${skipped} claimed or skipped)`);
 }
 
 async function main() {

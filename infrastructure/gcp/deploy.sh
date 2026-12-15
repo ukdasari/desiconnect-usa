@@ -235,6 +235,18 @@ else
   gc scheduler jobs update http "${ENV_NAME}-review-prompts" "${rsched[@]/--headers/--update-headers}" >/dev/null
 fi
 
+say "Community events sync (07:10 and 19:10 America/Chicago)"
+# Pulls packages/database/prisma/seed/community-events.json from GitHub (kept fresh by a scheduled research task)
+# and creates or updates the event listings. Safe to run any number of times.
+esched=(--location "$REGION" --schedule "${EVENTS_SYNC_SCHEDULE:-10 7,19 * * *}" --time-zone America/Chicago
+  --uri "${API_URL}/api/v1/internal/community-events/sync" --http-method POST --attempt-deadline 300s
+  --headers "x-internal-key=${INTERNAL_KEY},Content-Type=application/json" --message-body "{}")
+if [[ "${DRY_RUN:-}" == "1" ]] || ! gc scheduler jobs describe "${ENV_NAME}-community-events" --location "$REGION" >/dev/null 2>&1; then
+  gc scheduler jobs create http "${ENV_NAME}-community-events" "${esched[@]}" >/dev/null
+else
+  gc scheduler jobs update http "${ENV_NAME}-community-events" "${esched[@]/--headers/--update-headers}" >/dev/null
+fi
+
 if [[ "${DRY_RUN:-}" != "1" ]]; then
   say "Smoke test"
   curl -fsS "${API_URL}/api/v1/health" && echo
