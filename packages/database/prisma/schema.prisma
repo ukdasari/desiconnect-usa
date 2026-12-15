@@ -656,6 +656,9 @@ model Inquiry {
   status           InquiryStatus @default(NEW)
   providerResponse String?
   respondedAt      DateTime?     @db.Timestamptz(3)
+  /// When the customer needs it (ASAP, THIS_WEEK, THIS_MONTH, FLEXIBLE) and their budget, both optional.
+  timeline         String?
+  budget           String?
   /// When we asked the requester to review the business (sent once, a few days after the reply).
   reviewPromptedAt DateTime?     @db.Timestamptz(3)
   createdAt        DateTime      @default(now()) @db.Timestamptz(3)
@@ -1015,6 +1018,9 @@ model InquiryMessage {
   inquiryId String   @db.Uuid
   authorId  String   @db.Uuid
   body      String
+  /// A price quote from the business, in cents, and how it is charged (TOTAL, HOUR, ...).
+  amountCents Int?
+  priceUnit   String?
   createdAt DateTime @default(now()) @db.Timestamptz(3)
 
   inquiry Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)

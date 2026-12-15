@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, Building2, CalendarDays, Globe, Languages, Mail, MapPin, Phone, Users } from "lucide-react";
+import { BadgeCheck, Building2, CalendarDays, Globe, Languages, Mail, MapPin, Phone, Users, ShieldCheck } from "lucide-react";
 import { isUnclaimedListing, REGULATED_DISCLAIMER, type ListingDetailDto, type SlotsDto } from "@desiconnect/contracts";
 import { BookingPicker } from "@/components/booking";
 import { BuyTicketsForm } from "@/components/payments-ui";
@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const CTA: Record<string, { heading: string; button: string; placeholder: string }> = {
-  SERVICE: { heading: "Request a quote or callback", button: "Send request", placeholder: "Describe what you need, when, and any details that help the provider quote accurately." },
+  SERVICE: { heading: "Get a price", button: "Ask for a price", placeholder: "Describe the job: what needs doing, size or quantity, address area, and anything that helps them price it." },
   PROPERTY: { heading: "Contact the owner", button: "Send message", placeholder: "Introduce yourself, your move-in date and any questions about the property." },
   EVENT: { heading: "Ask the organizer", button: "Send question", placeholder: "Ask about parking, food, accessibility or group tickets." },
   JOB: { heading: "Ask the employer", button: "Send question", placeholder: "Ask about the role, visa sponsorship or the interview process." },
@@ -298,16 +298,19 @@ export default async function ListingPage({ params, searchParams }: Props) {
           {!isOwner && !unclaimed && l.status === "PUBLISHED" ? (
             <div className="rounded-3xl border border-line bg-surface p-6">
               <h2 className="text-lg font-bold">{cta.heading}</h2>
-              <p className="mt-1 text-sm text-ink-2">We only share your details with this {l.kind === "PROPERTY" ? "owner" : l.kind === "JOB" ? "employer" : "provider"} after you agree.</p>
+              <p className="mt-1 flex items-start gap-1.5 text-sm text-ink-2">
+                <ShieldCheck className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />
+                <span>Private: your email and phone are never shared. Messages and prices come through 1StopDesi, and we email you when they reply.</span>
+              </p>
               <div className="mt-4">
-                <InquiryForm listingId={l.id} back={back} signedIn={!!me} ctaLabel={cta.button} placeholder={cta.placeholder} />
+                <InquiryForm listingId={l.id} back={back} signedIn={!!me} ctaLabel={cta.button} placeholder={cta.placeholder} askTimeline={l.kind === "SERVICE"} />
               </div>
             </div>
           ) : null}
 
           {l.contactPhone || l.website || l.contactEmail ? (
             <div className="rounded-3xl border border-line p-6 text-sm">
-              <h2 className="font-semibold">Direct contact</h2>
+              <h2 className="font-semibold">{l.contactHidden ? "Website" : "Direct contact"}</h2>
               <ul className="mt-2 space-y-1.5 text-ink-2">
                 {l.contactPhone ? <li className="flex items-center gap-2"><Phone className="size-4" aria-hidden /><ContactLink listingId={l.id} href={`tel:${l.contactPhone}`} className="hover:underline">{l.contactPhone}</ContactLink></li> : null}
                 {l.contactEmail ? <li className="flex items-center gap-2"><Mail className="size-4" aria-hidden /><ContactLink listingId={l.id} href={`mailto:${l.contactEmail}`} className="break-all hover:underline">{l.contactEmail}</ContactLink></li> : null}

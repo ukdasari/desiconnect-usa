@@ -182,29 +182,56 @@ describe("listings, ownership and moderation", () => {
 });
 
 describe("inquiries", () => {
-  it("requires consent, notifies the owner, and keeps inquiries private", async () => {
+  it("masks contact details both ways and relays price quotes", async () => {
     const provider = await loginDemo(ctx, "provider");
-    const requester = await registerUser(ctx, "Requester");
+    const requester = await registerUser(ctx, "Priya Sharma");
     const stranger = await registerUser(ctx, "Stranger");
     const hvac = await ctx.http.get(`${V}/search`).query({ category: "hvac" }).expect(200);
     const listingId = hvac.body.data[0].id as string;
 
-    await ctx.http.post(`${V}/inquiries`).set(auth(requester.token)).send({ listingId, message: "Can you service my AC this week?" }).expect(400);
+    // Visitors don't see the business's email or phone; the owner does.
+    const publicView = await ctx.http.get(`${V}/listings/${listingId}`).set(auth(requester.token)).expect(200);
+    expect(publicView.body.data.contactEmail).toBeNull();
+    expect(publicView.body.data.contactPhone).toBeNull();
+    expect(publicView.body.data.contactHidden).toBe(true);
+    const ownerView = await ctx.http.get(`${V}/listings/${listingId}`).set(auth(provider.token)).expect(200);
+    expect(ownerView.body.data.contactEmail).toBeTruthy();
+
     const created = await ctx.http
       .post(`${V}/inquiries`)
       .set(auth(requester.token))
-      .send({ listingId, message: "Can you service my AC this week?", consentToShare: true, preferredContact: "PHONE", phone: "214-555-0100" })
+      .send({ listingId, message: "Can you service my AC this week? Call me on 214-555-0100 or priya@example.com", timeline: "THIS_WEEK", budget: "$300" })
       .expect(201);
     const inquiryId = created.body.data.id as string;
     expect(created.body.data.requester).toBeUndefined();
-    expect(await ctx.prisma.consentRecord.count({ where: { userId: requester.id, type: "CONTACT_SHARING" } })).toBe(1);
+    expect(created.body.data.message).not.toContain("214-555-0100");
+    expect(created.body.data.message).not.toContain("priya@example.com");
 
     // Duplicate within 24h is refused.
-    await ctx.http.post(`${V}/inquiries`).set(auth(requester.token)).send({ listingId, message: "Following up on my request", consentToShare: true }).expect(409);
+    await ctx.http.post(`${V}/inquiries`).set(auth(requester.token)).send({ listingId, message: "Following up on my request" }).expect(409);
 
     const leads = await ctx.http.get(`${V}/provider/inquiries`).set(auth(provider.token)).expect(200);
     const lead = leads.body.data.find((i: { id: string }) => i.id === inquiryId);
-    expect(lead.requester.email).toBe(requester.email);
+    expect(lead.requester).toEqual({ name: "Priya S." });
+    expect(lead.phone).toBeNull();
+    expect(JSON.stringify(lead)).not.toContain(requester.email);
+    expect(lead.timeline).toBe("THIS_WEEK");
+    expect(lead.budget).toBe("$300");
+
+    // The business sends a price; contact details typed into it are hidden too.
+    const quoted = await ctx.http
+      .post(`${V}/inquiries/${inquiryId}/messages`)
+      .set(auth(provider.token))
+      .send({ body: "Tune-up and refrigerant check. Text 972-555-0199 to book.", amount: 249, priceUnit: "VISIT" })
+      .expect(201);
+    const quote = quoted.body.data.messages.at(-1);
+    expect(quote.amountCents).toBe(24900);
+    expect(quote.priceUnit).toBe("VISIT");
+    expect(quote.body).not.toContain("972-555-0199");
+    // Customers can't send a price.
+    await ctx.http.post(`${V}/inquiries/${inquiryId}/messages`).set(auth(requester.token)).send({ body: "How about this?", amount: 100 }).expect(403);
+    const withQuote = await ctx.http.get(`${V}/me/inquiries`).set(auth(requester.token)).expect(200);
+    expect(withQuote.body.data.find((i: { id: string }) => i.id === inquiryId).messages.at(-1).amountCents).toBe(24900);
 
     // Strangers can neither see nor modify it.
     const strangerLeads = await ctx.http.get(`${V}/provider/inquiries`).set(auth(stranger.token)).expect(200);

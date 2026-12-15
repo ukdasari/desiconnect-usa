@@ -129,6 +129,7 @@ export function toListingDetail(row: DetailRow, extra: { isFavorite?: boolean } 
     description: row.description,
     contactEmail: row.contactEmail,
     contactPhone: row.contactPhone,
+    contactHidden: false,
     website: row.website,
     tags: row.tags,
     status: row.status,

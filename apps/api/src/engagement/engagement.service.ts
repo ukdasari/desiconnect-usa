@@ -1,7 +1,11 @@
 import { Injectable } from "@nestjs/common";
 import type { Prisma } from "@desiconnect/database";
 import {
+  formatPrice,
   isUnclaimedListing,
+  maskContactInfo,
+  maskedName,
+  type PriceUnit,
   RESUME_MAX_BYTES,
   UNCLAIMED_REQUEST_MESSAGE,
   type ApplicationDto,
@@ -25,7 +29,7 @@ import { sniffDocumentType, StorageService } from "../storage/storage.service";
 
 const inquiryInclude = {
   listing: { select: { id: true, slug: true, title: true, ownerId: true, providerId: true, category: { select: { slug: true, parent: { select: { slug: true } } } } } },
-  requester: { select: { name: true, email: true } },
+  requester: { select: { name: true } },
   messages: { orderBy: { createdAt: "asc" } },
 } satisfies Prisma.InquiryInclude;
 
@@ -57,17 +61,20 @@ export class EngagementService {
 
     const inquiry = await this.prisma.$transaction(async (tx) => {
       const created = await tx.inquiry.create({
-        data: { listingId: listing.id, requesterId: user.id, message: input.message, phone: input.phone ?? null, preferredContact: input.preferredContact },
+        // Masked: the business never gets the customer's email or phone; replies are relayed through 1StopDesi.
+        data: {
+          listingId: listing.id, requesterId: user.id, message: maskContactInfo(input.message), phone: null, preferredContact: "EMAIL",
+          timeline: input.timeline ?? null, budget: input.budget ? maskContactInfo(input.budget) : null,
+        },
         include: inquiryInclude,
       });
-      await tx.consentRecord.create({ data: { userId: user.id, type: "CONTACT_SHARING", granted: true, context: `inquiry:${created.id}` } });
       return created;
     });
     await this.notifications.notify({
       userId: listing.ownerId,
       eventType: "inquiry.created",
       title: `New request for “${listing.title}”`,
-      body: input.message.slice(0, 200),
+      body: inquiry.message.slice(0, 200),
       payload: { inquiryId: inquiry.id, listingId: listing.id },
     });
     return this.toInquiryDto(inquiry, false);
@@ -88,7 +95,7 @@ export class EngagementService {
       where: { id },
       data: {
         status: responding ? "RESPONDED" : input.status,
-        providerResponse: responding ? input.providerResponse : undefined,
+        providerResponse: responding ? maskContactInfo(input.providerResponse!) : undefined,
         respondedAt: responding ? new Date() : undefined,
       },
       include: inquiryInclude,
@@ -98,7 +105,7 @@ export class EngagementService {
         userId: inquiry.requesterId,
         eventType: "inquiry.responded",
         title: `Reply about “${inquiry.listing.title}”`,
-        body: input.providerResponse!.slice(0, 200),
+        body: maskContactInfo(input.providerResponse!).slice(0, 200),
         payload: { inquiryId: id },
       });
     }
@@ -124,14 +131,20 @@ export class EngagementService {
       id: r.id,
       status: r.status,
       message: r.message,
-      phone: r.phone,
+      // Never passed on: customers and businesses talk through 1StopDesi.
+      phone: null,
       preferredContact: r.preferredContact,
       providerResponse: r.providerResponse,
       respondedAt: r.respondedAt?.toISOString() ?? null,
       createdAt: r.createdAt.toISOString(),
       listing: { id: r.listing.id, slug: r.listing.slug, title: r.listing.title, categorySlug: r.listing.category.parent?.slug ?? r.listing.category.slug },
-      requester: includeRequester ? { name: r.requester.name, email: r.requester.email } : undefined,
-      messages: r.messages.map((m) => ({ id: m.id, fromProvider: m.authorId !== r.requesterId, body: m.body, createdAt: m.createdAt.toISOString() })),
+      requester: includeRequester ? { name: maskedName(r.requester.name) } : undefined,
+      timeline: r.timeline,
+      budget: r.budget,
+      messages: r.messages.map((m) => ({
+        id: m.id, fromProvider: m.authorId !== r.requesterId, body: m.body, createdAt: m.createdAt.toISOString(),
+        amountCents: m.amountCents, priceUnit: m.priceUnit,
+      })),
     };
   }
 
@@ -142,7 +155,8 @@ export class EngagementService {
     return !!(await this.prisma.userBlock.findUnique({ where: { userId_providerId: { userId: inquiry.requesterId, providerId: inquiry.listing.providerId } } }));
   }
 
-  async addInquiryMessage(user: AuthUser, id: string, body: string): Promise<InquiryDto> {
+  async addInquiryMessage(user: AuthUser, id: string, rawBody: string, quote?: { amount?: number; priceUnit?: PriceUnit }): Promise<InquiryDto> {
+    const body = maskContactInfo(rawBody);
     const inquiry = await this.prisma.inquiry.findUnique({ where: { id }, include: inquiryInclude });
     if (!inquiry) throw notFound("Request");
     const isOwner = inquiry.listing.ownerId === user.id;
@@ -150,8 +164,11 @@ export class EngagementService {
     if (!isOwner && !isRequester) throw notFound("Request");
     if (inquiry.status === "CLOSED" || inquiry.status === "SPAM") throw badRequest("This request is closed. Send a new request to continue.");
     if (isOwner && (await this.requesterBlocked(inquiry))) throw forbidden("This person is no longer accepting messages from your business.");
+    if (quote?.amount !== undefined && !isOwner) throw forbidden("Only the business can send a price");
+    const amountCents = quote?.amount !== undefined ? Math.round(quote.amount * 100) : null;
+    const priceUnit = amountCents !== null ? (quote?.priceUnit ?? "TOTAL") : null;
     const updated = await this.prisma.$transaction(async (tx) => {
-      await tx.inquiryMessage.create({ data: { inquiryId: id, authorId: user.id, body } });
+      await tx.inquiryMessage.create({ data: { inquiryId: id, authorId: user.id, body, amountCents, priceUnit } });
       return tx.inquiry.update({
         where: { id },
         data: isOwner && inquiry.status !== "RESPONDED" ? { status: "RESPONDED", respondedAt: inquiry.respondedAt ?? new Date() } : { updatedAt: new Date() },
@@ -161,7 +178,7 @@ export class EngagementService {
     await this.notifications.notify({
       userId: isOwner ? inquiry.requesterId : inquiry.listing.ownerId,
       eventType: isOwner ? "inquiry.message.to_requester" : "inquiry.message.to_provider",
-      title: `New message about “${inquiry.listing.title}”`,
+      title: amountCents !== null ? `Price from “${inquiry.listing.title}”: ${formatPrice(amountCents, priceUnit as PriceUnit)}` : `New message about “${inquiry.listing.title}”`,
       body: body.slice(0, 200),
       payload: { inquiryId: id },
     });

@@ -51,7 +51,7 @@ export default async function AppointmentsPage() {
                     </div>
                     <p className="mt-1 text-sm">{a.listing?.title}</p>
                     <p className="mt-1 text-sm text-ink-2">
-                      {a.requester?.name ?? "Customer"} · <a href={`mailto:${a.requester?.email}`} className="underline">{a.requester?.email}</a>
+                      {a.requester?.name ?? "Customer"} · contact details private; confirming emails them
                       {a.phone ? <> · <a href={`tel:${a.phone}`} className="underline">{a.phone}</a></> : null}
                     </p>
                     {a.notes ? <p className="mt-1 text-sm">“{a.notes}”</p> : null}

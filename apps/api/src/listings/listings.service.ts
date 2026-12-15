@@ -1,3 +1,4 @@
+import { isUnclaimedListing } from "@desiconnect/contracts";
 import { Injectable } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import type { Prisma, Role as DbRole } from "@desiconnect/database";
@@ -55,7 +56,15 @@ export class ListingsService {
       ? !!(await this.prisma.listingBlock.findUnique({ where: { userId_listingId: { userId: viewer.id, listingId: listing.id } } })) ||
         (!!listing.providerId && !!(await this.prisma.userBlock.findUnique({ where: { userId_providerId: { userId: viewer.id, providerId: listing.providerId } } })))
       : undefined;
-    return { ...toListingDetail(listing, { isFavorite }), isBlocked };
+    const detail = toListingDetail(listing, { isFavorite });
+    // Masking: a business that takes requests here is reached through 1StopDesi, so visitors never see its email
+    // or phone. Unclaimed directory listings can't take requests, so their public phone number stays.
+    const takesRequests = !isUnclaimedListing({ kind: listing.kind, provider: listing.providerId });
+    if (!canSeeUnpublished) {
+      detail.contactEmail = null;
+      if (takesRequests) detail.contactPhone = null;
+    }
+    return { ...detail, contactHidden: takesRequests && !canSeeUnpublished, isBlocked };
   }
 
   async create(user: AuthUser, input: CreateListing): Promise<ListingDetailDto> {

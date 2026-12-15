@@ -41,10 +41,11 @@ describe("auth and inquiry schemas", () => {
     );
   });
 
-  it("requires explicit consent before an inquiry shares contact details", () => {
-    const base = { listingId: "7f1e7a52-8a1d-4b87-9a43-2f4a1c0f3c11", message: "Please call me about pricing." };
-    expect(createInquirySchema.safeParse(base).success).toBe(false);
-    expect(createInquirySchema.safeParse({ ...base, consentToShare: true }).success).toBe(true);
+  it("accepts a price request without sharing contact details", () => {
+    const base = { listingId: "7f1e7a52-8a1d-4b87-9a43-2f4a1c0f3c11", message: "How much for a roof repair?" };
+    expect(createInquirySchema.safeParse(base).success).toBe(true);
+    expect(createInquirySchema.safeParse({ ...base, timeline: "THIS_WEEK", budget: "$5,000" }).success).toBe(true);
+    expect(createInquirySchema.safeParse({ ...base, timeline: "SOMEDAY" }).success).toBe(false);
   });
 });
 

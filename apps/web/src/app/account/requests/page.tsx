@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryMessageForm, InquiryThread } from "@/components/inquiry-thread";
+import { latestQuote } from "@/lib/quotes";
 import { redirect } from "next/navigation";
-import type { ApplicationDto, InquiryDto, RegistrationDto } from "@desiconnect/contracts";
+import { formatPrice, type ApplicationDto, type InquiryDto, type PriceUnit, type RegistrationDto } from "@desiconnect/contracts";
 import { cancelRegistration, closeInquiry, withdrawApplication } from "@/app/actions/engagement";
 import { AccountNav } from "@/components/account-nav";
 import { DateBlock } from "@/components/listing";
@@ -26,6 +27,12 @@ export default async function RequestsPage() {
   ]);
   const upcoming = registrations.filter((r) => r.status !== "CANCELLED");
 
+  // Each business's latest price, cheapest first (prices quoted per hour etc. are listed as they were sent).
+  const quotes = inquiries
+    .map((inquiry) => ({ inquiry, quote: latestQuote(inquiry) }))
+    .filter((q): q is { inquiry: InquiryDto; quote: NonNullable<ReturnType<typeof latestQuote>> } => !!q.quote)
+    .sort((a, b) => a.quote.amountCents! - b.quote.amountCents!);
+
   return (
     <div className="container-page py-10">
       <PageHeader title="My requests" description="Everything you've sent: service requests, job applications and event RSVPs." />
@@ -33,10 +40,30 @@ export default async function RequestsPage() {
 
       <section className="mt-8" aria-labelledby="inq-h">
         <h2 id="inq-h" className="text-xl font-bold">Service requests <span className="text-base font-normal text-ink-2">({inquiries.length})</span></h2>
+        <p className="mt-1 text-sm text-ink-2">Your email and phone stay private. Businesses reply and send prices here, and we email you when they do.</p>
+        {quotes.length ? (
+          <div className="mt-4 overflow-x-auto rounded-2xl border border-line bg-surface">
+            <table className="w-full text-left text-sm">
+              <caption className="px-5 pt-4 text-left font-semibold">Prices you've received ({quotes.length}), lowest first</caption>
+              <thead className="text-ink-2">
+                <tr><th scope="col" className="px-5 py-2 font-medium">Business</th><th scope="col" className="px-5 py-2 font-medium">Price</th><th scope="col" className="px-5 py-2 font-medium">Received</th></tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {quotes.map(({ inquiry, quote }) => (
+                  <tr key={inquiry.id}>
+                    <td className="px-5 py-2.5"><a href={`#req-${inquiry.id}`} className="font-semibold hover:underline">{inquiry.listing.title}</a></td>
+                    <td className="px-5 py-2.5 font-display text-base font-bold text-peacock-2">{formatPrice(quote.amountCents!, quote.priceUnit as PriceUnit)}</td>
+                    <td className="px-5 py-2.5 text-ink-2">{relativeTime(quote.createdAt)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
         {inquiries.length ? (
           <ul className="mt-3 space-y-3">
             {inquiries.map((i) => (
-              <li key={i.id} className="rounded-2xl border border-line bg-surface p-5">
+              <li key={i.id} id={`req-${i.id}`} className="scroll-mt-24 rounded-2xl border border-line bg-surface p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Link href={`/listings/${i.listing.slug}`} className="font-semibold hover:underline">{i.listing.title}</Link>
                   <Badge tone={statusTone(i.status)}>{i.status === "VIEWED" ? "Seen by provider" : enumText(i.status)}</Badge>

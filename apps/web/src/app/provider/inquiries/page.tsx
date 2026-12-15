@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { InquiryMessageForm, InquiryThread } from "@/components/inquiry-thread";
 import { redirect } from "next/navigation";
-import type { InquiryDto } from "@desiconnect/contracts";
-import { InquiryStatusForm, RespondForm } from "@/components/provider-forms";
+import { REQUEST_TIMELINE_LABEL, type InquiryDto, type RequestTimeline } from "@desiconnect/contracts";
+import { InquiryStatusForm } from "@/components/provider-forms";
 import { Badge, EmptyState, PageHeader } from "@/components/ui";
 import { api } from "@/lib/api";
 import { enumText, relativeTime } from "@/lib/format";
@@ -21,7 +21,7 @@ export default async function ProviderInquiriesPage() {
   return (
     <div className="container-page py-10">
       <Link href="/provider" className="text-sm text-ink-2 hover:underline">Provider dashboard</Link>
-      <PageHeader title="Requests" description="Customers who contacted you. Reply here and they'll be notified; you can also reach them directly." />
+      <PageHeader title="Requests" description="Customers asking for a price or a callback. Reply and send your price here: we pass it on by email. Contact details stay private on both sides." />
       {inquiries.length === 0 ? (
         <div className="mt-8"><EmptyState title="No requests yet">When customers contact you from a listing, their requests appear here.</EmptyState></div>
       ) : null}
@@ -39,21 +39,18 @@ export default async function ProviderInquiriesPage() {
                     </div>
                     <p className="mt-2 font-semibold">{i.requester?.name ?? "Customer"}</p>
                     <p className="text-sm text-ink-2">
-                      <a href={`mailto:${i.requester?.email}`} className="underline">{i.requester?.email}</a>
-                      {i.phone ? <>, <a href={`tel:${i.phone}`} className="underline">{i.phone}</a></> : null}. Prefers {i.preferredContact.toLowerCase()}. {relativeTime(i.createdAt)}.
+                      {relativeTime(i.createdAt)}
+                      {i.timeline ? <> · Needs it: {REQUEST_TIMELINE_LABEL[i.timeline as RequestTimeline] ?? i.timeline}</> : null}
+                      {i.budget ? <> · Budget: {i.budget}</> : null}
                     </p>
                     <p className="mt-2 whitespace-pre-line">{i.message}</p>
                     <InquiryThread inquiry={i} viewer="provider" />
                   </div>
-                  {i.providerResponse || i.messages.length ? (
-                    <div>
-                      <p className="text-sm font-semibold">Reply to the customer</p>
-                      <InquiryMessageForm inquiryId={i.id} placeholder="Write a reply… They'll get an email." />
-                      <InquiryStatusForm inquiryId={i.id} currentStatus={i.status} />
-                    </div>
-                  ) : (
-                    <RespondForm inquiryId={i.id} currentStatus={i.status} existing={i.providerResponse} />
-                  )}
+                  <div>
+                    <p className="text-sm font-semibold">Reply and send your price</p>
+                    <InquiryMessageForm inquiryId={i.id} allowPrice placeholder="What's included, when you can do it… They'll get an email." />
+                    <InquiryStatusForm inquiryId={i.id} currentStatus={i.status} />
+                  </div>
                 </li>
               ))}
             </ul>

@@ -1,3 +1,4 @@
+import { maskContactInfo, maskedName } from "@desiconnect/contracts";
 import { Injectable } from "@nestjs/common";
 import type { Prisma } from "@desiconnect/database";
 import { timeZoneForState, type AppointmentDto, type BookingSettingsDto, type BookingSettingsInput, type CreateAppointmentInput, type SlotsDto, type Weekday } from "@desiconnect/contracts";
@@ -12,7 +13,7 @@ type Hours = Partial<Record<Weekday, { open: string; close: string } | null>>;
 const include = {
   listing: { select: { id: true, slug: true, title: true, location: { select: { state: true } } } },
   provider: { select: { id: true, businessName: true, ownerId: true } },
-  requester: { select: { name: true, email: true } },
+  requester: { select: { name: true } },
 } satisfies Prisma.AppointmentInclude;
 
 /** Earliest bookable time: 2 hours from now, so the business has notice. */
@@ -90,7 +91,7 @@ export class BookingService {
         listingId: listing.id,
         startsAt,
         endsAt: new Date(startsAt.getTime() + provider.slotMinutes * 60_000),
-        notes: input.notes ?? null,
+        notes: input.notes ? maskContactInfo(input.notes) : null,
         phone: input.phone ?? null,
       },
       include,
@@ -99,7 +100,7 @@ export class BookingService {
       userId: provider.ownerId,
       eventType: "appointment.requested",
       title: `New booking request: ${fmtWhen(startsAt, tz)}`,
-      body: `${user.email} asked to book “${listing.title}” on ${fmtWhen(startsAt, tz)}.${input.notes ? ` Note: ${input.notes.slice(0, 150)}` : ""} Confirm or decline it in your dashboard.`,
+      body: `${maskedName(user.name)} asked to book “${listing.title}” on ${fmtWhen(startsAt, tz)}.${input.notes ? ` Note: ${maskContactInfo(input.notes).slice(0, 150)}` : ""} Confirm or decline it in your dashboard.`,
       payload: { appointmentId: appt.id },
     });
     return this.toDto(appt, false);
@@ -172,7 +173,7 @@ export class BookingService {
       listing: r.listing ? { id: r.listing.id, slug: r.listing.slug, title: r.listing.title } : null,
       provider: { id: r.provider.id, businessName: r.provider.businessName },
       timeZone: timeZoneForState(r.listing?.location.state),
-      requester: forBusiness ? { name: r.requester.name, email: r.requester.email } : undefined,
+      requester: forBusiness ? { name: maskedName(r.requester.name) } : undefined,
       createdAt: r.createdAt.toISOString(),
     };
   }

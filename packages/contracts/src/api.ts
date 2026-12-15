@@ -172,8 +172,11 @@ export interface ReviewDto {
 
 export interface ListingDetailDto extends ListingSummaryDto {
   description: string;
+  /** Hidden (null) for visitors when the business takes requests through 1StopDesi; see contactHidden. */
   contactEmail: string | null;
   contactPhone: string | null;
+  /** True when the business's email and phone are hidden and customers message or ask for a price here instead. */
+  contactHidden: boolean;
   website: string | null;
   status: ListingStatus;
   regulated: boolean;
@@ -191,8 +194,9 @@ export interface ProviderDto {
   id: string;
   businessName: string;
   description: string;
-  email: string;
-  phone: string;
+  /** Null on public profiles: customers contact the business through 1StopDesi. */
+  email: string | null;
+  phone: string | null;
   website: string | null;
   verification: VerificationStatus;
   languages: string[];
@@ -262,10 +266,13 @@ export interface InquiryDto {
   respondedAt: string | null;
   createdAt: string;
   listing: { id: string; slug: string; title: string; categorySlug: string };
-  /** Present for the listing owner only. */
-  requester?: { name: string | null; email: string };
-  /** Follow-up messages after the first one, oldest first. */
-  messages: { id: string; fromProvider: boolean; body: string; createdAt: string }[];
+  /** Present for the listing owner only: a first name and last initial. Email and phone stay private. */
+  requester?: { name: string };
+  /** When the customer needs it, and their budget, if they said. */
+  timeline: string | null;
+  budget: string | null;
+  /** Follow-up messages after the first one, oldest first. A message with amountCents is a price quote. */
+  messages: { id: string; fromProvider: boolean; body: string; createdAt: string; amountCents: number | null; priceUnit: string | null }[];
 }
 
 export interface ApplicationDto {
@@ -409,7 +416,8 @@ export interface AppointmentDto {
   /** The business's local time zone, for showing the time (e.g. America/New_York). */
   timeZone: string;
   /** Present for the business only. */
-  requester?: { name: string | null; email: string };
+  /** For the business only: a first name and last initial. Email and phone stay private. */
+  requester?: { name: string };
   createdAt: string;
 }
 

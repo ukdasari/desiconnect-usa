@@ -112,7 +112,8 @@ export class ProvidersService {
       orderBy: { publishedAt: "desc" },
     });
     // Never expose rejected credentials publicly.
-    return { ...provider, credentials: provider.credentials.filter((c) => c.reviewStatus !== "REJECTED"), listings: listings.map((l) => toListingSummary(l)) };
+    // Masked: customers reach the business through requests on its listings, never by its email or phone.
+    return { ...provider, email: null, phone: null, credentials: provider.credentials.filter((c) => c.reviewStatus !== "REJECTED"), listings: listings.map((l) => toListingSummary(l)) };
   }
 
   async submitCredential(user: AuthUser, input: z.infer<typeof credentialSubmissionSchema>) {

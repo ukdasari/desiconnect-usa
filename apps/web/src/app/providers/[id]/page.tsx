@@ -50,8 +50,10 @@ export default async function ProviderPage({ params }: { params: Promise<{ id: s
             <ul className="space-y-2.5">
               {p.location ? <li className="flex gap-2"><MapPin className="size-4 shrink-0" aria-hidden />{p.location.city}, {p.location.state}{p.serviceRadiusMiles ? `, serves within ${p.serviceRadiusMiles} miles` : ""}</li> : null}
               <li className="flex gap-2"><Languages className="size-4 shrink-0" aria-hidden />{p.languages.join(", ")}</li>
-              <li className="flex gap-2"><Phone className="size-4 shrink-0" aria-hidden /><a href={`tel:${p.phone}`} className="hover:underline">{p.phone}</a></li>
-              <li className="flex gap-2"><Mail className="size-4 shrink-0" aria-hidden /><a href={`mailto:${p.email}`} className="break-all hover:underline">{p.email}</a></li>
+              {p.phone ? <li className="flex gap-2"><Phone className="size-4 shrink-0" aria-hidden /><a href={`tel:${p.phone}`} className="hover:underline">{p.phone}</a></li> : null}
+              {p.email ? <li className="flex gap-2"><Mail className="size-4 shrink-0" aria-hidden /><a href={`mailto:${p.email}`} className="break-all hover:underline">{p.email}</a></li> : (
+                <li className="flex gap-2 text-ink-2"><Mail className="size-4 shrink-0" aria-hidden />Open one of their listings to message them or ask for a price. Your details stay private.</li>
+              )}
               {p.website ? <li className="flex gap-2"><Globe className="size-4 shrink-0" aria-hidden /><a href={p.website} target="_blank" rel="noopener noreferrer nofollow" className="break-all hover:underline">{p.website.replace(/^https?:\/\//, "")}</a></li> : null}
             </ul>
           </div>

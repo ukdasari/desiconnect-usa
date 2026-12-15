@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { InquiryMessageForm, InquiryThread } from "@/components/inquiry-thread";
 import { notFound, redirect } from "next/navigation";
 import { APPLICATION_STATUSES, type ApplicationDto, type InquiryDto, type ListingDetailDto, type PricesDto } from "@desiconnect/contracts";
 import { FeatureForm } from "@/components/payments-ui";
 import { listingAction, setApplicationStatus } from "@/app/actions/provider";
-import { RespondForm } from "@/components/provider-forms";
 import { Alert, Badge, ButtonLink, EmptyState, PageHeader } from "@/components/ui";
 import { api, apiOrNull } from "@/lib/api";
 import { enumText, relativeTime } from "@/lib/format";
@@ -116,10 +116,14 @@ export default async function ManageListingPage({ params, searchParams }: { para
               <li key={i.id} className="grid grid-cols-1 gap-4 rounded-2xl border border-line bg-surface p-5 md:grid-cols-2">
                 <div>
                   <p className="font-semibold">{i.requester?.name ?? "Customer"}</p>
-                  <p className="text-sm text-ink-2">{i.requester?.email}{i.phone ? `, ${i.phone}` : ""}. Prefers {i.preferredContact.toLowerCase()}. {relativeTime(i.createdAt)}.</p>
+                  <p className="text-sm text-ink-2">{relativeTime(i.createdAt)}{i.budget ? ` · Budget: ${i.budget}` : ""}</p>
                   <p className="mt-2 whitespace-pre-line">{i.message}</p>
+                  <InquiryThread inquiry={i} viewer="provider" />
                 </div>
-                <RespondForm inquiryId={i.id} currentStatus={i.status} existing={i.providerResponse} />
+                <div>
+                  <p className="text-sm font-semibold">Reply and send your price</p>
+                  <InquiryMessageForm inquiryId={i.id} allowPrice placeholder="What's included, when you can do it… They'll get an email." />
+                </div>
               </li>
             ))}
           </ul>

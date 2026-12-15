@@ -1,5 +1,6 @@
 import { MARKETS } from "./geo";
 import { z } from "zod";
+import { PRICE_UNITS, REQUEST_TIMELINES } from "./privacy";
 import {
   CONTACT_METHODS,
   CREDENTIAL_TYPES,
@@ -259,10 +260,13 @@ export type UpdateListingInput = z.input<typeof updateListingSchema>;
 export const createInquirySchema = z.object({
   listingId: uuidSchema,
   message: trimmed(10, 2000),
+  /** No longer shared with the business: replies go through 1StopDesi. Kept for older app versions. */
   phone: optionalPhone,
   preferredContact: z.enum(CONTACT_METHODS).default("EMAIL"),
-  /** The user must explicitly agree to share their contact details with the provider. */
-  consentToShare: z.literal(true, { message: "You must agree to share your contact details" }),
+  /** Older app versions send this; contact details are no longer shared, so it is not required. */
+  consentToShare: z.coerce.boolean().optional(),
+  timeline: z.enum(REQUEST_TIMELINES).optional(),
+  budget: optionalText(100),
 });
 export type CreateInquiryInput = z.input<typeof createInquirySchema>;
 
@@ -426,6 +430,9 @@ export type TrackListingInput = z.infer<typeof trackListingSchema>;
 
 export const inquiryMessageSchema = z.object({
   body: z.string().trim().min(2, "Write a message").max(2000),
+  /** A price quote from the business, in dollars (e.g. 450 or 89.99). */
+  amount: z.preprocess((v) => (v === "" || v === null ? undefined : v), z.coerce.number().positive("Enter a price above $0").max(1_000_000).optional()),
+  priceUnit: z.preprocess((v) => (v === "" ? undefined : v), z.enum(PRICE_UNITS).optional()),
 });
 export type InquiryMessageInput = z.infer<typeof inquiryMessageSchema>;
 

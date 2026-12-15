@@ -20,16 +20,15 @@ export async function sendInquiry(_prev: ActionState, fd: FormData): Promise<Act
       body: {
         listingId: str(fd, "listingId"),
         message: str(fd, "message") ?? "",
-        phone: str(fd, "phone") ?? "",
-        preferredContact: str(fd, "preferredContact") ?? "EMAIL",
-        consentToShare: fd.get("consentToShare") === "on",
+        timeline: str(fd, "timeline") ?? undefined,
+        budget: str(fd, "budget") ?? "",
       },
     });
   } catch (err) {
     return fromError(err, formValues(fd));
   }
   revalidatePath("/account/requests");
-  return { ok: true, message: "Request sent. The provider will contact you using the method you chose. You can track it under My requests." };
+  return { ok: true, message: "Sent. Your email and phone stay private: the business replies here, and we email you when they send a price or a message. See it under My requests." };
 }
 
 export async function toggleFavorite(fd: FormData) {
@@ -172,7 +171,10 @@ export async function withdrawClaim(fd: FormData) {
 
 export async function sendInquiryMessage(_prev: ActionState, fd: FormData): Promise<ActionState> {
   try {
-    await api(`/inquiries/${str(fd, "inquiryId")}/messages`, { method: "POST", body: { body: str(fd, "body") ?? "" } });
+    await api(`/inquiries/${str(fd, "inquiryId")}/messages`, {
+      method: "POST",
+      body: { body: str(fd, "body") ?? "", amount: str(fd, "amount") ?? undefined, priceUnit: str(fd, "priceUnit") ?? undefined },
+    });
   } catch (err) {
     return fromError(err, formValues(fd));
   }

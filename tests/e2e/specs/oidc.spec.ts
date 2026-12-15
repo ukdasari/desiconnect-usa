@@ -40,9 +40,8 @@ test("a signed-in OIDC user can act (send a request)", async ({ page }) => {
   await expect(page).toHaveURL(/\/c\/food/);
   await page.getByRole("region", { name: "Results" }).getByRole("article").first().getByRole("link").first().click();
   await page.getByLabel("What do you need?").fill("Do you cater for 150 guests in Plano next month?");
-  await page.getByLabel(/Share my name, email/).check();
-  await page.getByRole("button", { name: "Send request" }).click();
-  await expect(page.getByText(/Request sent/)).toBeVisible();
+  await page.getByRole("button", { name: "Ask for a price" }).click();
+  await expect(page.getByText(/Your email and phone stay private/).first()).toBeVisible();
 });
 
 test("refreshes an expiring access token without signing the user out", async ({ page }) => {

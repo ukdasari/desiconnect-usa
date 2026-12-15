@@ -5,3 +5,4 @@ export * from "./geo";
 export * from "./schemas";
 export * from "./api";
 export * from "./alerts";
+export * from "./privacy";

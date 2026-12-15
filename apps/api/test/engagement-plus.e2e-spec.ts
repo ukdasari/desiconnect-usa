@@ -86,7 +86,7 @@ describe("online booking", () => {
     await ctx.http.post(`${V}/appointments`).set(auth(provider.token)).send({ listingId: listing.id, startsAt: day.slots[1] }).expect(400);
 
     const list = await ctx.http.get(`${V}/provider/appointments`).set(auth(provider.token)).expect(200);
-    expect(list.body.data.find((a: { id: string }) => a.id === booked.body.data.id).requester.email).toBe(u.email);
+    expect(list.body.data.find((a: { id: string }) => a.id === booked.body.data.id).requester.email).toBeUndefined();
     await ctx.http.patch(`${V}/appointments/${booked.body.data.id}`).set(auth(u.token)).send({ status: "CONFIRMED" }).expect(403);
     sent = [];
     await ctx.http.patch(`${V}/appointments/${booked.body.data.id}`).set(auth(provider.token)).send({ status: "CONFIRMED" }).expect(200);

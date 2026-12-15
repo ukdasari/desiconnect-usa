@@ -1,10 +1,11 @@
 "use client";
 
+
 import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { Loader2 } from "lucide-react";
-import { REPORT_REASONS } from "@desiconnect/contracts";
+import { REPORT_REASONS, REQUEST_TIMELINE_LABEL, REQUEST_TIMELINES } from "@desiconnect/contracts";
 import { applyToJob, claimListing, registerForEvent, reportListing, sendInquiry, submitReview } from "@/app/actions/engagement";
 import { initialState, type ActionState } from "@/lib/action-state-client";
 import { enumText } from "@/lib/format";
@@ -37,9 +38,9 @@ function SignInPrompt({ back, verb }: { back: string; verb: string }) {
   );
 }
 
-export function InquiryForm({ listingId, back, signedIn, ctaLabel, placeholder }: { listingId: string; back: string; signedIn: boolean; ctaLabel: string; placeholder: string }) {
+export function InquiryForm({ listingId, back, signedIn, ctaLabel, placeholder, askTimeline = false }: { listingId: string; back: string; signedIn: boolean; ctaLabel: string; placeholder: string; askTimeline?: boolean }) {
   const [state, action] = useActionState(sendInquiry, initialState);
-  if (!signedIn) return <SignInPrompt back={back} verb="send a request" />;
+  if (!signedIn) return <SignInPrompt back={back} verb="ask for a price" />;
   if (state.ok) return <FormMessage state={state} />;
   return (
     <form action={action} className="space-y-4" noValidate>
@@ -49,24 +50,19 @@ export function InquiryForm({ listingId, back, signedIn, ctaLabel, placeholder }
       <Field label="What do you need?" htmlFor="inq-message" error={err(state, "message")} required>
         <Textarea id="inq-message" name="message" required minLength={10} maxLength={2000} placeholder={placeholder} defaultValue={state.values?.message} aria-invalid={invalid(state, "message")} aria-describedby="inq-message-error" />
       </Field>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Best way to reach you" htmlFor="inq-contact">
-          <Select id="inq-contact" name="preferredContact" defaultValue={state.values?.preferredContact ?? "EMAIL"}>
-            <option value="EMAIL">Email</option>
-            <option value="PHONE">Phone</option>
-            <option value="EITHER">Either</option>
-          </Select>
-        </Field>
-        <Field label="Phone (optional)" htmlFor="inq-phone" error={err(state, "phone")}>
-          <Input id="inq-phone" name="phone" type="tel" autoComplete="tel" defaultValue={state.values?.phone} aria-invalid={invalid(state, "phone")} />
-        </Field>
-      </div>
-      <Checkbox
-        name="consentToShare"
-        required
-        label={<>Share my name, email{state.values?.phone ? " and phone" : " and phone (if given)"} with this provider so they can reply. <span className="text-kumkum">*</span></>}
-      />
-      {err(state, "consentToShare") ? <p className="text-sm font-medium text-kumkum">{err(state, "consentToShare")?.join(" ")}</p> : null}
+      {askTimeline ? (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Field label="When do you need it?" htmlFor="inq-timeline">
+            <Select id="inq-timeline" name="timeline" defaultValue={state.values?.timeline ?? "FLEXIBLE"}>
+              {REQUEST_TIMELINES.map((t) => <option key={t} value={t}>{REQUEST_TIMELINE_LABEL[t]}</option>)}
+            </Select>
+          </Field>
+          <Field label="Budget (optional)" htmlFor="inq-budget" error={err(state, "budget")}>
+            <Input id="inq-budget" name="budget" maxLength={100} placeholder="e.g. $500" defaultValue={state.values?.budget} />
+          </Field>
+        </div>
+      ) : null}
+      <p className="text-xs text-ink-2">Phone numbers and emails typed in messages are hidden automatically.</p>
       <SubmitButton pendingText="Sending…" className="w-full">{ctaLabel}</SubmitButton>
     </form>
   );

@@ -91,18 +91,20 @@ test.describe("accounts and actions", () => {
     await expect(page.getByRole("heading", { name: "My requests" })).toBeVisible();
   });
 
-  test("a new user requests a service with consent and tracks it", async ({ page }) => {
+  test("a new user asks for a price privately and tracks it", async ({ page }) => {
     await registerNewUser(page, "Priya Test");
     await page.goto("/search?category=catering&anywhere=1");
     await openFirstResult(page);
-    await page.getByRole("button", { name: "Send request" }).click(); // blocked: consent + message missing
+    // The business's email and phone are hidden; contact goes through 1StopDesi.
+    await expect(page.getByText(/your email and phone are never shared/)).toBeVisible();
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(0);
+    await page.getByRole("button", { name: "Ask for a price" }).click(); // blocked: message missing
     await expect(page.getByText("Use at least 10 characters")).toBeVisible(); // plain-English message, not Zod's
     await page.getByLabel("What do you need?").fill("Catering for 200 guests on Saturday, vegetarian menu please.");
-    await page.getByRole("button", { name: "Send request" }).click();
-    await expect(page.getByText(/You must agree to share|Check the highlighted fields/).first()).toBeVisible();
-    await page.getByLabel(/Share my name, email/).check();
-    await page.getByRole("button", { name: "Send request" }).click();
-    await expect(page.getByText(/Request sent/)).toBeVisible();
+    await page.getByLabel("When do you need it?").selectOption("THIS_MONTH");
+    await page.getByLabel("Budget (optional)").fill("$3,000");
+    await page.getByRole("button", { name: "Ask for a price" }).click();
+    await expect(page.getByText(/Your email and phone stay private/).first()).toBeVisible();
 
     await page.goto("/account/requests");
     await expect(page.getByText("Catering for 200 guests on Saturday")).toBeVisible();
@@ -447,22 +449,28 @@ test.describe("conversations and bookings", () => {
     await registerNewUser(page, "Chat Customer");
     await page.goto("/search?q=furnace&anywhere=1");
     await openFirstResult(page);
-    const stamp = String(Date.now());
-    await page.getByLabel("What do you need?").fill(`Furnace making noise, can you check it? ${stamp}`);
-    await page.getByLabel(/Share my name, email/).check();
-    await page.getByRole("button", { name: "Send request" }).click();
-    await expect(page.getByText(/Request sent/)).toBeVisible();
+    // Letters, not a long number: 10+ digit numbers in messages are hidden as possible phone numbers.
+    const stamp = `ref${Date.now().toString(36)}`;
+    await page.getByLabel("What do you need?").fill(`Furnace making noise, can you check it? Call 214-555-0100. ${stamp}`);
+    await page.getByRole("button", { name: "Ask for a price" }).click();
+    await expect(page.getByText(/Your email and phone stay private/).first()).toBeVisible();
 
     const biz = await browser.newPage();
     await signIn(biz, "provider@1stopdesi.example", undefined, "/provider/inquiries");
     const card = biz.getByRole("listitem").filter({ hasText: stamp });
-    await card.getByLabel("Reply to the customer").fill("Yes, we can come Thursday at 10am.");
-    await card.getByRole("button", { name: "Save" }).click();
-    await expect(biz.getByRole("listitem").filter({ hasText: stamp }).getByText("Yes, we can come Thursday at 10am.")).toBeVisible();
+    // The business sees a first name and initial, never the customer's email or the phone typed in the message.
+    await expect(card.getByText("Chat C.")).toBeVisible();
+    await expect(card.getByText("214-555-0100")).toHaveCount(0);
+    await expect(card.locator('a[href^="mailto:"]')).toHaveCount(0);
+    await card.getByLabel("Write a message").fill("Yes, we can come Thursday at 10am. Inspection and tune-up.");
+    await card.getByLabel("Price in $ (optional)").fill("180");
+    await card.getByRole("button", { name: "Send", exact: true }).click();
+    await expect(biz.getByRole("listitem").filter({ hasText: stamp }).getByText("Price: $180 total")).toBeVisible();
 
     await page.goto("/account/requests");
+    await expect(page.getByRole("table").getByText("$180 total")).toBeVisible();
     const mine = page.getByRole("listitem").filter({ hasText: stamp });
-    await expect(mine.getByText("Yes, we can come Thursday at 10am.")).toBeVisible();
+    await expect(mine.getByText("Yes, we can come Thursday at 10am. Inspection and tune-up.")).toBeVisible();
     await mine.getByLabel("Write a message").fill("Thursday 10am is perfect, thank you!");
     await mine.getByRole("button", { name: "Send message" }).click();
     await expect(page.getByRole("listitem").filter({ hasText: stamp }).getByText("Thursday 10am is perfect, thank you!")).toBeVisible();
@@ -488,7 +496,7 @@ test.describe("conversations and bookings", () => {
     await expect(page.getByRole("heading", { name: "Book a time" })).toBeVisible();
     await page.getByRole("tab").nth(1).click();
     await page.getByRole("button", { name: /^\d{1,2}:\d{2} (AM|PM)$/ }).first().click();
-    const note = `Gas furnace, two floors ${Date.now()}`;
+    const note = `Gas furnace, two floors ref${Date.now().toString(36)}`;
     await page.getByLabel(/Anything they should know/).fill(note);
     await page.getByRole("button", { name: /^Request \d/ }).click();
     await expect(page.getByText(/Booking requested/)).toBeVisible();

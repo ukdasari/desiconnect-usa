@@ -1,6 +1,7 @@
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { RefreshControl, ScrollView, Text, View } from "react-native";
+import { formatPrice, type PriceUnit } from "@desiconnect/contracts";
 import type { ApplicationDto, InquiryDto, RegistrationDto } from "@desiconnect/contracts";
 import { DateBlock } from "@/components/listing-card";
 import { Badge, Body, Button, Card, Chip, EmptyState, ErrorState, Loading } from "@/components/ui";
@@ -59,6 +60,13 @@ function Inquiries() {
               <Body size={15}>{i.providerResponse}</Body>
             </View>
           ) : null}
+          {i.messages.map((m) => (
+            <View key={m.id} style={{ backgroundColor: m.fromProvider ? c.successSoft : c.surface2, borderRadius: 12, padding: 12, gap: 4, alignSelf: m.fromProvider ? "flex-start" : "flex-end", maxWidth: "90%" }}>
+              <Text style={{ color: c.text, fontWeight: "700" }}>{m.fromProvider ? "Business" : "You"} · {relativeTime(m.createdAt)}</Text>
+              {m.amountCents !== null ? <Text style={{ color: c.text, fontWeight: "800", fontSize: 20 }}>Price: {formatPrice(m.amountCents, m.priceUnit as PriceUnit)}</Text> : null}
+              <Body size={15}>{m.body}</Body>
+            </View>
+          ))}
           {i.status !== "CLOSED" ? <Button title="Close request" variant="ghost" onPress={async () => { await api(`/inquiries/${i.id}`, { method: "PATCH", body: { status: "CLOSED" } }); reload(); }} /> : null}
         </Card>
       )}

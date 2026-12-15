@@ -54,7 +54,7 @@ export class InquiriesController {
   @ApiOperation({ summary: "Send a follow-up message on a request (customer or business)" })
   @ApiZodBody(inquiryMessageSchema)
   message(@CurrentUser() user: AuthUser, @Param("id", ParseUUIDPipe) id: string, @ZodBody(inquiryMessageSchema) body: z.infer<typeof inquiryMessageSchema>) {
-    return this.engagement.addInquiryMessage(user, id, body.body);
+    return this.engagement.addInquiryMessage(user, id, body.body, { amount: body.amount, priceUnit: body.priceUnit });
   }
 
   @Get("provider/inquiries")
