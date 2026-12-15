@@ -1,87 +1,37 @@
 [
   {
-    "title": "REVOLUTION: Bollywood New Year's Eve Party 2027",
+    "title": "Tamasha's Bollywood Xmas at Palomino Ranch",
     "organizer": "Event organizer on Sulekha Events",
     "sub": "concerts",
-    "city": "Plano",
+    "city": "Dallas",
     "state": "TX",
-    "venue": "Bottle Rocket – The Shops at Legacy",
-    "startAt": "2026-12-31T21:00:00-06:00",
+    "venue": "Palomino Ranch",
+    "startAt": "2026-12-26T22:00:00-06:00",
     "isFree": false,
-    "priceText": "From $25",
+    "priceText": "From $19.99",
     "languages": [
       "Hindi",
       "English"
     ],
-    "about": "A Bollywood New Year's Eve party in Plano with DJ Raj and DJ Rzon.",
-    "source": "https://events.sulekha.com/dallas-tx"
+    "about": "A Bollywood dance night in Dallas over the Christmas weekend.",
+    "source": "https://events.sulekha.com/dallas-fortworth-area"
   },
   {
-    "title": "DFWMM Sankrant 2027",
-    "organizer": "Dallas Fort Worth Marathi Mandal (DFWMM)",
-    "sub": "festivals",
-    "city": "Dallas",
-    "state": "TX",
-    "venue": "Venue to be announced",
-    "startAt": "2027-01-16T08:00:00-06:00",
-    "isFree": false,
-    "priceText": "Tickets on DFWMM's site",
-    "languages": [
-      "Marathi"
-    ],
-    "about": "The Marathi community's Makar Sankranti celebration in Dallas–Fort Worth, hosted by DFWMM.",
-    "source": "https://dfwmm.org/event-list"
-  },
-  {
-    "title": "Imran Khan Live in Dallas",
+    "title": "The Grand New Year's Eve Gala 2027",
     "organizer": "Event organizer on Sulekha Events",
     "sub": "concerts",
-    "city": "Irving",
-    "state": "TX",
-    "venue": "Rayleigh Underground",
-    "startAt": "2027-01-23T21:00:00-06:00",
+    "city": "Piscataway",
+    "state": "NJ",
+    "venue": "Holiday Inn Piscataway",
+    "startAt": "2026-12-31T19:30:00-05:00",
     "isFree": false,
-    "priceText": "From $50",
+    "priceText": "From $55",
     "languages": [
-      "Punjabi",
-      "Hindi"
+      "Hindi",
+      "English"
     ],
-    "about": "The Punjabi singer Imran Khan performs live in Irving.",
-    "source": "https://events.sulekha.com/dallas-tx"
-  },
-  {
-    "title": "India Day 2027",
-    "organizer": "India Association of North Texas (IANT)",
-    "sub": "festivals",
-    "city": "Dallas",
-    "state": "TX",
-    "venue": "Venue to be announced",
-    "startAt": "2027-01-30T10:00:00-06:00",
-    "endAt": "2027-01-30T21:00:00-06:00",
-    "isFree": true,
-    "languages": [
-      "English",
-      "Hindi"
-    ],
-    "about": "IANT's India Day, a full day of community performances in North Texas. IANT is taking choreographer and performance registrations.",
-    "source": "https://iant.org/"
-  },
-  {
-    "title": "NATS 9th America Telugu Sambaralu",
-    "organizer": "North America Telugu Society (NATS)",
-    "sub": "festivals",
-    "city": "Dallas",
-    "state": "TX",
-    "venue": "Dallas Convention Center",
-    "startAt": "2027-05-28T10:00:00-05:00",
-    "endAt": "2027-05-30T22:00:00-05:00",
-    "isFree": false,
-    "priceText": "Registration with NATS",
-    "languages": [
-      "Telugu"
-    ],
-    "about": "A three-day national Telugu convention with cultural programs, concerts and community sessions, held in Dallas. Daily schedule to be announced by NATS.",
-    "source": "https://www.telugupeople.com/news/news.asp?newsId=109266"
+    "about": "A Desi New Year's Eve gala in Piscataway.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
   },
   {
     "title": "Midnight in Dubai – A Royal Bollywood Affair (New Year's Eve 2027)",
@@ -119,23 +69,221 @@
     "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
   },
   {
-    "title": "Jersey Bollywood NYE 2027 at Panash Nightclub",
+    "title": "Parlor Banquet's 2027 Grand Debut New Year's Eve Gala",
     "organizer": "Event organizer on Sulekha Events",
     "sub": "concerts",
-    "city": "New Brunswick",
+    "city": "Edison",
     "state": "NJ",
-    "venue": "Panash Nightclub",
-    "address": "13 Paterson Street",
-    "startAt": "2026-12-31T21:00:00-05:00",
-    "endAt": "2027-01-01T02:00:00-05:00",
+    "venue": "Parlor Banquet",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "endAt": "2027-01-01T03:00:00-05:00",
     "isFree": false,
-    "priceText": "From $34.99",
+    "priceText": "From $99",
     "languages": [
       "Hindi",
       "English"
     ],
-    "about": "A Bollywood New Year's Eve night in New Brunswick.",
-    "source": "https://events.sulekha.com/new-jersey-area"
+    "about": "A New Year's Eve gala marking the opening of Parlor Banquet in Edison.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "Celebrate New Year's Eve 2027 in New Jersey",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Akbar Restaurant",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "endAt": "2027-01-01T01:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $50",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A New Year's Eve dinner and party at Akbar Restaurant in Edison.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "New Year Eve 2027 Magic in Morocco Gala Dinner & Dance",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Moghul Ballroom (Mirage)",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "endAt": "2027-01-01T01:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $75",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A Moroccan-themed New Year's Eve dinner and dance at the Moghul Ballroom in Edison.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "NYE 2027 – NJ – South Indian Mass Beats",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "Woodbridge",
+    "state": "NJ",
+    "venue": "Lake Chateau Banquets",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "endAt": "2027-01-01T02:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $35",
+    "languages": [
+      "Telugu",
+      "Tamil",
+      "English"
+    ],
+    "about": "A South Indian-music New Year's Eve party in Woodbridge.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "NYE 2027 – Biggest Premium Bollywood New Year's Eve Gala in McKinney",
+    "organizer": "Nanzvision",
+    "sub": "concerts",
+    "city": "McKinney",
+    "state": "TX",
+    "venue": "Sheraton McKinney Hotel",
+    "startAt": "2026-12-31T20:00:00-06:00",
+    "endAt": "2027-01-01T01:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $50",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A five-hour Bollywood New Year's Eve party in McKinney with music, dancing, food and a midnight countdown.",
+    "source": "https://events.sulekha.com/nye-2027-biggest-premium-bollywood-new-year-s-eve-gala-in-mckinney_event-in_mckinney-tx_403193"
+  },
+  {
+    "title": "South Indian NYE Party 2027 – Tollywood and Kollywood",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "Somerset",
+    "state": "NJ",
+    "venue": "Clarion Hotel – Somerset",
+    "startAt": "2026-12-31T21:00:00-05:00",
+    "endAt": "2027-01-01T02:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $35",
+    "languages": [
+      "Telugu",
+      "Tamil",
+      "English"
+    ],
+    "about": "A New Year's Eve party in Somerset playing Telugu and Tamil film music.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "Bollywood NYE at Big Shots Woodbridge",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "Iselin",
+    "state": "NJ",
+    "venue": "Big Shots and Lounge",
+    "startAt": "2026-12-31T21:00:00-05:00",
+    "endAt": "2027-01-01T02:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $30",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A Bollywood New Year's Eve night at Big Shots in Iselin.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "REVOLUTION: Bollywood New Year's Eve Party 2027",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "Plano",
+    "state": "TX",
+    "venue": "Bottle Rocket – The Shops at Legacy",
+    "startAt": "2026-12-31T21:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $25",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A Bollywood New Year's Eve party in Plano with DJ Raj and DJ Rzon.",
+    "source": "https://events.sulekha.com/dallas-tx"
+  },
+  {
+    "title": "Lights Camera 2027 – A Lavish New Year's Eve Celebration",
+    "organizer": "Bindaas Services",
+    "sub": "concerts",
+    "city": "Irving",
+    "state": "TX",
+    "venue": "Wyndham DFW Airport Hotel",
+    "address": "4440 West Airport Freeway",
+    "startAt": "2026-12-31T21:30:00-06:00",
+    "endAt": "2027-01-01T03:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $69.99",
+    "languages": [
+      "Hindi",
+      "Punjabi",
+      "English"
+    ],
+    "about": "A New Year's Eve dance party near DFW Airport with Bollywood and Punjabi music and a dinner buffet.",
+    "source": "https://events.sulekha.com/lights-camera-2027-a-lavish-new-year-s-eve-celebration_event-in_irving-tx_403198"
+  },
+  {
+    "title": "The Desi Countdown 2027 With Nikhil Siddhartha",
+    "organizer": "Good Vibes Events",
+    "sub": "concerts",
+    "city": "Jersey City",
+    "state": "NJ",
+    "venue": "The Factory",
+    "address": "451 Communipaw Ave",
+    "startAt": "2026-12-31T23:00:00-05:00",
+    "isFree": false,
+    "priceText": "$35 – $400",
+    "languages": [
+      "Telugu",
+      "Hindi",
+      "English"
+    ],
+    "about": "A New Year's Eve party with Bollywood, Tollywood and Kollywood music, dance performances and special guest Nikhil Siddhartha.",
+    "source": "https://events.sulekha.com/the-desi-countdown-2027-with-nikhil-siddhartha_event-in_jersey-city-nj_403204"
+  },
+  {
+    "title": "Bhajan Clubbing Night 3.0",
+    "organizer": "Cultivate Talents Unlimited LLC",
+    "sub": "religious",
+    "city": "Somerset",
+    "state": "NJ",
+    "venue": "Ukrainian Cultural Center",
+    "startAt": "2027-01-09T19:00:00-05:00",
+    "endAt": "2027-01-09T22:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $35",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "An evening of devotional bhajans set to a lively, club-style music format.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "DFWMM Sankrant 2027",
+    "organizer": "Dallas Fort Worth Marathi Mandal (DFWMM)",
+    "sub": "festivals",
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Venue to be announced",
+    "startAt": "2027-01-16T08:00:00-06:00",
+    "isFree": false,
+    "priceText": "Tickets on DFWMM's site",
+    "languages": [
+      "Marathi"
+    ],
+    "about": "The Marathi community's Makar Sankranti celebration in Dallas–Fort Worth, hosted by DFWMM.",
+    "source": "https://dfwmm.org/event-list"
   },
   {
     "title": "Harvest Rhythms: A Sankranti Celebration",
@@ -155,6 +303,40 @@
     "source": "https://oazis.app/evenements/harvest-rhythms-a-sankranti-celebration"
   },
   {
+    "title": "Imran Khan Live in Dallas",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "Irving",
+    "state": "TX",
+    "venue": "Rayleigh Underground",
+    "startAt": "2027-01-23T21:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $50",
+    "languages": [
+      "Punjabi",
+      "Hindi"
+    ],
+    "about": "The Punjabi singer Imran Khan performs live in Irving.",
+    "source": "https://events.sulekha.com/dallas-tx"
+  },
+  {
+    "title": "India Day 2027",
+    "organizer": "India Association of North Texas (IANT)",
+    "sub": "festivals",
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Venue to be announced",
+    "startAt": "2027-01-30T10:00:00-06:00",
+    "endAt": "2027-01-30T21:00:00-06:00",
+    "isFree": true,
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "about": "IANT's India Day, a full day of community performances in North Texas. IANT is taking choreographer and performance registrations.",
+    "source": "https://iant.org/"
+  },
+  {
     "title": "USA's Got Latent",
     "organizer": "Event organizer on Sulekha Events",
     "sub": "concerts",
@@ -171,5 +353,58 @@
     ],
     "about": "A Desi talent and comedy show in Edison.",
     "source": "https://events.sulekha.com/elizabeth-nj"
+  },
+  {
+    "title": "Ishq Sufiyana – A Grand Bollywood Musical Extravaganza 2027",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "Fords",
+    "state": "NJ",
+    "venue": "Royal Albert's Palace",
+    "startAt": "2027-03-13T16:00:00-05:00",
+    "endAt": "2027-03-13T22:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $55",
+    "languages": [
+      "Hindi",
+      "Urdu"
+    ],
+    "about": "A Bollywood and Sufi music show at Royal Albert's Palace.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "RANG DE – Most Electrifying Holi Color Festival 2027",
+    "organizer": "Topshot Events",
+    "sub": "festivals",
+    "city": "Coppell",
+    "state": "TX",
+    "venue": "The Sound",
+    "address": "3111 Olympus Boulevard",
+    "startAt": "2027-03-20T11:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $10",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A Holi color festival with live DJs, dance performances, Indian street food and vendor stalls.",
+    "source": "https://events.sulekha.com/rang-de-most-electrifying-holi-color-festival-2027_event-in_coppell-tx_403240"
+  },
+  {
+    "title": "NATS 9th America Telugu Sambaralu",
+    "organizer": "North America Telugu Society (NATS)",
+    "sub": "festivals",
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Dallas Convention Center",
+    "startAt": "2027-05-28T10:00:00-05:00",
+    "endAt": "2027-05-30T22:00:00-05:00",
+    "isFree": false,
+    "priceText": "Registration with NATS",
+    "languages": [
+      "Telugu"
+    ],
+    "about": "A three-day national Telugu convention with cultural programs, concerts and community sessions, held in Dallas. Daily schedule to be announced by NATS.",
+    "source": "https://www.telugupeople.com/news/news.asp?newsId=109266"
   }
 ]
