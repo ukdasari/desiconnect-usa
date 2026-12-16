@@ -54,7 +54,7 @@ export async function api<T>(path: string, opts: Options = {}): Promise<ApiResul
   const method = opts.method ?? "GET";
   const cacheable = method === "GET" && !token && opts.revalidate !== undefined;
   // Let the API rate-limit each visitor separately (shared, cached public data doesn't need it).
-  const internalKey = process.env.INTERNAL_API_KEY;
+  const internalKey = process.env.INTERNAL_API_KEY?.trim();
   if (internalKey && !cacheable) {
     const ip = await visitorIp();
     if (ip) {

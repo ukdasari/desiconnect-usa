@@ -84,7 +84,7 @@ export const envSchema = z
       .string()
       .url()
       .default("https://raw.githubusercontent.com/ukdasari/desiconnect-usa/main/packages/database/prisma/seed/community-events.json"),
-    INTERNAL_API_KEY: z.string().optional().default("").refine((v) => v === "" || v.length >= 24, "INTERNAL_API_KEY must be at least 24 characters"),
+    INTERNAL_API_KEY: z.string().trim().optional().default("").refine((v) => v === "" || v.length >= 24, "INTERNAL_API_KEY must be at least 24 characters"),
     /** Disable rate limiting (automated tests only). */
     DISABLE_RATE_LIMIT: bool,
   })
