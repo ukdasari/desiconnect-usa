@@ -64,6 +64,9 @@ export async function SiteFooter() {
             <Link href={mh("/privacy")} className="hover:text-ink hover:underline">{t("footer.privacy")}</Link>
             <Link href={mh("/terms")} className="hover:text-ink hover:underline">{t("footer.terms")}</Link>
             <Link href="/data-deletion" className="hover:text-ink hover:underline">Delete your data</Link>
+            <Link href="/community-guidelines" className="hover:text-ink hover:underline">Community guidelines</Link>
+            <Link href="/business-removal" className="hover:text-ink hover:underline">Correct or remove a listing</Link>
+            <Link href="/dmca" className="hover:text-ink hover:underline">Copyright</Link>
           </span>
         </p>
       </div>

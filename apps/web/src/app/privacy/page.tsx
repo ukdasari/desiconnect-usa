@@ -32,7 +32,15 @@ export default function PrivacyPage() {
         <li>To send the notifications and alerts you choose (in the app, by email or by phone notification).</li>
         <li>To keep 1StopDesi safe: moderating listings and reviews, verifying businesses, and preventing abuse.</li>
       </ul>
-      <p>We don&apos;t sell your personal information, and we don&apos;t use it for third-party advertising.</p>
+      <p>
+        We don&apos;t sell your personal information, including sensitive information such as your precise location, and we don&apos;t use it for
+        third-party advertising or share it with data brokers.
+      </p>
+      <ul>
+        <li><strong>Location:</strong> if you allow it, we use your device&apos;s location only to show what&apos;s near you. We don&apos;t store a history of where you&apos;ve been.</li>
+        <li><strong>Text messages:</strong> we text you only if you turn on text alerts or ask for a code. Message and data rates may apply. Reply STOP to stop or HELP for help at any time.</li>
+        <li><strong>Desi AI:</strong> your questions are sent to an AI model provider to answer them and aren&apos;t used to train its models.</li>
+      </ul>
 
       <h2>When we share it</h2>
       <ul>
@@ -56,7 +64,17 @@ export default function PrivacyPage() {
       </p>
 
       <h2>Children</h2>
-      <p>1StopDesi is for adults. We don&apos;t knowingly collect information from children under 13.</p>
+      <p>
+        1StopDesi is for adults (18 and over). We don&apos;t knowingly collect information from children under 13, and we delete it if we learn we
+        have. Parents can contact us to have a child&apos;s information removed.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        Depending on where you live (for example Texas, New Jersey or California), you can ask to see, correct, download or delete your personal
+        information, and to opt out of any sale or targeted advertising (we do neither). Email us and we&apos;ll respond within 45 days. If we turn down a
+        request, you can appeal by replying to our answer.
+      </p>
 
       <h2>Changes and contact</h2>
       <p>

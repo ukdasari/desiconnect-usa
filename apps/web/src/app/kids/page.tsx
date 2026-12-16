@@ -18,19 +18,19 @@ const CONFIG: ProSectionConfig = {
   license: {
     default: {
       lead: "Keep kids safe.",
-      body: "Ask coaches, tutors and nannies about background checks. Child care centers must be licensed by the state, and you can find your state\u2019s child care search on",
+      body: "1StopDesi doesn\u2019t run background checks, so ask coaches, tutors and nannies about theirs. Child care centers must be licensed by the state, and you can find your state\u2019s child care search on",
       linkLabel: "ChildCare.gov",
       href: "https://childcare.gov/state-resources",
     },
     TX: {
       lead: "Keep kids safe.",
-      body: "Ask coaches, tutors and nannies about background checks. Daycares and after-school programs in Texas must be licensed, and you can check any of them on the",
+      body: "1StopDesi doesn\u2019t run background checks, so ask coaches, tutors and nannies about theirs. Daycares and after-school programs in Texas must be licensed, and you can check any of them on the",
       linkLabel: "Texas Health and Human Services website (child care search)",
       href: "https://www.hhs.texas.gov/",
     },
     NJ: {
       lead: "Keep kids safe.",
-      body: "Ask coaches, tutors and nannies about background checks. Child care centers in New Jersey must be licensed, and you can check any of them on the",
+      body: "1StopDesi doesn\u2019t run background checks, so ask coaches, tutors and nannies about theirs. Child care centers in New Jersey must be licensed, and you can check any of them on the",
       linkLabel: "Child Care New Jersey website (child care search)",
       href: "https://www.childcarenj.gov/Parents/Search",
     },

@@ -69,6 +69,8 @@ export const CONTACT_TOPICS = {
   general: "General question",
   listing: "Add or fix a business listing",
   partner: "Partnerships & advertising",
+  removal: "Remove or correct my business",
+  copyright: "Copyright (DMCA) notice",
   problem: "Report a problem",
   other: "Something else",
 } as const;

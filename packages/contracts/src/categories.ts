@@ -241,7 +241,7 @@ export const CATEGORIES: CategoryDefinition[] = [
       { slug: "travel-agents", name: "Travel Agents" },
       { slug: "airport-rides", name: "Airport Rides" },
       { slug: "movers", name: "Movers" },
-      { slug: "visa-services", name: "Visa & Passport Services" },
+      { slug: "visa-services", name: "Visa & Passport Paperwork" },
       { slug: "drivers-license", name: "Driver's License & DMV" },
       { slug: "courier-shipping", name: "Courier & Shipping to India" },
       { slug: "notary", name: "Notary" },

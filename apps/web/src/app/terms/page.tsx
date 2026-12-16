@@ -29,7 +29,11 @@ export default function TermsPage() {
       <ul>
         <li>You&apos;re responsible for listings, reviews, messages and files you post, and you must have the right to post them.</li>
         <li>No false, misleading, discriminatory, hateful, sexual, illegal or spam content, and no listings for businesses you don&apos;t run.</li>
-        <li>Housing and job listings must follow fair housing and equal employment laws.</li>
+        <li>
+          Housing and job listings must follow fair housing and equal employment laws: they can&apos;t limit who may apply by race, religion, national
+          origin, caste, sex, disability, family status, age, or citizenship or visa status. We block listings with wording like this.
+        </li>
+        <li>Reviews must describe your own real experience. Fake, paid-for or undisclosed insider reviews aren&apos;t allowed. See our <Link href="/community-guidelines">community guidelines</Link>.</li>
         <li>
           You let us display, store and moderate what you post so 1StopDesi can work. We may remove content or suspend accounts that break these
           terms.
@@ -40,6 +44,30 @@ export default function TermsPage() {
       <p>
         Businesses must hold the licenses their work requires and keep their listings accurate. Claims of directory listings are checked before
         approval. A business can lose its listings for misrepresenting itself.
+      </p>
+      <ul>
+        <li>Only licensed attorneys may list under Immigration and Lawyers. Their bar admission is checked before their listings go live.</li>
+        <li>Visa and passport services may help with paperwork but may not give immigration legal advice.</li>
+        <li>Businesses may not offer anything in exchange for reviews, or review themselves or competitors.</li>
+        <li>
+          Some listings were added from public information. A business can claim, correct or remove its listing at any time:{" "}
+          <Link href="/business-removal">correct or remove a listing</Link>.
+        </li>
+      </ul>
+
+      <h2>Safety</h2>
+      <p>
+        1StopDesi doesn&apos;t run background checks on nannies, tutors, coaches or other providers, and doesn&apos;t inspect daycares or programs. You&apos;re
+        responsible for checking references and licenses before you hire anyone.
+      </p>
+
+      <h2>Copyright</h2>
+      <p>Post only photos and text you have the right to use. We respond to copyright notices under our <Link href="/dmca">copyright (DMCA) policy</Link> and close the accounts of repeat infringers.</p>
+
+      <h2>Mobile apps</h2>
+      <p>
+        If you use our iPhone or Android app, Apple&apos;s or Google&apos;s app store terms also apply. We may use the age range your app store shares with us
+        to confirm you&apos;re old enough to use 1StopDesi.
       </p>
 
       <h2>Limits on liability</h2>

@@ -1,4 +1,4 @@
-import { isUnclaimedListing } from "@desiconnect/contracts";
+import { ATTORNEY_ONLY_TOP_LEVEL, discriminationMessage, findDiscriminatoryPhrases, isUnclaimedListing, type ScreenedKind } from "@desiconnect/contracts";
 import { Injectable } from "@nestjs/common";
 import { randomUUID } from "node:crypto";
 import type { Prisma, Role as DbRole } from "@desiconnect/database";
@@ -14,6 +14,12 @@ import { GeoService } from "../search/geo.service";
 import { listingDetailInclude, listingSummaryInclude, toListingDetail, toListingSummary } from "./listing.mapper";
 
 type UpdateListing = z.infer<typeof updateListingSchema>;
+
+function screenedKind(kind: ListingKind, transactionType?: string | null): ScreenedKind | null {
+  if (kind === "JOB") return "job";
+  if (kind !== "PROPERTY") return null;
+  return transactionType === "ROOMMATE" ? "roommate" : transactionType === "SALE" ? "sale" : "rental";
+}
 type CreateReview = z.infer<typeof createReviewSchema>;
 
 /** Role granted the first time a user publishes each kind of listing. */
@@ -78,6 +84,8 @@ export class ListingsService {
     if (kind === "SERVICE" && !user.providerId) {
       throw forbidden("Create a business profile before publishing service listings");
     }
+    this.assertFairWording(screenedKind(kind, input.property?.transactionType), `${input.title}\n${input.description}`);
+    if (kind === "SERVICE") await this.assertAttorney(user, top.slug);
 
     const coords = await this.geo.resolve({ city: input.city, state: input.state, zip: input.zipCode });
     const id = randomUUID();
@@ -144,6 +152,15 @@ export class ListingsService {
     const kind = listing.kind as ListingKind;
     if ((event && kind !== "EVENT") || (job && kind !== "JOB") || (property && kind !== "PROPERTY")) {
       throw badRequest("These details don't match the listing type");
+    }
+
+    if (fields.title !== undefined || fields.description !== undefined || property) {
+      const current = property?.transactionType
+        ? property.transactionType
+        : kind === "PROPERTY"
+          ? (await this.prisma.property.findUnique({ where: { listingId: id } }))?.transactionType
+          : undefined;
+      this.assertFairWording(screenedKind(kind, current), `${fields.title ?? listing.title}\n${fields.description ?? listing.description}`);
     }
 
     let status: ListingStatus = listing.status;
@@ -215,6 +232,24 @@ export class ListingsService {
     if (listing.ownerId === user.id) throw forbidden("You cannot review your own listing");
     const review = await this.prisma.review.create({ data: { listingId, authorId: user.id, rating: input.rating, body: input.body } });
     return { id: review.id, moderationStatus: review.moderationStatus };
+  }
+
+  /** Rentals, home sales and jobs can't say who may apply by a protected trait (fair housing and equal employment laws). */
+  private assertFairWording(kind: ScreenedKind | null, text: string) {
+    if (!kind) return;
+    const hits = findDiscriminatoryPhrases(text, kind);
+    if (hits.length) throw badRequest(discriminationMessage(kind, hits), { description: [discriminationMessage(kind, hits)] });
+  }
+
+  /** Immigration and other legal-advice categories are for licensed attorneys only. */
+  private async assertAttorney(user: AuthUser, topSlug: string) {
+    if (!ATTORNEY_ONLY_TOP_LEVEL.has(topSlug) || isAdmin(user) || !user.providerId) return;
+    const bar = await this.prisma.providerCredential.findFirst({
+      where: { providerId: user.providerId, type: "BAR_ADMISSION", reviewStatus: { not: "REJECTED" } },
+    });
+    if (!bar) {
+      throw forbidden("Only licensed attorneys can list in this category. Add your bar admission (state and bar number) to your business profile first.");
+    }
   }
 
   private assertKindDetails(kind: ListingKind, input: CreateListing) {

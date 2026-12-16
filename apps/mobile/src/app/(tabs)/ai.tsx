@@ -2,7 +2,7 @@ import type React from "react";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRef, useState } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
-import type { AiChatResponseDto } from "@desiconnect/contracts";
+import { AI_DISCLAIMER, type AiChatResponseDto } from "@desiconnect/contracts";
 import { ListingCard } from "@/components/listing-card";
 import { Body, Chip } from "@/components/ui";
 import { api, errorMessage } from "@/lib/api";
@@ -90,6 +90,7 @@ export default function AiScreen() {
           {suggestions.map((s) => <Chip key={s} label={s} onPress={() => ask(s)} />)}
         </ScrollView>
       ) : null}
+      <Text style={{ color: c.textMuted, fontSize: 11, paddingHorizontal: space.lg, paddingBottom: 6 }}>{AI_DISCLAIMER}</Text>
       <View style={[styles.bar, { borderTopColor: c.border, backgroundColor: c.surface }]}>
         <TextInput
           value={text}

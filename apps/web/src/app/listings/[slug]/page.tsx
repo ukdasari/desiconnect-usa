@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BadgeCheck, Building2, CalendarDays, Globe, Languages, Mail, MapPin, Phone, Users, ShieldCheck } from "lucide-react";
-import { isUnclaimedListing, REGULATED_DISCLAIMER, type ListingDetailDto, type SlotsDto } from "@desiconnect/contracts";
+import { CATEGORY_NOTICES, isUnclaimedListing, REGULATED_DISCLAIMER, type ListingDetailDto, type SlotsDto } from "@desiconnect/contracts";
 import { BookingPicker } from "@/components/booking";
 import { BuyTicketsForm } from "@/components/payments-ui";
 import { CategoryIcon } from "@/components/category-icon";
@@ -60,6 +60,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
   const isOwner = me?.id === l.ownerId;
   const cta = CTA[l.kind] ?? CTA.SERVICE!;
   const unclaimed = isUnclaimedListing(l);
+  const notice = l.subcategory ? CATEGORY_NOTICES[l.subcategory.slug] : undefined;
   const full = !!(l.event?.capacity && l.event.registeredCount >= l.event.capacity);
 
   const structured = !l.isDemo && l.status === "PUBLISHED" ? listingStructuredData(l, `${siteUrl()}${back}`) : null;
@@ -194,6 +195,8 @@ export default async function ListingPage({ params, searchParams }: Props) {
             ) : null}
           </section>
 
+          {notice ? <Alert className="mt-8" tone="info" title={notice.title}>{notice.body}</Alert> : null}
+
           {l.regulated ? (
             <section className="mt-8">
               <h2 className="text-xl font-bold">Licenses and verification</h2>
@@ -283,6 +286,9 @@ export default async function ListingPage({ params, searchParams }: Props) {
               </p>
               <p className="mt-3 text-sm">
                 Own this business? <Link href={`/listings/${l.slug}/claim`} className="font-semibold underline">Claim this listing</Link> to manage it and receive requests.
+              </p>
+              <p className="mt-2 text-sm text-ink-2">
+                Something wrong, or want it removed? <Link href={`/business-removal?listing=${encodeURIComponent(l.slug)}`} className="font-semibold underline">Correct or remove this listing</Link>.
               </p>
             </div>
           ) : null}

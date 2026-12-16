@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { AlertTriangle, BadgeCheck, FlaskConical, Loader2, MapPin, SendHorizonal, Sparkles } from "lucide-react";
-import type { AiChatResponseDto, ListingSummaryDto } from "@desiconnect/contracts";
+import { AI_DISCLAIMER, type AiChatResponseDto, type ListingSummaryDto } from "@desiconnect/contracts";
 import { askDesiAi } from "@/app/actions/engagement";
 import { cn } from "@/lib/cn";
 
@@ -143,6 +143,7 @@ export function DesiAi({ variant = "panel", initialQuestion, town = "Frisco" }: 
           <SendHorizonal className="size-5" aria-hidden />
         </button>
       </form>
+      <p className="mt-2 text-xs text-ink-2">{AI_DISCLAIMER}</p>
     </section>
   );
 }

@@ -7,7 +7,7 @@ import { initialState } from "@/lib/action-state-client";
 import { FormMessage, SubmitButton } from "./forms";
 import { Field, Input, Select, Textarea } from "./ui";
 
-export function ContactForm({ defaults, topic }: { defaults?: { name?: string | null; email?: string | null; phone?: string | null }; topic?: string }) {
+export function ContactForm({ defaults, topic, message }: { defaults?: { name?: string | null; email?: string | null; phone?: string | null }; topic?: string; message?: string }) {
   const [state, action] = useActionState(sendContactMessage, initialState);
   if (state.ok) return <FormMessage state={state} />;
   const v = state.values ?? {};
@@ -32,7 +32,7 @@ export function ContactForm({ defaults, topic }: { defaults?: { name?: string | 
         </Field>
       </div>
       <Field label="Message" htmlFor="c-message" required hint="10 to 2,000 characters." error={state.fieldErrors?.message}>
-        <Textarea id="c-message" name="message" required minLength={10} maxLength={2000} rows={6} defaultValue={v.message ?? ""} aria-invalid={state.fieldErrors?.message ? true : undefined} />
+        <Textarea id="c-message" name="message" required minLength={10} maxLength={2000} rows={6} defaultValue={v.message ?? message ?? ""} aria-invalid={state.fieldErrors?.message ? true : undefined} />
       </Field>
       {/* Honeypot for bots: hidden from people and screen readers. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 overflow-hidden">

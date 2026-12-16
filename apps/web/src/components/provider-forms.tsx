@@ -4,6 +4,8 @@ import { useActionState, useState } from "react";
 import {
   CATEGORIES,
   CREDENTIAL_TYPES,
+  EQUAL_EMPLOYMENT_NOTICE,
+  FAIR_HOUSING_NOTICE,
   EMPLOYMENT_TYPES,
   INQUIRY_STATUSES,
   LANGUAGES,
@@ -194,6 +196,11 @@ export function ListingForm({ listing, defaultCategory, canPostServices }: { lis
         <Field label="Description" htmlFor="lf-desc" error={e(state, "description")} required>
           <Textarea id="lf-desc" name="description" rows={7} required minLength={20} maxLength={5000} defaultValue={v(state, "description", listing?.description)} />
         </Field>
+        {kind === "JOB" || kind === "PROPERTY" ? (
+          <Alert tone="info" title={kind === "JOB" ? "Equal opportunity" : "Fair housing"}>
+            {kind === "JOB" ? EQUAL_EMPLOYMENT_NOTICE : FAIR_HOUSING_NOTICE}
+          </Alert>
+        ) : null}
       </section>
 
       {kind === "EVENT" ? (

@@ -1,3 +1,4 @@
+import { ATTORNEY_ONLY_TOP_LEVEL } from "@desiconnect/contracts";
 import { Injectable } from "@nestjs/common";
 import type { Prisma } from "@desiconnect/database";
 import type {
@@ -99,10 +100,15 @@ export class AdminService {
   }
 
   async decideListing(admin: AuthUser, id: string, decision: Decision, ip?: string) {
-    const listing = await this.prisma.listing.findFirst({ where: { id, deletedAt: null } });
+    const listing = await this.prisma.listing.findFirst({ where: { id, deletedAt: null }, include: { category: { include: { parent: true } } } });
     if (!listing) throw notFound("Listing");
     if (listing.status !== "PENDING_REVIEW") throw conflict(`Listing is ${listing.status.toLowerCase().replace("_", " ")}, not awaiting review`);
     const approve = decision.decision === "APPROVE";
+    const top = listing.category.parent ?? listing.category;
+    if (approve && listing.providerId && ATTORNEY_ONLY_TOP_LEVEL.has(top.slug)) {
+      const bar = await this.prisma.providerCredential.findFirst({ where: { providerId: listing.providerId, type: "BAR_ADMISSION", reviewStatus: "VERIFIED" } });
+      if (!bar) throw conflict("Verify this business's bar admission before approving a listing in an attorney-only category");
+    }
     await this.prisma.$transaction(async (tx) => {
       await tx.listing.update({
         where: { id },

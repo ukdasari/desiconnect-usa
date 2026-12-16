@@ -2,7 +2,7 @@ import { TexasDmvTip } from "@/components/texas-dmv-tip";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { CATEGORIES, REGULATED_DISCLAIMER } from "@desiconnect/contracts";
+import { CATEGORIES, CATEGORY_NOTICES, REGULATED_DISCLAIMER } from "@desiconnect/contracts";
 import { CategoryIcon } from "@/components/category-icon";
 import { SearchView } from "@/components/search-view";
 import { Alert, ButtonLink } from "@/components/ui";
@@ -28,6 +28,7 @@ export default async function CategoryPage({
   if (!category) notFound();
   const sp = await searchParams;
   const activeSub = typeof sp.category === "string" ? sp.category : "";
+  const subNotice = activeSub ? CATEGORY_NOTICES[activeSub] : undefined;
 
   return (
     <div className="container-page py-10">
@@ -63,6 +64,7 @@ export default async function CategoryPage({
       </nav>
 
       {category.regulated ? <Alert className="mt-5" tone="info" title="Check credentials before you hire">{REGULATED_DISCLAIMER}</Alert> : null}
+      {subNotice ? <Alert className="mt-5" tone="info" title={subNotice.title}>{subNotice.body}</Alert> : null}
       {slug === "immigration" || slug === "travel" ? <TexasDmvTip className="mt-5" /> : null}
 
       <SearchView path={`/c/${slug}`} searchParams={sp} fixed={{ category: activeSub && category.subcategories.some((s) => s.slug === activeSub) ? activeSub : slug }} />
