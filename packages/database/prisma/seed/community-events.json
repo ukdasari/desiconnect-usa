@@ -1,23 +1,5 @@
 [
   {
-    "title": "Inder Sahani Live Stand-Up Comedy",
-    "organizer": "The Cosmic Events",
-    "sub": "concerts",
-    "city": "Coppell",
-    "state": "TX",
-    "venue": "Coppell High School",
-    "address": "185 W Parkway Blvd",
-    "startAt": "2026-12-19T20:00:00-06:00",
-    "endAt": "2026-12-19T21:30:00-06:00",
-    "isFree": false,
-    "priceText": "From $25",
-    "languages": [
-      "Hindi"
-    ],
-    "about": "An evening of Hindi stand-up comedy with Inder Sahani in the Dallas–Fort Worth area. Doors open an hour before the show.",
-    "source": "https://events.sulekha.com/inder-sahani-live-stand-up-comedy-in-tx_event-in_coppell-tx_403191"
-  },
-  {
     "title": "Bhai Please by Jittin – Standup Comedy",
     "organizer": "Komic Karma Entertainment LLC",
     "sub": "concerts",
@@ -34,6 +16,24 @@
     ],
     "about": "Comedian Jittin performs his stand-up set Bhai Please at North Brunswick's Komic Karma Club.",
     "source": "https://simplydesi.us/event/bhai-please-by-jittin-standup-comedy-in-new-jersey-new-jersey"
+  },
+  {
+    "title": "Inder Sahani Live Stand-Up Comedy",
+    "organizer": "The Cosmic Events",
+    "sub": "concerts",
+    "city": "Coppell",
+    "state": "TX",
+    "venue": "Coppell High School",
+    "address": "185 W Parkway Blvd",
+    "startAt": "2026-12-19T20:00:00-06:00",
+    "endAt": "2026-12-19T21:30:00-06:00",
+    "isFree": false,
+    "priceText": "From $25",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "An evening of Hindi stand-up comedy with Inder Sahani in the Dallas–Fort Worth area. Doors open an hour before the show.",
+    "source": "https://events.sulekha.com/inder-sahani-live-stand-up-comedy-in-tx_event-in_coppell-tx_403191"
   },
   {
     "title": "Bollywood Night – Jingle Jhatka 3.0",
@@ -70,6 +70,24 @@
     "source": "https://events.sulekha.com/dallas-fortworth-area"
   },
   {
+    "title": "New Year's Eve 2027 – Cirque de Imperia",
+    "organizer": "The Imperia by Dhaba",
+    "sub": "festivals",
+    "city": "Somerset",
+    "state": "NJ",
+    "venue": "The Imperia by Dhaba",
+    "startAt": "2026-12-31T19:00:00-05:00",
+    "endAt": "2027-01-01T03:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $75",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A circus-themed New Year's Eve celebration at The Imperia in Somerset that runs into the early hours of 2027.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_new-brunswick-nj"
+  },
+  {
     "title": "The Grand New Year's Eve Gala 2027",
     "organizer": "Event organizer on Sulekha Events",
     "sub": "concerts",
@@ -85,6 +103,24 @@
     ],
     "about": "A Desi New Year's Eve gala in Piscataway.",
     "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "The Golden Night – Love at Midnight: Ringing in NYE 2027",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "festivals",
+    "city": "Woodbridge",
+    "state": "NJ",
+    "venue": "Lake Chateau Banquets",
+    "startAt": "2026-12-31T19:30:00-05:00",
+    "endAt": "2027-01-01T01:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $75",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A glamour-themed New Year's Eve gala at Lake Chateau Banquets in Woodbridge.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_new-brunswick-nj"
   },
   {
     "title": "Midnight in Dubai – A Royal Bollywood Affair (New Year's Eve 2027)",
@@ -248,6 +284,97 @@
     "source": "https://simplydesi.us/event/new-years-eve-2027-celebration-at-social-hub-by-dhaba-parsippany-nj-new-jersey"
   },
   {
+    "title": "Thumkaa New Year's Eve Gala: Midnight in Style",
+    "organizer": "Thumkaa Bar and Kitchen",
+    "sub": "festivals",
+    "city": "Monroe Township",
+    "state": "NJ",
+    "venue": "Thumkaa Bar and Kitchen",
+    "address": "34 W Railroad Ave",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "endAt": "2027-01-01T01:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $64",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A BYOB New Year's Eve party with Bollywood music from a live DJ, dance performances and an Indian buffet, ending with a midnight countdown.",
+    "source": "https://events.sulekha.com/thumkaa-new-year-s-eve-gala-thu-dec-31-8-pm-to-1-am-midnight-in-style-jamesburg-nj_event-in_monroe-township-nj_403227"
+  },
+  {
+    "title": "Welcome 2027 with a Grand Dinner",
+    "organizer": "The Curry & Grill Factory",
+    "sub": "festivals",
+    "city": "Somerset",
+    "state": "NJ",
+    "venue": "The Curry & Grill Factory",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "endAt": "2027-01-01T00:30:00-05:00",
+    "isFree": false,
+    "priceText": "$85",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A New Year's Eve dinner at an Indian restaurant in Somerset to see in 2027.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_new-brunswick-nj"
+  },
+  {
+    "title": "SaReGaMaPaDhaNiSa Singers Club New Year Eve – 31st Party",
+    "organizer": "SaReGaMaPaDhaNiSa Singers Club",
+    "sub": "concerts",
+    "city": "Fords",
+    "state": "NJ",
+    "venue": "Royal Albert's Palace",
+    "address": "1050 King George's Post Road",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $69",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A singers club hosts its New Year's Eve party with music at Royal Albert's Palace in Fords.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_new-brunswick-nj"
+  },
+  {
+    "title": "GoDesi.com Grand New Year Eve Party",
+    "organizer": "GoDesi.com",
+    "sub": "festivals",
+    "city": "Fords",
+    "state": "NJ",
+    "venue": "Royal Albert's Palace – Grand Ballroom",
+    "address": "1050 King Georges Post Road",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $55",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A large New Year's Eve party in the grand ballroom of Royal Albert's Palace in Fords.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_new-brunswick-nj"
+  },
+  {
+    "title": "Bollywood New Year's Eve BYOB Party 2027",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "festivals",
+    "city": "Fords",
+    "state": "NJ",
+    "venue": "Royal Albert's Palace",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "endAt": "2027-01-01T02:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $49",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A bring-your-own-bottle Bollywood dance party for New Year's Eve in Fords.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_new-brunswick-nj"
+  },
+  {
     "title": "NYE 2027 – Biggest Premium Bollywood New Year's Eve Gala in McKinney",
     "organizer": "Nanzvision",
     "sub": "concerts",
@@ -301,6 +428,42 @@
     ],
     "about": "A Bollywood New Year's Eve night at Big Shots in Iselin.",
     "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "Desiverse 2027 – New Year's Eve Experience With Sravana Bhargavi",
+    "organizer": "Ultra Entertainments",
+    "sub": "concerts",
+    "city": "Irving",
+    "state": "TX",
+    "venue": "Prism LasColinas",
+    "address": "350 East Royal Lane, Suite 123",
+    "startAt": "2026-12-31T20:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $40",
+    "languages": [
+      "Telugu",
+      "English"
+    ],
+    "about": "Singer Sravana Bhargavi and the Gharshana Band headline a New Year's Eve concert in Irving, followed by DJ sets.",
+    "source": "https://events.sulekha.com/desiverse-2027-new-year-s-eve-experience-with-sravana-bhargavi_event-in_irving-tx_403242"
+  },
+  {
+    "title": "BOLD & BEAUTIFUL – NYE 2027",
+    "organizer": "Grand Center",
+    "sub": "festivals",
+    "city": "Plano",
+    "state": "TX",
+    "venue": "Grand Center",
+    "address": "300 Chisholm Pl",
+    "startAt": "2026-12-31T20:30:00-06:00",
+    "isFree": false,
+    "priceText": "From $50",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A New Year's Eve dance party with food and drinks at Grand Center in Plano, with couple and child ticket options.",
+    "source": "https://events.sulekha.com/bold-beautiful-nye-2027_event-in_plano-tx_403263"
   },
   {
     "title": "REVOLUTION: Bollywood New Year's Eve Party 2027",
@@ -376,6 +539,24 @@
     "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
   },
   {
+    "title": "Lohri 2027 at Radha Krishna Temple",
+    "organizer": "Radha Krishna Temple of Dallas",
+    "sub": "religious",
+    "city": "Allen",
+    "state": "TX",
+    "venue": "Radha Krishna Temple of Dallas",
+    "address": "1450 N. Watters Road",
+    "startAt": "2027-01-13T18:00:00-06:00",
+    "isFree": true,
+    "languages": [
+      "Punjabi",
+      "Hindi",
+      "English"
+    ],
+    "about": "The temple marks Lohri with a bonfire and parikrama, dhol and boliyan, a cultural program and aarti. A Punjabi-style Lohri feast is served.",
+    "source": "https://www.radhakrishnatemple.net/Lohri"
+  },
+  {
     "title": "DFWMM Sankrant 2027",
     "organizer": "Dallas Fort Worth Marathi Mandal (DFWMM)",
     "sub": "festivals",
@@ -390,6 +571,23 @@
     ],
     "about": "The Marathi community's Makar Sankranti celebration in Dallas–Fort Worth, hosted by DFWMM.",
     "source": "https://dfwmm.org/event-list"
+  },
+  {
+    "title": "Sanskriti RKT 2027 – Kids & Youth Cultural Competitions",
+    "organizer": "Radha Krishna Temple of Dallas",
+    "sub": "kids-family",
+    "city": "Allen",
+    "state": "TX",
+    "venue": "Radha Krishna Temple",
+    "startAt": "2027-01-22T12:00:00-06:00",
+    "endAt": "2027-01-24T18:00:00-06:00",
+    "isFree": true,
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "about": "A three-day set of cultural competitions for children and youth hosted at the Radha Krishna Temple in Allen.",
+    "source": "https://events.sulekha.com/fort-worth-tx"
   },
   {
     "title": "Harvest Rhythms: A Sankranti Celebration",
