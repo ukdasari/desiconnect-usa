@@ -796,5 +796,62 @@
     ],
     "about": "A three-day national Telugu convention with cultural programs, concerts and community sessions, held in Dallas. Daily schedule to be announced by NATS.",
     "source": "https://www.telugupeople.com/news/news.asp?newsId=109266"
+  },
+  {
+    "title": "2027 New Year's Eve Bollywood Party – Jashan by Dhaba",
+    "organizer": "The Imperia",
+    "sub": "festivals",
+    "city": "Parsippany",
+    "state": "NJ",
+    "venue": "Jashan by Dhaba",
+    "address": "252 U.S. 46",
+    "startAt": "2026-12-31T19:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $85",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A Bollywood-themed New Year's Eve party with music, dancing and food at Jashan by Dhaba in Parsippany.",
+    "source": "https://events.sulekha.com/2027-new-year-s-eve-bollywood-party-jashan-by-dhaba-parsippany-nj_event-in_parsippany-nj_402998"
+  },
+  {
+    "title": "New Years Eve 2027 in NJ",
+    "organizer": "MJS Events",
+    "sub": "festivals",
+    "city": "Ridgewood",
+    "state": "NJ",
+    "venue": "Turmeric Indian Bistro",
+    "address": "34 Franklin Ave",
+    "startAt": "2026-12-31T19:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $20",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A BYOB New Year's Eve dinner party with a buffet, a live singer and a DJ at Turmeric Indian Bistro.",
+    "source": "https://events.sulekha.com/new-years-eve-2027_event-in_ridgewood-nj_403201"
+  },
+  {
+    "title": "New Year's Eve at Tandoor n' Wok",
+    "organizer": "Parth Gandhi",
+    "sub": "kids-family",
+    "city": "Lawrence Township",
+    "state": "NJ",
+    "venue": "Tandoor n' Wok",
+    "address": "2495 Brunswick Ave, Unit 35",
+    "startAt": "2026-12-31T19:30:00-05:00",
+    "endAt": "2027-01-01T01:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $55",
+    "languages": [
+      "Hindi",
+      "Gujarati",
+      "Punjabi",
+      "English"
+    ],
+    "about": "A family-friendly New Year's Eve party with an Indian buffet, live music, a DJ, a ball drop and activities for kids.",
+    "source": "https://events.sulekha.com/new-year-s-eve_event-in_lawrence-township-nj_403100"
   }
 ]
