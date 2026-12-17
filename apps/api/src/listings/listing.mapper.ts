@@ -10,7 +10,7 @@ import type {
 export const listingSummaryInclude = {
   category: { include: { parent: true } },
   location: true,
-  provider: { select: { id: true, businessName: true, verification: true, languages: true, bookingEnabled: true } },
+  provider: { select: { id: true, businessName: true, verification: true, languages: true, bookingEnabled: true, whatsapp: true } },
   event: { include: { _count: { select: { registrations: { where: { status: "REGISTERED" } } } } } },
   job: true,
   property: true,
@@ -73,7 +73,7 @@ export function toListingSummary(row: SummaryRow, extra: { distanceMiles?: numbe
     languages: row.languages.length ? row.languages : (row.provider?.languages ?? []),
     priceText: row.priceText,
     provider: row.provider
-      ? { id: row.provider.id, businessName: row.provider.businessName, verification: row.provider.verification, languages: row.provider.languages, bookingEnabled: row.provider.bookingEnabled }
+      ? { id: row.provider.id, businessName: row.provider.businessName, verification: row.provider.verification, languages: row.provider.languages, bookingEnabled: row.provider.bookingEnabled, whatsapp: row.provider.whatsapp ?? null }
       : null,
     isDemo: row.isDemo,
     tags: row.tags,
@@ -160,6 +160,7 @@ export function toProviderDto(p: Prisma.ProviderGetPayload<{ include: typeof pro
     email: p.email,
     phone: p.phone,
     website: p.website,
+    whatsapp: p.whatsapp ?? null,
     verification: p.verification,
     languages: p.languages,
     categories: p.categories.map((c) => ({ slug: c.category.slug, name: c.category.name })),

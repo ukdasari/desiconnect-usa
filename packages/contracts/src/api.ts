@@ -85,6 +85,8 @@ export interface ProviderSummaryDto {
   languages: string[];
   /** Customers can book a time online. */
   bookingEnabled?: boolean;
+  /** WhatsApp number the business chose to show (opt-in); null when off. */
+  whatsapp?: string | null;
 }
 
 export interface EventDetailsDto {
@@ -198,6 +200,8 @@ export interface ProviderDto {
   email: string | null;
   phone: string | null;
   website: string | null;
+  /** Opt-in WhatsApp number, shown publicly as a chat button. */
+  whatsapp: string | null;
   verification: VerificationStatus;
   languages: string[];
   categories: { slug: string; name: string }[];

@@ -40,3 +40,11 @@ export function formatPrice(cents: number, unit: PriceUnit | null | undefined): 
   const dollars = cents % 100 === 0 ? `$${(cents / 100).toLocaleString("en-US")}` : `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   return `${dollars} ${PRICE_UNIT_LABEL[unit ?? "TOTAL"]}`;
 }
+
+/** A wa.me chat link for a business's opt-in WhatsApp number. US 10-digit numbers get the +1 country code. */
+export function whatsappHref(number: string, text?: string): string | null {
+  let digits = number.replace(/\D/g, "");
+  if (digits.length === 10) digits = `1${digits}`;
+  if (digits.length < 8 || digits.length > 15) return null;
+  return `https://wa.me/${digits}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+}

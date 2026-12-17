@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BadgeCheck, Building2, CalendarDays, Globe, Languages, Mail, MapPin, Phone, Users, ShieldCheck } from "lucide-react";
-import { CATEGORY_NOTICES, isUnclaimedListing, REGULATED_DISCLAIMER, type ListingDetailDto, type SlotsDto } from "@desiconnect/contracts";
+import { BadgeCheck, Building2, CalendarDays, Globe, Languages, Mail, MapPin, MessageCircle, Phone, Users, ShieldCheck } from "lucide-react";
+import { CATEGORY_NOTICES, isUnclaimedListing, REGULATED_DISCLAIMER, whatsappHref, type ListingDetailDto, type SlotsDto } from "@desiconnect/contracts";
 import { BookingPicker } from "@/components/booking";
 import { BuyTicketsForm } from "@/components/payments-ui";
 import { CategoryIcon } from "@/components/category-icon";
@@ -61,6 +61,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
   const cta = CTA[l.kind] ?? CTA.SERVICE!;
   const unclaimed = isUnclaimedListing(l);
   const notice = l.subcategory ? CATEGORY_NOTICES[l.subcategory.slug] : undefined;
+  const waHref = l.provider?.whatsapp ? whatsappHref(l.provider.whatsapp, `Hi, I found ${l.title} on 1StopDesi.`) : null;
   const full = !!(l.event?.capacity && l.event.registeredCount >= l.event.capacity);
 
   const structured = !l.isDemo && l.status === "PUBLISHED" ? listingStructuredData(l, `${siteUrl()}${back}`) : null;
@@ -312,6 +313,18 @@ export default async function ListingPage({ params, searchParams }: Props) {
                 <InquiryForm listingId={l.id} back={back} signedIn={!!me} ctaLabel={cta.button} placeholder={cta.placeholder} askTimeline={l.kind === "SERVICE"} />
               </div>
             </div>
+          ) : null}
+
+          {waHref ? (
+            <ContactLink
+              listingId={l.id}
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-[#128c4a] px-4 py-3 font-semibold text-white hover:opacity-90"
+            >
+              <MessageCircle className="size-5" aria-hidden /> Chat on WhatsApp
+            </ContactLink>
           ) : null}
 
           {l.contactPhone || l.website || l.contactEmail ? (

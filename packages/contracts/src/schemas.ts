@@ -309,6 +309,8 @@ export const providerOnboardingSchema = z.object({
   email: z.email(),
   phone: phoneSchema,
   website: optionalUrl,
+  /** Opt-in WhatsApp number; empty turns the button off. */
+  whatsapp: z.union([z.literal(""), phoneSchema]).optional(),
   categorySlugs: z.array(slugSchema).min(1, "Choose at least one category").max(5),
   languages: z.array(languageSchema).min(1, "Choose at least one language").max(8),
   addressLine: optionalText(160),

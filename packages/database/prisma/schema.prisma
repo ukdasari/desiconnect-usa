@@ -413,6 +413,8 @@ model Provider {
   email            String
   phone            String
   website          String?
+  /// Opt-in: shown on listings as a "Chat on WhatsApp" button. Null = off.
+  whatsapp         String?
   languages        String[]           @default([])
   verification     VerificationStatus @default(UNVERIFIED)
   verificationNote String?

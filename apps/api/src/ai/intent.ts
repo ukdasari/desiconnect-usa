@@ -58,6 +58,36 @@ const CATEGORY_RULES: [RegExp, string][] = [
   [/\blife\s+insurance\b/i, "life-insurance"],
   [/\bhealth\s+insurance\b/i, "health-insurance"],
   [/\binsurance\b/i, "insurance"],
+  // India & NRI paperwork before immigration ("OCI", "passport") and taxes ("NRI tax")
+  [/\b(oci|overseas citizen)\b/i, "oci-services"],
+  [/\b(indian passport|passport renewal|renew (my )?passport)\b/i, "passport-renewal"],
+  [/\b(pan card|aadhaa?r)\b/i, "pan-aadhaar"],
+  [/\b(power of attorney|poa)\b/i, "power-of-attorney"],
+  [/\b(nri|india)\s+(tax|itr|income tax)\b|\bitr filing\b/i, "nri-tax"],
+  [/\b(nre|nro|fcnr)\b/i, "nri-banking"],
+  [/\b(property|flat|land|house) (in|back in) india\b|\bindia property\b/i, "india-property"],
+  // parents and seniors before travel ("airport") and healthcare ("caregiver")
+  [/\b(travel companion|companion for (my )?parents|flight companion)\b/i, "travel-companions"],
+  [/\b(meet (and|&) (assist|greet)|airport (assist|assistance|help)|wheelchair assist)\b/i, "airport-assist"],
+  [/\b(adult day ?care|senior day ?care)\b/i, "adult-day-care"],
+  [/\b(senior (center|citizen)s?|seniors? (club|group|activities))\b/i, "senior-centers"],
+  [/\b(caregiver|ayah|aaya) for (my )?(parents|mother|father|elderly)\b|\belderly care\b/i, "elder-caregivers"],
+  // business services before cleaning ("commercial cleaning")
+  [/\b(bookkeep\w*|payroll|quickbooks)\b/i, "bookkeeping-payroll"],
+  [/\b(llc|incorporat\w*|register (a|my) (business|company)|ein)\b/i, "business-formation"],
+  [/\b(commercial|office|janitorial) clean\w*\b/i, "commercial-cleaning"],
+  [/\b(sign(age|s)|banner printing|printing (shop|services)|business cards)\b/i, "signage-printing"],
+  // household help and careers
+  [/\b(cook(s)? for (home|hire)|home cook|private chef|cook at home|cooking help)\b/i, "cooks"],
+  [/\b(maid|housekeep\w*|house help|kaam ?wali)\b/i, "housekeeping"],
+  [/\b(laundry|ironing|dry clean\w*)\b/i, "laundry-ironing"],
+  [/\b(home organi[sz]\w*|declutter\w*)\b/i, "home-organizers"],
+  [/\b(tv (mount|install)\w*|furniture (assembly|install)\w*|ikea assembly)\b/i, "tv-installation"],
+  [/\b(resume|interview (prep|coaching)|career coach\w*|job coaching)\b/i, "career-coaching"],
+  [/\b(credential evaluation|degree evaluation|wes evaluation|transcript evaluation)\b/i, "credential-evaluation"],
+  [/\b(sanskrit|vedic|veda|gita) (class|classes|lessons)\b/i, "vedic-classes"],
+  [/\b(havan|homam|griha pravesh|satyanarayan\w*|puja service|pooja service)\b/i, "puja-services"],
+  [/\b(hall rental|community hall|banquet hall for rent|temple hall)\b/i, "hall-rentals"],
   // immigration before lawyers ("immigration attorney")
   [/\b(green\s?card|perm)\b/i, "green-cards"],
   [/\b(h-?1b|l-?1|work visa)\b/i, "work-visas"],
@@ -368,6 +398,16 @@ const LABELS: Record<string, string> = {
   tailoring: "tailors", "tech-services": "tech help", "computer-repair": "computer and phone repair shops", pets: "pet services",
   veterinarians: "veterinarians", notary: "notaries", translation: "translation and apostille services", astrology: "astrologers",
   temples: "temples and places of worship", volunteering: "volunteer opportunities", organizations: "community organizations",
+  "nri-services": "India and NRI services", "oci-services": "OCI card services", "passport-renewal": "Indian passport services",
+  "pan-aadhaar": "PAN and Aadhaar help", "power-of-attorney": "power of attorney services", "nri-tax": "NRI tax filers",
+  "nri-banking": "NRE/NRO account advisors", "india-property": "India property managers", "parents-seniors": "services for parents and seniors",
+  "travel-companions": "travel companions", "airport-assist": "airport meet-and-assist services", "adult-day-care": "adult day care centers",
+  "senior-centers": "senior centers", "elder-caregivers": "caregivers", "business-services": "business services",
+  "bookkeeping-payroll": "bookkeepers", "business-formation": "business formation services", "commercial-cleaning": "commercial cleaners",
+  "signage-printing": "sign and print shops", cooks: "cooks", housekeeping: "maids and housekeepers", "laundry-ironing": "laundry services",
+  "home-organizers": "home organizers", "tv-installation": "installers", "career-coaching": "career coaches",
+  "credential-evaluation": "credential evaluation services", "vedic-classes": "Sanskrit and Vedic classes", "puja-services": "puja and havan services",
+  "hall-rentals": "hall rentals",
 };
 
 export function labelFor(slug: string | null): string {

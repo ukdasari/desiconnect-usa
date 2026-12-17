@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useLocalSearchParams, useNavigation, useRouter } from "expo-router";
 import { useLayoutEffect, useState } from "react";
 import { Alert, Linking, Pressable, Share, StyleSheet, Text, View } from "react-native";
-import { isUnclaimedListing, REGULATED_DISCLAIMER, type ListingDetailDto, type RegistrationDto } from "@desiconnect/contracts";
+import { isUnclaimedListing, REGULATED_DISCLAIMER, whatsappHref, type ListingDetailDto, type RegistrationDto } from "@desiconnect/contracts";
 import { CategoryIcon, SaveButton } from "@/components/listing-card";
 import { Badge, Body, Button, Card, ErrorState, H1, H2, Loading, Notice, Screen } from "@/components/ui";
 import { api, errorMessage } from "@/lib/api";
@@ -167,6 +167,14 @@ function ListingBody({ l, onChanged }: { l: ListingDetailDto; onChanged: () => v
           )}
           <Body muted size={13}>{REGULATED_DISCLAIMER}</Body>
         </View>
+      ) : null}
+
+      {l.provider?.whatsapp && whatsappHref(l.provider.whatsapp) ? (
+        <Button
+          title="Chat on WhatsApp"
+          icon="logo-whatsapp"
+          onPress={() => Linking.openURL(whatsappHref(l.provider!.whatsapp!, `Hi, I found ${l.title} on 1StopDesi.`)!)}
+        />
       ) : null}
 
       {l.contactPhone || l.contactEmail ? (

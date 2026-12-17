@@ -45,6 +45,7 @@ export class ProvidersService {
           email: input.email,
           phone: input.phone,
           website: input.website ?? null,
+          whatsapp: input.whatsapp || null,
           languages: input.languages,
           verification: "PENDING",
           categories: { create: categories.map((c) => ({ categoryId: c.id })) },
@@ -72,7 +73,7 @@ export class ProvidersService {
       const renamed = fields.businessName && fields.businessName !== current.businessName;
       await tx.provider.update({
         where: { id: current.id },
-        data: { ...fields, website: fields.website ?? undefined, verification: renamed && current.verification === "VERIFIED" ? "PENDING" : undefined },
+        data: { ...fields, website: fields.website ?? undefined, whatsapp: fields.whatsapp === undefined ? undefined : fields.whatsapp || null, verification: renamed && current.verification === "VERIFIED" ? "PENDING" : undefined },
       });
       if (categorySlugs) {
         const cats = await tx.category.findMany({ where: { slug: { in: categorySlugs }, parentId: null, kind: "SERVICE" } });

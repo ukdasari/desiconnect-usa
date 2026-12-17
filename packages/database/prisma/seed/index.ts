@@ -17,6 +17,7 @@ import { NJ_DIRECTORY } from "./nj-directory";
 import { METRO_DIRECTORY } from "./metro-directory";
 import { TEXAS_SERVICES } from "./texas-services";
 import { DFW_SERVICES } from "./dfw-services";
+import { DFW_MORE } from "./dfw-more";
 import { COMMUNITY_EVENTS, type CommunityEventSeed } from "./community-events";
 
 const prisma = new PrismaClient();
@@ -426,6 +427,9 @@ const DIRECTORY_KIND: Record<DirectorySeed["category"], string> = {
   temples: "temple", grocery: "store", organizations: "organization", restaurants: "restaurant", "drivers-license": "service",
   clothing: "store", jewelry: "store", "sweets-bakery": "shop", catering: "business", "music-dance": "school", languages: "school",
   priests: "service", decor: "business", venues: "venue", "travel-agents": "business",
+  "cricket-academies": "academy", "bal-vihar": "program", abacus: "learning center", "chess-stem": "academy", mehndi: "artist",
+  "photo-video": "studio", "djs-music": "business", "bridal-makeup": "artist", "event-planners": "business",
+  "puja-items": "store", "hall-rentals": "venue", "senior-centers": "community", "adult-day-care": "center",
 };
 /** Categories whose listing note says "check details and hours before you go". The rest are services you contact. */
 const VISIT_CATEGORIES = new Set<DirectorySeed["category"]>(["temples", "grocery", "restaurants", "clothing", "jewelry", "sweets-bakery"]);
@@ -449,7 +453,7 @@ function directoryId(d: DirectorySeed): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-b${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
-const ALL_DIRECTORY: DirectorySeed[] = [...DIRECTORY, ...DFW_SERVICES, ...NJ_DIRECTORY, ...METRO_DIRECTORY, ...TEXAS_SERVICES];
+const ALL_DIRECTORY: DirectorySeed[] = [...DIRECTORY, ...DFW_SERVICES, ...DFW_MORE, ...NJ_DIRECTORY, ...METRO_DIRECTORY, ...TEXAS_SERVICES];
 
 async function seedDirectory() {
   const owner = await prisma.user.findUnique({ where: { email: DIRECTORY_EMAIL } });
@@ -501,7 +505,7 @@ async function seedDirectory() {
     });
     created++;
   }
-  console.log(`✓ ${ALL_DIRECTORY.length} directory listings: DFW ${DIRECTORY.length + DFW_SERVICES.length}, NJ ${NJ_DIRECTORY.length}, other cities ${METRO_DIRECTORY.length}, Texas-wide services ${TEXAS_SERVICES.length} (${created} new, ${updated} updated, ${claimed} claimed)`);
+  console.log(`✓ ${ALL_DIRECTORY.length} directory listings: DFW ${DIRECTORY.length + DFW_SERVICES.length + DFW_MORE.length}, NJ ${NJ_DIRECTORY.length}, other cities ${METRO_DIRECTORY.length}, Texas-wide services ${TEXAS_SERVICES.length} (${created} new, ${updated} updated, ${claimed} claimed)`);
 }
 
 function eventId(e: CommunityEventSeed): string {

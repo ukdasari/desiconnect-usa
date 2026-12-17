@@ -77,4 +77,7 @@ export const categoryAccent: Record<string, string> = {
   beauty: "#B5487A",
   "tech-services": "#3F5BB5",
   pets: "#8B5E34",
+  "nri-services": "#C2410C",
+  "parents-seniors": "#7C4D8B",
+  "business-services": "#2F5D73",
 };

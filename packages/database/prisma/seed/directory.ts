@@ -13,7 +13,9 @@
 export type DirectoryCategory =
   | "temples" | "grocery" | "organizations" | "restaurants" | "drivers-license"
   | "clothing" | "jewelry" | "sweets-bakery" | "catering" | "music-dance" | "languages"
-  | "priests" | "decor" | "venues" | "travel-agents";
+  | "priests" | "decor" | "venues" | "travel-agents"
+  | "cricket-academies" | "bal-vihar" | "abacus" | "chess-stem" | "mehndi" | "photo-video" | "djs-music"
+  | "bridal-makeup" | "event-planners" | "puja-items" | "hall-rentals" | "senior-centers" | "adult-day-care";
 
 export interface DirectorySeed {
   name: string;

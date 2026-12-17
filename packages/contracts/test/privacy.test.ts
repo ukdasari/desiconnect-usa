@@ -28,3 +28,12 @@ describe("contact masking", () => {
     expect(formatPrice(8999, "HOUR")).toBe("$89.99 per hour");
   });
 });
+
+describe("whatsappHref", () => {
+  it("adds the US country code to 10-digit numbers and keeps international ones", async () => {
+    const { whatsappHref } = await import("../src/privacy");
+    expect(whatsappHref("(214) 555-0199")).toBe("https://wa.me/12145550199");
+    expect(whatsappHref("+91 98765 43210", "Hi")).toBe("https://wa.me/919876543210?text=Hi");
+    expect(whatsappHref("123")).toBeNull();
+  });
+});

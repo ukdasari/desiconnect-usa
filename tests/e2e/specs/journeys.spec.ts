@@ -20,10 +20,10 @@ test.describe("discovery", () => {
     await expect(rows.first()).toContainText("Telugu");
   });
 
-  test("all 22 categories are reachable from the homepage", async ({ page }) => {
+  test("all 25 categories are reachable from the homepage", async ({ page }) => {
     await page.goto("/dfw");
     const index = page.locator("section", { has: page.getByRole("heading", { name: "Browse by what you need" }) });
-    await expect(index.getByRole("listitem")).toHaveCount(22);
+    await expect(index.getByRole("listitem")).toHaveCount(25);
     await index.getByRole("link", { name: /Home Services/ }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Home Repair & Services" })).toBeVisible();
     await page.getByRole("link", { name: /AC & heating/ }).click();

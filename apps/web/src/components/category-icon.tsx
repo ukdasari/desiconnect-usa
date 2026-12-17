@@ -1,4 +1,4 @@
-import { Baby, KeyRound, PartyPopper, Scissors, PawPrint, Hammer, PaintRoller, TreePine, Bug, Sun, Droplets, Waves, Fence, CarFront, Smartphone, Globe, Heart, Dumbbell, Stamp, Package, Mail, Stars, Wallet, Dog, Lock, Lightbulb, Paintbrush, Tractor,
+import { Flag, Baby, KeyRound, PartyPopper, Scissors, PawPrint, Hammer, PaintRoller, TreePine, Bug, Sun, Droplets, Waves, Fence, CarFront, Smartphone, Globe, Heart, Dumbbell, Stamp, Package, Mail, Stars, Wallet, Dog, Lock, Lightbulb, Paintbrush, Tractor,
   BookOpen,
   Building2,
   CakeSlice,
@@ -68,6 +68,9 @@ const ICONS: Record<string, LucideIcon> = {
   scissors: Scissors,
   laptop: Laptop,
   "paw-print": PawPrint,
+  flag: Flag,
+  "hand-heart": HandHeart,
+  "building-2": Building2,
 };
 
 /** Sharper icons for subcategories, so a sweets shop and a saree store don't share one shopping bag. */
