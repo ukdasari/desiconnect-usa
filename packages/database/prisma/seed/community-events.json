@@ -853,5 +853,44 @@
     ],
     "about": "A family-friendly New Year's Eve party with an Indian buffet, live music, a DJ, a ball drop and activities for kids.",
     "source": "https://events.sulekha.com/new-year-s-eve_event-in_lawrence-township-nj_403100"
+  },
+  {
+    "title": "Vaikunta Ekadashi 2026 at Radha Krishna Temple",
+    "organizer": "Radha Krishna Temple of Dallas",
+    "sub": "religious",
+    "city": "Allen",
+    "state": "TX",
+    "venue": "Radha Krishna Temple of Dallas",
+    "address": "1450 N. Watters Road",
+    "startAt": "2026-12-20T06:00:00-06:00",
+    "isFree": false,
+    "priceText": "Sevas from $51",
+    "languages": [
+      "Sanskrit",
+      "Telugu",
+      "Tamil",
+      "English"
+    ],
+    "about": "The temple opens the Vaikunta Dwaram for early-morning darshan, followed by Vishnu Sahasranama chanting and an evening Swarna Pushparchana. A Seven Doors activity is planned for children.",
+    "source": "https://www.radhakrishnatemple.net/dhanurmas-puja"
+  },
+  {
+    "title": "Sri Goda Devi Kalyanotsavam 2027",
+    "organizer": "Radha Krishna Temple of Dallas",
+    "sub": "religious",
+    "city": "Allen",
+    "state": "TX",
+    "venue": "Radha Krishna Temple of Dallas",
+    "address": "1450 N. Watters Road",
+    "startAt": "2027-01-16T10:00:00-06:00",
+    "isFree": false,
+    "languages": [
+      "Sanskrit",
+      "Telugu",
+      "Tamil",
+      "English"
+    ],
+    "about": "The celestial wedding of Goda Devi (Andal) and Sri Ranganatha Swami, closing the temple's month-long Dhanurmasa celebrations.",
+    "source": "https://www.radhakrishnatemple.net/dhanurmas-puja"
   }
 ]
