@@ -947,5 +947,96 @@
     ],
     "about": "A late-night dance party mixing Bollywood and Desi beats with Latin music at PRISM in Irving.",
     "source": "https://venunite.com/events/desi-rumba-indo-latin-party-jan-16th-sat-dallas"
+  },
+  {
+    "title": "DFW Biggest Bollywood NYE 2027 – With Raja Kumari",
+    "organizer": "Organizer not listed",
+    "sub": "festivals",
+    "city": "Irving",
+    "state": "TX",
+    "venue": "Rayleigh Underground",
+    "address": "316 West Las Colinas Boulevard",
+    "startAt": "2026-12-31T21:00:00-06:00",
+    "endAt": "2027-01-01T02:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $39.99",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A Bollywood New Year’s Eve party in Las Colinas featuring artist Raja Kumari, running past midnight into 2027.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_frisco-tx"
+  },
+  {
+    "title": "Sufi Night Fundraiser",
+    "organizer": "Organizer not listed",
+    "sub": "concerts",
+    "city": "Iselin",
+    "state": "NJ",
+    "venue": "Canopy Lounge",
+    "startAt": "2027-01-08T19:30:00-05:00",
+    "endAt": "2027-01-08T23:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $50",
+    "languages": [
+      "Urdu",
+      "Hindi"
+    ],
+    "about": "An evening of Sufi music in Iselin held as a fundraiser.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_woodbridge-nj"
+  },
+  {
+    "title": "Mad and Divine – Rama Vaidyanathan",
+    "organizer": "Indian Cultural Heritage Foundation & Eisemann Center Presents",
+    "sub": "concerts",
+    "city": "Richardson",
+    "state": "TX",
+    "venue": "Hill Performance Hall, Eisemann Center",
+    "address": "2351 Performance Dr",
+    "startAt": "2027-03-07T17:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $39",
+    "languages": [
+      "English"
+    ],
+    "about": "Dancer Rama Vaidyanathan and local musicians present a dance work on the lives of the mystic poets Janabai and Lalleshwari.",
+    "source": "https://www.eisemanncenter.com/event?i=12067"
+  },
+  {
+    "title": "Chand Raat Two Days NJ",
+    "organizer": "Organizer not listed",
+    "sub": "festivals",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Parlor Banquet",
+    "startAt": "2027-03-07T12:00:00-05:00",
+    "endAt": "2027-03-09T01:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $5",
+    "languages": [
+      "Urdu",
+      "Hindi",
+      "English"
+    ],
+    "about": "A two-day Chand Raat bazaar and celebration ahead of Eid at Parlor Banquet in Edison.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_woodbridge-nj"
+  },
+  {
+    "title": "Mehfil-e-Ghazal – Kamran Mehdi Hassan Live in Edison",
+    "organizer": "Azim Nj Musik Waves",
+    "sub": "concerts",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "ITV Gold Community Hall",
+    "startAt": "2027-04-10T19:30:00-04:00",
+    "endAt": "2027-04-10T22:00:00-04:00",
+    "isFree": false,
+    "priceText": "From $39",
+    "languages": [
+      "Urdu",
+      "Hindi"
+    ],
+    "about": "A ghazal evening in Edison with singer Kamran Mehdi Hassan.",
+    "source": "https://events.sulekha.com/kamran-mehdi-hassan_tickets_artist_2679"
   }
 ]
