@@ -892,5 +892,60 @@
     ],
     "about": "The celestial wedding of Goda Devi (Andal) and Sri Ranganatha Swami, closing the temple's month-long Dhanurmasa celebrations.",
     "source": "https://www.radhakrishnatemple.net/dhanurmas-puja"
+  },
+  {
+    "title": "Inder Sahani Live in New Jersey – Hindi Stand-Up Comedy Show",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "North Brunswick",
+    "state": "NJ",
+    "venue": "Komic Karma Club",
+    "address": "774 Shoppes Boulevard",
+    "startAt": "2026-12-20T19:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $39",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "Comedian Inder Sahani brings his Hindi stand-up show to the Komic Karma Club in North Brunswick.",
+    "source": "https://events.sulekha.com/new-jersey-area"
+  },
+  {
+    "title": "Indian Singles Matrimonial Matchmaking & Speed Dating Event – New Jersey & New York",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "networking",
+    "city": "Jersey City",
+    "state": "NJ",
+    "venue": "The Westin Jersey City Newport",
+    "startAt": "2026-12-19T11:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $199.99",
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "about": "A daytime matchmaking and speed-dating meetup for Indian singles from the New Jersey and New York area.",
+    "source": "https://events.sulekha.com/jersey-city-nj"
+  },
+  {
+    "title": "Desi Rumba – Indo Latin Party",
+    "organizer": "TRANZ Music Events",
+    "sub": "concerts",
+    "city": "Irving",
+    "state": "TX",
+    "venue": "PRISM",
+    "address": "350 E Royal Ln Ste 123",
+    "startAt": "2027-01-16T21:00:00-06:00",
+    "endAt": "2027-01-17T03:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $23.17",
+    "languages": [
+      "Hindi",
+      "Punjabi",
+      "Spanish",
+      "English"
+    ],
+    "about": "A late-night dance party mixing Bollywood and Desi beats with Latin music at PRISM in Irving.",
+    "source": "https://venunite.com/events/desi-rumba-indo-latin-party-jan-16th-sat-dallas"
   }
 ]
