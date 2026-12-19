@@ -911,23 +911,6 @@
     "source": "https://events.sulekha.com/new-jersey-area"
   },
   {
-    "title": "Indian Singles Matrimonial Matchmaking & Speed Dating Event – New Jersey & New York",
-    "organizer": "Event organizer on Sulekha Events",
-    "sub": "networking",
-    "city": "Jersey City",
-    "state": "NJ",
-    "venue": "The Westin Jersey City Newport",
-    "startAt": "2026-12-19T11:30:00-05:00",
-    "isFree": false,
-    "priceText": "From $199.99",
-    "languages": [
-      "English",
-      "Hindi"
-    ],
-    "about": "A daytime matchmaking and speed-dating meetup for Indian singles from the New Jersey and New York area.",
-    "source": "https://events.sulekha.com/jersey-city-nj"
-  },
-  {
     "title": "Desi Rumba – Indo Latin Party",
     "organizer": "TRANZ Music Events",
     "sub": "concerts",
@@ -1146,5 +1129,59 @@
     ],
     "about": "An evening of Gujarati comedy at Clifton High School.",
     "source": "https://events.sulekha.com/jersey-city-nj"
+  },
+  {
+    "title": "Poornima Saamohika Sri Satyanarayana Pooja",
+    "organizer": "Shri Krishna Vrundavana",
+    "sub": "religious",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Shri Krishna Vrundavana",
+    "address": "215 May Street",
+    "startAt": "2026-12-23T17:30:00-05:00",
+    "isFree": false,
+    "priceText": "Contact the temple for seva details",
+    "languages": [
+      "Sanskrit",
+      "English"
+    ],
+    "about": "A collective Sri Satyanarayana pooja held on the full-moon day at the Shri Krishna Vrundavana temple in Edison. Devotees and families can take part in the evening worship.",
+    "source": "https://www.krishnavrunda.org/events.php"
+  },
+  {
+    "title": "Poornima Saamohika Sri Satyanarayana Pooja",
+    "organizer": "Shri Krishna Vrundavana",
+    "sub": "religious",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Shri Krishna Vrundavana",
+    "address": "215 May Street",
+    "startAt": "2027-01-22T17:30:00-05:00",
+    "isFree": false,
+    "priceText": "Contact the temple for seva details",
+    "languages": [
+      "Sanskrit",
+      "English"
+    ],
+    "about": "A collective Sri Satyanarayana pooja held on the full-moon day at the Shri Krishna Vrundavana temple in Edison. Devotees and families can take part in the evening worship.",
+    "source": "https://www.krishnavrunda.org/events.php"
+  },
+  {
+    "title": "Poornima Saamohika Sri Satyanarayana Pooja",
+    "organizer": "Shri Krishna Vrundavana",
+    "sub": "religious",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Shri Krishna Vrundavana",
+    "address": "215 May Street",
+    "startAt": "2027-02-20T17:30:00-05:00",
+    "isFree": false,
+    "priceText": "Contact the temple for seva details",
+    "languages": [
+      "Sanskrit",
+      "English"
+    ],
+    "about": "A collective Sri Satyanarayana pooja held on the full-moon day at the Shri Krishna Vrundavana temple in Edison. Devotees and families can take part in the evening worship.",
+    "source": "https://www.krishnavrunda.org/events.php"
   }
 ]
