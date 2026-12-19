@@ -1,3 +1,4 @@
+import { Throttle } from "@nestjs/throttler";
 import { Controller, Get, HttpCode, Ip, Param, ParseUUIDPipe, Patch, Post, Query } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import {
@@ -126,6 +127,7 @@ export class AdminController {
 export class ReportsController {
   constructor(private readonly admin: AdminService) {}
 
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post()
   @ApiOperation({ summary: "Report a listing, provider or review" })
   @ApiZodBody(createReportSchema)

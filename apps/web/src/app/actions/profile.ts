@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { clearSession } from "@/lib/session";
+import { clearSession, setSession } from "@/lib/session";
 import { api } from "@/lib/api";
 import { fromError, formValues, list, str, type ActionState } from "@/lib/action-state";
 
@@ -33,12 +33,24 @@ export async function changePassword(_prev: ActionState, fd: FormData): Promise<
     return { ok: false, message: "The two new passwords don't match.", fieldErrors: { confirmPassword: ["Doesn't match"] } };
   }
   try {
-    await api("/me/password", { method: "POST", body: { currentPassword: fd.get("currentPassword") ?? "", newPassword } });
+    const res = await api<{ token?: string; expiresAt?: string }>("/me/password", { method: "POST", body: { currentPassword: fd.get("currentPassword") ?? "", newPassword } });
+    // Changing the password signs out every other device; keep this browser signed in with the new session.
+    if (res.data.token && res.data.expiresAt) await setSession(res.data.token, res.data.expiresAt);
   } catch (err) {
     return fromError(err);
   }
   revalidatePath("/account", "layout");
-  return { ok: true, message: "Password saved. You can now sign in with your email and this password." };
+  return { ok: true, message: "Password saved. You've been signed out on your other devices." };
+}
+
+export async function signOutOtherDevices(_prev: ActionState): Promise<ActionState> {
+  try {
+    const res = await api<{ token: string; expiresAt: string }>("/me/sessions/revoke", { method: "POST" });
+    await setSession(res.data.token, res.data.expiresAt);
+  } catch (err) {
+    return fromError(err);
+  }
+  return { ok: true, message: "Done. You're signed out on every other phone and computer." };
 }
 
 export async function deleteAiHistory(_prev: ActionState): Promise<ActionState> {

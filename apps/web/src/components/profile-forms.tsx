@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { LANGUAGES, US_STATES, type MeDto } from "@desiconnect/contracts";
-import { changePassword, deleteAccount, deleteAiHistory, updateProfile } from "@/app/actions/profile";
+import { changePassword, deleteAccount, deleteAiHistory, signOutOtherDevices, updateProfile } from "@/app/actions/profile";
 import { initialState } from "@/lib/action-state-client";
 import { FormMessage, SubmitButton } from "./forms";
 import { Checkbox, Field, Input, Select } from "./ui";
@@ -86,7 +86,7 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
         <p className="text-sm text-ink-2">You sign in with an email link or a social account. Add a password if you&rsquo;d also like to sign in with one.</p>
       )}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label={hasPassword ? "New password" : "Password"} htmlFor="pw-new" hint="At least 8 characters." error={state.fieldErrors?.newPassword}>
+        <Field label={hasPassword ? "New password" : "Password"} htmlFor="pw-new" hint="At least 8 characters. Avoid common passwords like password123." error={state.fieldErrors?.newPassword}>
           <Input id="pw-new" name="newPassword" type="password" autoComplete="new-password" required minLength={8} />
         </Field>
         <Field label="Type it again" htmlFor="pw-confirm" error={state.fieldErrors?.confirmPassword}>
@@ -94,6 +94,18 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
         </Field>
       </div>
       <SubmitButton variant="secondary" pendingText="Saving…">{hasPassword ? "Change password" : "Set password"}</SubmitButton>
+    </form>
+  );
+}
+
+/** Ends every session except this browser's: lost phone, shared computer, or a password you think leaked. */
+export function SignOutEverywhere() {
+  const [state, action] = useActionState(signOutOtherDevices, initialState);
+  return (
+    <form action={action} className="space-y-3">
+      <FormMessage state={state} />
+      <p className="text-sm text-ink-2">Signed in on a shared computer or lost a phone? This signs you out everywhere except here.</p>
+      <SubmitButton variant="secondary" pendingText="Signing out…">Sign out of all other devices</SubmitButton>
     </form>
   );
 }

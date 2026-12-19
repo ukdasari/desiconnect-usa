@@ -1,11 +1,9 @@
+import { safeNext } from "@/lib/safe-next";
 import { siteUrl } from "@/lib/seo";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_MODE, client, COOKIES, cookieOptions, oidcConfig, redirectUri, settings } from "@/lib/oidc";
 import { oidcConnections } from "@/lib/social";
 
-function safeNext(value: string | null) {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/account";
-}
 
 /** Starts an OIDC sign-in: authorization code flow with PKCE, state and nonce. */
 export async function GET(req: NextRequest) {

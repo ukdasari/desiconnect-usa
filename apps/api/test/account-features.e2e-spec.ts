@@ -65,7 +65,9 @@ describe("email sign-in links", () => {
     await ctx.http.post(`${V}/me/password`).set(auth(u.token)).send({ currentPassword: "wrong-one", newPassword: "another-pass-22" }).expect(401);
 
     const session = await ctx.http.post(`${V}/auth/email-link/verify`).send({ token: linkFor(u.email) }).expect(200);
-    expect(session.body.data).toMatchObject({ created: false, next: null, user: { id: u.id, hasPassword: true } });
+    // The link is the first proof this person owns the email, so the password set at sign-up (which anyone could
+    // have typed in) is cleared; they choose a new one below.
+    expect(session.body.data).toMatchObject({ created: false, next: null, user: { id: u.id, hasPassword: false } });
     // Forgot password: right after a link sign-in, a new password can be set without the old one.
     await ctx.http.post(`${V}/me/password`).set(auth(session.body.data.token)).send({ newPassword: "reset-pass-333" }).expect(200);
     await ctx.http.post(`${V}/auth/login`).send({ email: u.email, password: "reset-pass-333" }).expect(200);

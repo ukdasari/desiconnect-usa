@@ -8,7 +8,9 @@ export const API_PREFIX = "api/v1";
 /** Shared HTTP setup for main.ts and the e2e tests. */
 export function configureApp(app: INestApplication, env: Env): void {
   app.setGlobalPrefix(API_PREFIX);
-  app.use(helmet());
+  // Behind Cloud Run's front end the socket address is Google's, not the visitor's; trust exactly the known hops.
+  (app.getHttpAdapter().getInstance() as { set: (k: string, v: unknown) => void }).set("trust proxy", env.TRUST_PROXY_HOPS);
+  app.use(helmet({ strictTransportSecurity: { maxAge: 31_536_000, includeSubDomains: true } }));
   app.enableCors({
     origin: env.CORS_ORIGINS.split(",").map((o) => o.trim()).filter(Boolean),
     credentials: true,

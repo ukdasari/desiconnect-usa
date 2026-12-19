@@ -255,4 +255,4 @@ if [[ "${DRY_RUN:-}" != "1" ]]; then
 fi
 say "Released ${TAG}"
 echo "  Website: ${WEB_URL}"
-echo "  API:     ${API_URL}/api/v1  (docs: ${API_URL}/api/docs)"
+echo "  API:     ${API_URL}/api/v1"

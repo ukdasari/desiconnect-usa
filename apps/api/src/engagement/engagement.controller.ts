@@ -1,3 +1,4 @@
+import { Throttle } from "@nestjs/throttler";
 import {
   Controller,
   Delete,
@@ -36,6 +37,7 @@ import { EngagementService } from "./engagement.service";
 export class InquiriesController {
   constructor(private readonly engagement: EngagementService) {}
 
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post("inquiries")
   @ApiOperation({ summary: "Request a service / contact a listing owner. Requires explicit consent to share contact details." })
   @ApiZodBody(createInquirySchema)
@@ -50,6 +52,7 @@ export class InquiriesController {
     return this.engagement.updateInquiry(user, id, body);
   }
 
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post("inquiries/:id/messages")
   @ApiOperation({ summary: "Send a follow-up message on a request (customer or business)" })
   @ApiZodBody(inquiryMessageSchema)
@@ -96,6 +99,7 @@ export class EventRegistrationsController {
 export class JobApplicationsController {
   constructor(private readonly engagement: EngagementService) {}
 
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post("jobs/:id/applications")
   @ApiOperation({ summary: "Apply to a job. Multipart form: resume (PDF/DOCX ≤ 5 MB), coverLetter, phone, consentToShare=true" })
   @ApiConsumes("multipart/form-data")

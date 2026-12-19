@@ -37,6 +37,7 @@ export class ListingsController {
     await this.listings.track(id, body.event, user);
   }
 
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post()
   @ApiOperation({ summary: "Create a listing. It is saved as a draft or submitted for moderation." })
   @ApiZodBody(createListingSchema)
@@ -55,6 +56,7 @@ export class ListingsController {
     return this.listings.update(user, id, body);
   }
 
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @Post(":id/reviews")
   @ApiOperation({ summary: "Leave a review (held for moderation)" })
   @ApiZodBody(createReviewSchema)

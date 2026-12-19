@@ -14,7 +14,8 @@ export async function setSession(token: string, expiresAt: string) {
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.SESSION_COOKIE_SECURE === "true",
+    // Secure (HTTPS-only) in production unless explicitly turned off for local testing.
+    secure: process.env.SESSION_COOKIE_SECURE ? process.env.SESSION_COOKIE_SECURE === "true" : process.env.NODE_ENV === "production",
     path: "/",
     expires: new Date(expiresAt),
   });

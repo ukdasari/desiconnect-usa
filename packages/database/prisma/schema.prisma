@@ -250,6 +250,10 @@ model User {
   /// Text-message confirmations for requests, RSVPs and applications (opt-in, needs a phone).
   smsOptIn           Boolean    @default(false)
   smsOptInAt         DateTime?  @db.Timestamptz(3)
+  /// When an email sign-in link or a verified Google/OIDC sign-in proved this person owns the email.
+  emailVerifiedAt    DateTime?  @db.Timestamptz(3)
+  /// Sign-in tokens issued before this moment are rejected (password change, suspension, "sign out everywhere").
+  tokensValidAfter   DateTime?  @db.Timestamptz(3)
   createdAt          DateTime   @default(now()) @db.Timestamptz(3)
   updatedAt          DateTime   @updatedAt @db.Timestamptz(3)
   deletedAt          DateTime?  @db.Timestamptz(3)

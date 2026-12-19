@@ -79,8 +79,17 @@ export class MeController {
   @ApiOperation({ summary: "Set a password (link or social accounts) or change it" })
   @ApiZodBody(changePasswordSchema)
   async password(@CurrentUser() user: AuthUser, @ZodBody(changePasswordSchema) body: z.output<typeof changePasswordSchema>) {
-    await this.auth.changePassword(user.id, body);
-    return { updated: true };
+    const session = await this.auth.changePassword(user.id, body);
+    return { updated: true, token: session.token, expiresAt: session.expiresAt };
+  }
+
+  @Post("sessions/revoke")
+  @HttpCode(200)
+  @ApiOperation({ summary: "Sign out of every other device; returns a fresh session for this one" })
+  async revokeSessions(@CurrentUser() user: AuthUser) {
+    await this.auth.revokeSessions(user.id);
+    const session = await this.auth.sessionFor(user.id);
+    return { token: session.token, expiresAt: session.expiresAt };
   }
 
   @Get("inquiries")

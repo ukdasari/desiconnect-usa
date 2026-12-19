@@ -1,3 +1,4 @@
+import { safeNext } from "@/lib/safe-next";
 import { siteUrl } from "@/lib/seo";
 import { NextResponse, type NextRequest } from "next/server";
 import { AUTH_MODE, client, COOKIES, oidcConfig, redirectUri, sessionCookies, toTokenSet } from "@/lib/oidc";
@@ -55,7 +56,7 @@ export async function GET(req: NextRequest) {
   if (session.status === 403) return fail(req, "email_unverified");
   if (!session.ok) return fail(req, "account_error");
 
-  const res = NextResponse.redirect(new URL(flow.next || "/account", siteUrl()));
+  const res = NextResponse.redirect(new URL(safeNext(flow.next), siteUrl()));
   for (const [name, value, opts] of sessionCookies(tokenSet)) res.cookies.set(name, value, opts);
   res.cookies.delete(COOKIES.flow);
   return res;

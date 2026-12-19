@@ -1,3 +1,4 @@
+import { Throttle } from "@nestjs/throttler";
 import { Controller, Get, HttpCode, Ip, Param, ParseUUIDPipe, Post } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { createClaimSchema, moderationDecisionSchema, type CreateClaimInput } from "@desiconnect/contracts";
@@ -13,6 +14,7 @@ import { ClaimsService } from "./claims.service";
 export class ClaimsController {
   constructor(private readonly claims: ClaimsService) {}
 
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
   @Post("listings/:id/claims")
   @ApiOperation({ summary: "Claim an unclaimed directory listing for your business (reviewed by an admin)" })
   @ApiZodBody(createClaimSchema)

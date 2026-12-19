@@ -1,3 +1,4 @@
+import { safeNext } from "@/lib/safe-next";
 import { siteUrl } from "@/lib/seo";
 import { NextResponse, type NextRequest } from "next/server";
 import type { SessionDto } from "@desiconnect/contracts";
@@ -40,7 +41,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ prov
     if (err instanceof ApiError && err.status < 500) return fail("social_refused", err.message);
     return fail("api_unavailable");
   }
-  const res = NextResponse.redirect(new URL(flow.next, siteUrl()));
+  const res = NextResponse.redirect(new URL(safeNext(flow.next), siteUrl()));
   res.cookies.delete(SOCIAL_COOKIE);
   return res;
 }

@@ -252,7 +252,13 @@ export class AdminService {
   async suspendUser(admin: AuthUser, id: string, input: z.infer<typeof suspendUserSchema>, ip?: string) {
     if (id === admin.id) throw badRequest("You cannot suspend your own account");
     await this.prisma.$transaction(async (tx) => {
-      await tx.user.update({ where: { id }, data: { status: input.suspended ? "SUSPENDED" : "ACTIVE", suspendedReason: input.suspended ? (input.reason ?? null) : null } });
+      await tx.user.update({
+        where: { id },
+        data: {
+          status: input.suspended ? "SUSPENDED" : "ACTIVE",
+          suspendedReason: input.suspended ? (input.reason ?? null) : null,
+        },
+      });
       await this.audit.log(
         { actorId: admin.id, action: input.suspended ? "user.suspend" : "user.reinstate", resourceType: "user", resourceId: id, metadata: { reason: input.reason ?? null }, ipAddress: ip },
         tx,

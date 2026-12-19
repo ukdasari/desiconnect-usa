@@ -7,6 +7,8 @@ export interface VerifiedClaims {
   email?: string;
   emailVerified?: boolean;
   name?: string;
+  /** Issued-at in milliseconds (our own tokens carry iat_ms; others fall back to iat seconds). */
+  issuedAtMs?: number;
 }
 
 interface Discovery {
@@ -46,7 +48,7 @@ export class TokenService {
 
   async signLocal(userId: string, email: string): Promise<{ token: string; expiresAt: Date }> {
     const expiresAt = new Date(Date.now() + this.config.JWT_TTL_SECONDS * 1000);
-    const token = await new SignJWT({ email })
+    const token = await new SignJWT({ email, iat_ms: Date.now() })
       .setProtectedHeader({ alg: "HS256" })
       .setSubject(`local:${userId}`)
       .setIssuer(LOCAL_ISSUER)
@@ -98,6 +100,7 @@ export class TokenService {
       // Some providers send "true"/"false" strings (e.g. Cognito).
       emailVerified: typeof verified === "boolean" ? verified : verified === "true" ? true : verified === "false" ? false : undefined,
       name: typeof payload.name === "string" ? payload.name : undefined,
+      issuedAtMs: typeof payload.iat_ms === "number" ? payload.iat_ms : typeof payload.iat === "number" ? payload.iat * 1000 : undefined,
     };
   }
 

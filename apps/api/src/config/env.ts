@@ -89,6 +89,10 @@ export const envSchema = z
     INTERNAL_API_KEY: z.string().trim().optional().default("").refine((v) => v === "" || v.length >= 24, "INTERNAL_API_KEY must be at least 24 characters"),
     /** Disable rate limiting (automated tests only). */
     DISABLE_RATE_LIMIT: bool,
+    /** Proxy hops in front of the API (Cloud Run's Google front end = 1), so rate limits see each visitor's real IP. */
+    TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(5).default(1),
+    /** Serve the interactive API reference at /api/docs. Always on outside production. */
+    API_DOCS: bool,
   })
   .superRefine((env, ctx) => {
     if (env.AUTH_MODE === "local" && env.JWT_SECRET.length < 32) {

@@ -1,5 +1,6 @@
 import { MARKETS } from "./geo";
 import { z } from "zod";
+import { strongPasswordSchema } from "./password";
 import { PRICE_UNITS, REQUEST_TIMELINES } from "./privacy";
 import {
   CONTACT_METHODS,
@@ -71,7 +72,7 @@ const optionalZip = z
 export const registerSchema = z.object({
   name: trimmed(2, 80),
   email: z.email().transform((v) => v.toLowerCase()),
-  password: z.string().min(8, "Use at least 8 characters").max(128),
+  password: strongPasswordSchema,
 });
 export type RegisterInput = z.infer<typeof registerSchema>;
 
@@ -104,7 +105,7 @@ export type EmailLinkVerifyInput = z.infer<typeof emailLinkVerifySchema>;
 /** Set a password (accounts made by email link or social sign-in) or change it. */
 export const changePasswordSchema = z.object({
   currentPassword: z.string().max(128).optional().transform((v) => (v === "" ? undefined : v)),
-  newPassword: z.string().min(8, "Use at least 8 characters").max(128),
+  newPassword: strongPasswordSchema,
 });
 export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
 

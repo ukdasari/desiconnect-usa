@@ -84,6 +84,7 @@ export class EmailLinkService {
     let user = await this.prisma.user.findUnique({ where: { email: link.email } });
     if (user?.deletedAt) throw invalid();
     const created = !user;
+    if (user) await this.auth.confirmEmailOwnership(user.id);
     user ??= await this.auth.createEmailLinkUser(link.email);
     const session = await this.auth.sessionFor(user.id);
     return { ...session, next: link.next, created };

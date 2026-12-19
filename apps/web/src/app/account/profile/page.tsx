@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AccountNav } from "@/components/account-nav";
-import { DeleteAccount, DeleteAiHistory, PasswordForm, ProfileForm } from "@/components/profile-forms";
+import { DeleteAccount, DeleteAiHistory, PasswordForm, SignOutEverywhere, ProfileForm } from "@/components/profile-forms";
 import { PageHeader } from "@/components/ui";
 import type { BlockedProviderDto } from "@desiconnect/contracts";
 import { unblockProvider } from "@/app/actions/profile";
@@ -31,6 +31,7 @@ export default async function ProfilePage() {
             <section id="password" aria-labelledby="password-h" className="rounded-3xl border border-line bg-surface p-6">
               <h2 id="password-h" className="text-xl font-bold">Password</h2>
               <div className="mt-4"><PasswordForm hasPassword={me.hasPassword} /></div>
+              <div className="mt-6 border-t border-line pt-5"><SignOutEverywhere /></div>
             </section>
           ) : null}
           <section id="privacy" aria-labelledby="privacy-h" className="rounded-3xl border border-line bg-surface p-6">

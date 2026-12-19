@@ -13,9 +13,10 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true, rawBody: true });
   app.useLogger(app.get(Logger));
   configureApp(app, env);
-  SwaggerModule.setup("api/docs", app, buildOpenApi(app), { jsonDocumentUrl: "api/docs/openapi.json" });
+  const docs = env.NODE_ENV !== "production" || env.API_DOCS;
+  if (docs) SwaggerModule.setup("api/docs", app, buildOpenApi(app), { jsonDocumentUrl: "api/docs/openapi.json" });
   await app.listen(env.API_PORT, "0.0.0.0");
-  app.get(Logger).log(`1StopDesi API listening on :${env.API_PORT} (docs at /api/docs)`);
+  app.get(Logger).log(`1StopDesi API listening on :${env.API_PORT}${docs ? " (docs at /api/docs)" : ""}`);
 }
 
 void bootstrap();

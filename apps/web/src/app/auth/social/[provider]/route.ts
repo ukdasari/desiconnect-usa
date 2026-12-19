@@ -1,12 +1,10 @@
+import { safeNext } from "@/lib/safe-next";
 import { siteUrl } from "@/lib/seo";
 import { NextResponse, type NextRequest } from "next/server";
 import { SOCIAL_PROVIDERS, type SocialProvider } from "@desiconnect/contracts";
 import { AUTH_MODE, client, cookieOptions } from "@/lib/oidc";
 import { authorizeUrl, oidcConnections, SOCIAL_COOKIE, socialProviders } from "@/lib/social";
 
-function safeNext(value: string | null) {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/account";
-}
 
 /** Starts "Continue with Google / Facebook / X". */
 export async function GET(req: NextRequest, { params }: { params: Promise<{ provider: string }> }) {

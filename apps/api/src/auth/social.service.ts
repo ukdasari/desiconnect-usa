@@ -98,11 +98,12 @@ export class SocialAuthService {
         throw forbidden(`An account with ${email} already exists. Sign in with your password, then try ${name} again.`);
       }
       await this.prisma.socialIdentity.create({ data: { userId: existing.id, provider: profile.provider, providerUserId: profile.id, email } });
+      await this.auth.confirmEmailOwnership(existing.id);
       await this.audit.log({ actorId: existing.id, action: "user.link_identity", resourceType: "user", resourceId: existing.id, metadata: { provider: profile.provider }, ipAddress: ip });
       return this.auth.sessionFor(existing.id);
     }
 
-    const user = await this.auth.createSocialUser({ email, name: profile.name, provider: profile.provider, providerUserId: profile.id });
+    const user = await this.auth.createSocialUser({ email, name: profile.name, provider: profile.provider, providerUserId: profile.id, emailVerified: profile.emailVerified });
     await this.audit.log({ actorId: user.id, action: "user.register", resourceType: "user", resourceId: user.id, metadata: { provider: profile.provider }, ipAddress: ip });
     return this.auth.sessionFor(user.id);
   }

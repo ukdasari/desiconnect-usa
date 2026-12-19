@@ -1,5 +1,7 @@
 "use server";
 
+import { safeNext } from "@/lib/safe-next";
+
 import { redirect } from "next/navigation";
 import { cookies, headers } from "next/headers";
 import type { SessionDto } from "@desiconnect/contracts";
@@ -11,9 +13,6 @@ import { DEFAULT_MARKET, marketByPath, marketForLocation } from "@desiconnect/co
 import { marketHref } from "@/lib/market-path";
 
 /** Only allow same-site relative redirects after sign-in. */
-function safeNext(value: string | undefined) {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : "/account";
-}
 
 export async function login(_prev: ActionState, fd: FormData): Promise<ActionState> {
   let session: SessionDto;

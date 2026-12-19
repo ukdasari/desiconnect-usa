@@ -90,7 +90,7 @@ export function cookieOptions(maxAgeSeconds?: number) {
   return {
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: process.env.SESSION_COOKIE_SECURE === "true",
+    secure: process.env.SESSION_COOKIE_SECURE ? process.env.SESSION_COOKIE_SECURE === "true" : process.env.NODE_ENV === "production",
     path: "/",
     ...(maxAgeSeconds !== undefined ? { maxAge: maxAgeSeconds } : {}),
   };

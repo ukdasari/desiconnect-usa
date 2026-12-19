@@ -5,7 +5,7 @@ import type { LoginInput, MeDto, RegisterInput, Role, SessionDto } from "@desico
 import { APP_CONFIG, type AppConfig } from "../config/config.module";
 import { PrismaService } from "../common/prisma.service";
 import { AuditService } from "../audit/audit.service";
-import { conflict, forbidden, unauthenticated } from "../common/errors";
+import { conflict, forbidden, tooMany, unauthenticated } from "../common/errors";
 import type { AuthUser } from "./auth.types";
 import { TokenService, type VerifiedClaims } from "./token.service";
 
@@ -31,8 +31,53 @@ export class AuthService {
     );
   }
 
-  private initialRoles(email: string): Role[] {
-    return this.adminEmails.has(email) ? ["CONSUMER", "ADMIN"] : ["CONSUMER"];
+  /** Bootstrap admins get ADMIN only once they've proved they own the address (link, Google, verified OIDC). */
+  private initialRoles(email: string, emailVerified: boolean): Role[] {
+    return emailVerified && this.adminEmails.has(email.toLowerCase()) ? ["CONSUMER", "ADMIN"] : ["CONSUMER"];
+  }
+
+  /** Rejects every sign-in token issued before now (password change, suspension, "sign out everywhere"). */
+  async revokeSessions(userId: string): Promise<void> {
+    await this.prisma.user.update({ where: { id: userId }, data: { tokensValidAfter: new Date() } });
+  }
+
+  /**
+   * Call when a sign-in proved the person owns the email (email link, verified Google/OIDC). If the account
+   * was created with a password but the email was never proved, someone else may have registered it first
+   * ("pre-hijacking"): drop that password and sign out every other session, so only the real owner keeps access.
+   */
+  async confirmEmailOwnership(userId: string): Promise<void> {
+    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { emailVerifiedAt: true, localCredential: { select: { userId: true } } } });
+    if (!user || user.emailVerifiedAt) return;
+    if (user.localCredential) {
+      await this.prisma.localCredential.delete({ where: { userId } });
+      await this.revokeSessions(userId);
+      await this.audit.log({ actorId: userId, action: "user.unverified_password_removed", resourceType: "user", resourceId: userId });
+    }
+    await this.prisma.user.update({ where: { id: userId }, data: { emailVerifiedAt: new Date() } });
+  }
+
+  // Per-account sign-in lockout: after MAX_FAILURES wrong passwords in WINDOW_MS, refuse that email for LOCK_MS.
+  private static readonly MAX_FAILURES = 8;
+  private static readonly WINDOW_MS = 15 * 60_000;
+  private static readonly LOCK_MS = 15 * 60_000;
+  private readonly failures = new Map<string, { count: number; since: number; lockedUntil: number }>();
+
+  private assertNotLocked(email: string) {
+    const f = this.failures.get(email);
+    if (f && f.lockedUntil > Date.now()) {
+      throw tooMany("Too many wrong passwords for this account. Wait 15 minutes, or sign in with an email link instead.");
+    }
+  }
+
+  private recordFailure(email: string) {
+    const now = Date.now();
+    let f = this.failures.get(email);
+    if (!f || now - f.since > AuthService.WINDOW_MS) f = { count: 0, since: now, lockedUntil: 0 };
+    f.count += 1;
+    if (f.count >= AuthService.MAX_FAILURES) f.lockedUntil = now + AuthService.LOCK_MS;
+    this.failures.set(email, f);
+    if (this.failures.size > 50_000) for (const [k, v] of this.failures) if (now - v.since > AuthService.WINDOW_MS && v.lockedUntil < now) this.failures.delete(k);
   }
 
   async register(input: RegisterInput): Promise<SessionDto> {
@@ -46,7 +91,7 @@ export class AuthService {
         authSubject: `local:${id}`,
         email: input.email,
         name: input.name,
-        roles: { create: this.initialRoles(input.email).map((role) => ({ role })) },
+        roles: { create: this.initialRoles(input.email, false).map((role) => ({ role })) },
         localCredential: { create: { passwordHash: await bcrypt.hash(input.password, 12) } },
         consents: { create: [{ type: "TERMS", granted: true }, { type: "PRIVACY", granted: true }] },
       },
@@ -58,11 +103,17 @@ export class AuthService {
 
   async login(input: LoginInput): Promise<SessionDto> {
     if (this.tokens.mode !== "local") throw forbidden("Sign-in is handled by the identity provider");
+    const email = input.email.toLowerCase();
+    this.assertNotLocked(email);
     const user = await this.prisma.user.findUnique({ where: { email: input.email }, include: { ...userInclude, localCredential: true } });
     // Compare against a dummy hash when the user is missing so response time doesn't reveal which emails exist.
     const hash = user?.localCredential?.passwordHash ?? (AuthService.dummyHash ??= bcrypt.hashSync(randomUUID(), 12));
     const ok = await bcrypt.compare(input.password, hash);
-    if (!user || !user.localCredential || !ok || user.deletedAt) throw unauthenticated("Email or password is incorrect");
+    if (!user || !user.localCredential || !ok || user.deletedAt) {
+      this.recordFailure(email);
+      throw unauthenticated("Email or password is incorrect");
+    }
+    this.failures.delete(email);
     return this.session(user);
   }
 
@@ -113,13 +164,14 @@ export class AuthService {
     }
     if (byEmail?.deletedAt) throw unauthenticated("Account not found");
     const user = byEmail
-      ? await this.prisma.user.update({ where: { id: byEmail.id }, data: { authSubject: claims.sub }, include: userInclude })
+      ? await this.prisma.user.update({ where: { id: byEmail.id }, data: { authSubject: claims.sub, emailVerifiedAt: byEmail.emailVerifiedAt ?? new Date() }, include: userInclude })
       : await this.prisma.user.create({
           data: {
             authSubject: claims.sub,
             email,
             name: claims.name ?? null,
-            roles: { create: this.initialRoles(email).map((role) => ({ role })) },
+            roles: { create: this.initialRoles(email, claims.emailVerified === true).map((role) => ({ role })) },
+            emailVerifiedAt: claims.emailVerified === true ? new Date() : null,
             consents: { create: [{ type: "TERMS", granted: true }, { type: "PRIVACY", granted: true }] },
           },
           include: userInclude,
@@ -151,6 +203,7 @@ export class AuthService {
   private async resolveClaims(claims: VerifiedClaims): Promise<AuthUser | null> {
     const user = await this.prisma.user.findUnique({ where: { authSubject: claims.sub }, include: userInclude });
     if (!user || user.deletedAt) return null;
+    if (user.tokensValidAfter && (claims.issuedAtMs === undefined || claims.issuedAtMs < user.tokensValidAfter.getTime())) return null;
     return {
       id: user.id,
       email: user.email,
@@ -168,7 +221,7 @@ export class AuthService {
   }
 
   /** New account from a social sign-in: no password; the linked identity is how they sign in. */
-  async createSocialUser(input: { email: string; name: string | null; provider: string; providerUserId: string }) {
+  async createSocialUser(input: { email: string; name: string | null; provider: string; providerUserId: string; emailVerified: boolean }) {
     const id = randomUUID();
     return this.prisma.user.create({
       data: {
@@ -176,7 +229,8 @@ export class AuthService {
         authSubject: `local:${id}`,
         email: input.email,
         name: input.name,
-        roles: { create: this.initialRoles(input.email).map((role) => ({ role })) },
+        roles: { create: this.initialRoles(input.email, input.emailVerified).map((role) => ({ role })) },
+        emailVerifiedAt: input.emailVerified ? new Date() : null,
         consents: { create: [{ type: "TERMS", granted: true }, { type: "PRIVACY", granted: true }] },
         socialIdentities: { create: { provider: input.provider, providerUserId: input.providerUserId, email: input.email } },
       },
@@ -191,7 +245,8 @@ export class AuthService {
         id,
         authSubject: `local:${id}`,
         email,
-        roles: { create: this.initialRoles(email).map((role) => ({ role })) },
+        roles: { create: this.initialRoles(email, true).map((role) => ({ role })) },
+        emailVerifiedAt: new Date(),
         consents: { create: [{ type: "TERMS", granted: true }, { type: "PRIVACY", granted: true }] },
       },
     });
@@ -203,7 +258,7 @@ export class AuthService {
    * Set a first password, or change it. Changing needs the current password, unless they signed in with an
    * email link in the last 15 minutes (that is the "forgot password" path: the link proved they own the email).
    */
-  async changePassword(userId: string, input: { currentPassword?: string; newPassword: string }): Promise<void> {
+  async changePassword(userId: string, input: { currentPassword?: string; newPassword: string }): Promise<SessionDto> {
     if (this.tokens.mode !== "local") throw forbidden("Passwords are managed by the identity provider");
     const cred = await this.prisma.localCredential.findUnique({ where: { userId } });
     if (cred) {
@@ -220,6 +275,9 @@ export class AuthService {
     const passwordHash = await bcrypt.hash(input.newPassword, 12);
     await this.prisma.localCredential.upsert({ where: { userId }, create: { userId, passwordHash }, update: { passwordHash } });
     await this.audit.log({ actorId: userId, action: cred ? "user.password_changed" : "user.password_set", resourceType: "user", resourceId: userId });
+    // Changing a password signs out every other device (setting a first one doesn't); this request gets a fresh session.
+    if (cred) await this.revokeSessions(userId);
+    return this.sessionFor(userId);
   }
 
   private async session(user: { id: string; email: string }): Promise<SessionDto> {

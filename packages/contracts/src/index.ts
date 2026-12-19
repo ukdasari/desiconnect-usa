@@ -8,3 +8,4 @@ export * from "./alerts";
 export * from "./privacy";
 export * from "./community-events";
 export * from "./compliance";
+export * from "./password";
