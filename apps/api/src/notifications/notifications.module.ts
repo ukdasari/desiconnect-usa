@@ -4,6 +4,7 @@ import type { Job } from "bullmq";
 import { loadEnv } from "../config/env";
 import { EmailService } from "./email.service";
 import { SmsService } from "./sms.service";
+import { StaffAlertsService } from "./staff-alerts.service";
 import { NOTIFICATIONS_QUEUE, NotificationsService, type NotificationJob } from "./notifications.service";
 
 @Processor(NOTIFICATIONS_QUEUE)
@@ -25,7 +26,7 @@ export class NotificationsModule {
     const env = loadEnv();
     const useQueue = !!env.REDIS_URL && !env.NOTIFICATIONS_INLINE;
     if (!useQueue) {
-      return { module: NotificationsModule, providers: [NotificationsService, EmailService, SmsService], exports: [NotificationsService, EmailService, SmsService] };
+      return { module: NotificationsModule, providers: [NotificationsService, EmailService, SmsService, StaffAlertsService], exports: [NotificationsService, EmailService, SmsService, StaffAlertsService] };
     }
     const url = new URL(env.REDIS_URL);
     return {
@@ -42,8 +43,8 @@ export class NotificationsModule {
         }),
         BullModule.registerQueue({ name: NOTIFICATIONS_QUEUE }),
       ],
-      providers: [NotificationsService, EmailService, SmsService, NotificationsWorker],
-      exports: [NotificationsService, EmailService, SmsService],
+      providers: [NotificationsService, EmailService, SmsService, StaffAlertsService, NotificationsWorker],
+      exports: [NotificationsService, EmailService, SmsService, StaffAlertsService],
     };
   }
 }

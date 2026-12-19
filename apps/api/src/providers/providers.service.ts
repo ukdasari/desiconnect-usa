@@ -10,6 +10,7 @@ import { PrismaService } from "../common/prisma.service";
 import { listingSummaryInclude, providerInclude, toListingSummary, toProviderDto } from "../listings/listing.mapper";
 import { ListingsService } from "../listings/listings.service";
 import { GeoService } from "../search/geo.service";
+import { StaffAlertsService } from "../notifications/staff-alerts.service";
 
 @Injectable()
 export class ProvidersService {
@@ -18,6 +19,7 @@ export class ProvidersService {
     private readonly geo: GeoService,
     private readonly audit: AuditService,
     private readonly listings: ListingsService,
+    private readonly staffAlerts: StaffAlertsService,
   ) {}
 
   async onboard(user: AuthUser, input: z.infer<typeof providerOnboardingSchema>): Promise<ProviderDto> {
@@ -61,6 +63,7 @@ export class ProvidersService {
       await this.audit.log({ actorId: user.id, action: "provider.onboard", resourceType: "provider", resourceId: created.id }, tx);
       return created;
     });
+    void this.staffAlerts.providerSubmitted({ businessName: provider.businessName, city: input.city, ownerEmail: user.email, phone: input.phone });
     return toProviderDto(provider);
   }
 

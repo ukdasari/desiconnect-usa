@@ -72,6 +72,8 @@ export const envSchema = z
     PARTNER_AD_MONTH_CENTS: z.coerce.number().int().min(100).default(9900),
     /** Staff inbox for Contact us messages. Empty = email every admin. */
     CONTACT_EMAIL: z.string().optional().default(""),
+    /** Where "waiting for review" alerts go (comma-separated). Falls back to CONTACT_EMAIL, then admins. */
+    MODERATION_EMAIL: z.string().optional().default(""),
     /** Public website address, used for links in emails (alerts, unsubscribe). */
     WEB_URL: z.string().url().default("http://localhost:3000"),
     /** Process notifications synchronously instead of via BullMQ (tests, or when Redis is absent). */

@@ -39,13 +39,24 @@ function eventData<T extends { endAt?: Date; ticketUrl?: string; ticketsEnabled?
   };
 }
 
+import { StaffAlertsService } from "../notifications/staff-alerts.service";
 @Injectable()
 export class ListingsService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly geo: GeoService,
     private readonly audit: AuditService,
+    private readonly staffAlerts: StaffAlertsService,
   ) {}
+
+  /** Tells the team a listing is waiting in the review queue. Never throws. */
+  private async alertStaff(id: string, edited: boolean): Promise<void> {
+    const row = await this.prisma.listing
+      .findUnique({ where: { id }, select: { title: true, category: { select: { name: true } }, location: { select: { city: true } }, provider: { select: { businessName: true } }, owner: { select: { email: true } } } })
+      .catch(() => null);
+    if (!row) return;
+    await this.staffAlerts.listingSubmitted({ id, title: row.title, categoryName: row.category.name, city: row.location?.city ?? null, businessName: row.provider?.businessName ?? null, ownerEmail: row.owner.email }, edited);
+  }
 
   async findOne(idOrSlug: string, viewer: AuthUser | null): Promise<ListingDetailDto> {
     const listing = await this.prisma.listing.findFirst({
@@ -139,6 +150,7 @@ export class ListingsService {
       }
       await this.audit.log({ actorId: user.id, action: "listing.create", resourceType: "listing", resourceId: id, metadata: { status, kind } }, tx);
     });
+    if (status === "PENDING_REVIEW") void this.alertStaff(id, false);
     return this.findOne(id, user);
   }
 
@@ -214,6 +226,7 @@ export class ListingsService {
         tx,
       );
     });
+    if (status === "PENDING_REVIEW" && listing.status !== "PENDING_REVIEW") void this.alertStaff(id, listing.status === "PUBLISHED");
     return this.findOne(id, user);
   }
 
