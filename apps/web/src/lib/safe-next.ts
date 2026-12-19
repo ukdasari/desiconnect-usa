@@ -10,7 +10,8 @@ export function safeNext(value: string | null | undefined, fallback = "/account"
   } catch {
     return fallback;
   }
-  if (!value.startsWith("/") || /[\\\u0000-\u001f\u007f]/.test(decoded) || decoded.startsWith("//")) return fallback;
+  const hasControl = [...decoded].some((c) => c.charCodeAt(0) < 0x20 || c.charCodeAt(0) === 0x7f);
+  if (!value.startsWith("/") || decoded.includes("\\") || hasControl || decoded.startsWith("//")) return fallback;
   try {
     const base = "https://1stopdesi.invalid";
     const url = new URL(value, base);
