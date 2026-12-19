@@ -1038,5 +1038,113 @@
     ],
     "about": "A ghazal evening in Edison with singer Kamran Mehdi Hassan.",
     "source": "https://events.sulekha.com/kamran-mehdi-hassan_tickets_artist_2679"
+  },
+  {
+    "title": "SPANDANA 2027 – Annual Music and Dance Competitions",
+    "organizer": "Karya Siddhi Hanuman Temple",
+    "sub": "kids-family",
+    "city": "Frisco",
+    "state": "TX",
+    "venue": "Karya Siddhi Hanuman Temple",
+    "address": "12030 Independence Pkwy",
+    "startAt": "2027-01-08T18:00:00-06:00",
+    "isFree": false,
+    "priceText": "Participant fees from $35",
+    "languages": [
+      "English"
+    ],
+    "about": "A three-day temple competition for young singers and dancers aged 8 to 20, with prelims on Friday and Saturday and finals on Sunday, January 10.",
+    "source": "https://nada-dfw.org/concerts/ksht-spandana-2027-01-08/"
+  },
+  {
+    "title": "Nada Pratibha 2027",
+    "organizer": "Indian Fine Arts Academy (IFAA DFW)",
+    "sub": "concerts",
+    "city": "Frisco",
+    "state": "TX",
+    "venue": "Collin College Frisco Conference Center",
+    "startAt": "2027-02-20T09:30:00-06:00",
+    "endAt": "2027-02-20T18:00:00-06:00",
+    "isFree": false,
+    "priceText": "Free for IFAA members",
+    "languages": [
+      "Telugu",
+      "Sanskrit",
+      "Tamil"
+    ],
+    "about": "A full day of solo and group Carnatic vocal performances by local music students on the IFAA stage.",
+    "source": "https://nada-dfw.org/concerts/ifaa-nada-pratibha-2027-02-20/"
+  },
+  {
+    "title": "Vadya Pratibha 2027",
+    "organizer": "Indian Fine Arts Academy (IFAA DFW)",
+    "sub": "concerts",
+    "city": "Frisco",
+    "state": "TX",
+    "venue": "Collin College Frisco Conference Center",
+    "startAt": "2027-02-27T10:00:00-06:00",
+    "endAt": "2027-02-27T16:00:00-06:00",
+    "isFree": false,
+    "priceText": "Free for IFAA members",
+    "languages": [
+      "Telugu",
+      "Sanskrit",
+      "Tamil"
+    ],
+    "about": "Students perform solo and group Carnatic instrumental pieces in this daylong IFAA showcase.",
+    "source": "https://nada-dfw.org/concerts/ifaa-vadya-pratibha-2027-02-27/"
+  },
+  {
+    "title": "Vocal Concert – Delhi P Sunder Rajan",
+    "organizer": "Indian Fine Arts Academy (IFAA DFW)",
+    "sub": "concerts",
+    "city": "Frisco",
+    "state": "TX",
+    "venue": "Collin College Frisco Conference Center",
+    "startAt": "2027-03-13T17:00:00-06:00",
+    "endAt": "2027-03-13T20:00:00-06:00",
+    "isFree": false,
+    "priceText": "Free for IFAA members",
+    "languages": [
+      "Telugu",
+      "Sanskrit",
+      "Tamil"
+    ],
+    "about": "Carnatic vocalist Delhi P Sunder Rajan gives an evening concert, following an afternoon of Nirantara performances by local teachers.",
+    "source": "https://nada-dfw.org/concerts/ifaa-delhi-sunder-rajan-2027-03-13/"
+  },
+  {
+    "title": "IFAA All Day Dance Festival (Natya Pratibha) 2027",
+    "organizer": "Indian Fine Arts Academy (IFAA DFW)",
+    "sub": "festivals",
+    "city": "Garland",
+    "state": "TX",
+    "venue": "Plaza Theatre",
+    "address": "521 W State St",
+    "startAt": "2027-03-21T09:30:00-05:00",
+    "endAt": "2027-03-21T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "Free for IFAA members",
+    "languages": [
+      "English"
+    ],
+    "about": "IFAA's annual spring festival fills a full day with Indian classical dance performances in downtown Garland.",
+    "source": "https://nada-dfw.org/concerts/ifaa-dance-festival-2027-03-21/"
+  },
+  {
+    "title": "Funtoos Gujarati Comedy Show",
+    "organizer": "Organizer not listed",
+    "sub": "concerts",
+    "city": "Clifton",
+    "state": "NJ",
+    "venue": "Clifton High School",
+    "startAt": "2027-04-17T19:00:00-04:00",
+    "isFree": false,
+    "priceText": "From $25",
+    "languages": [
+      "Gujarati"
+    ],
+    "about": "An evening of Gujarati comedy at Clifton High School.",
+    "source": "https://events.sulekha.com/jersey-city-nj"
   }
 ]
