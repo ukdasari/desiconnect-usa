@@ -317,13 +317,13 @@ test.describe("service sections", () => {
       ["Realtors", "Realtors", "Buying a home"],
       ["Medical", "Medical", "Pediatrics"],
       ["Attorneys", "Attorneys", "Immigration"],
-      ["Event management", "Event Management", "Decor & mandap"],
+      ["Weddings & events", "Wedding & Event Services", "Decorations"],
       ["Kids & family", "Kids & Family", "Cricket"],
     ] as const) {
       await nav.getByText("Services", { exact: true }).click();
       await nav.getByRole("link", { name: new RegExp(`^${name}`) }).click();
       await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
-      await expect(page.getByRole("navigation", { name: /specialty|Practice area|Event service|Kids activity/ }).getByRole("link", { name: new RegExp(tile) })).toBeVisible();
+      await expect(page.getByRole("navigation", { name: /specialty|Practice area|Event service|Wedding service|Kids activity/ }).getByRole("link", { name: new RegExp(tile) })).toBeVisible();
       await expect(nav.getByRole("link", { name: new RegExp(`^${name}`) })).toBeHidden(); // menu closed after choosing
     }
     await page.goto("/realtors?area=home-buying");

@@ -118,12 +118,13 @@ export function ApplyForm({ listingId, back }: { listingId: string; back: string
   );
 }
 
-export function ReportForm({ listingId, back }: { listingId: string; back: string }) {
+export function ReportForm({ listingId, back, targetType = "LISTING" }: { listingId: string; back: string; targetType?: "LISTING" | "MARKET_POST" }) {
   const [state, action] = useActionState(reportListing, initialState);
   if (state.ok) return <FormMessage state={state} />;
   return (
     <form action={action} className="space-y-3">
       <input type="hidden" name="listingId" value={listingId} />
+      <input type="hidden" name="targetType" value={targetType} />
       <input type="hidden" name="back" value={back} />
       <FormMessage state={state} />
       <Field label="What's wrong?" htmlFor="report-reason">

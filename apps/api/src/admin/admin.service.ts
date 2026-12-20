@@ -192,7 +192,9 @@ export class AdminService {
         ? await this.prisma.listing.count({ where: { id: input.targetId } })
         : input.targetType === "PROVIDER"
           ? await this.prisma.provider.count({ where: { id: input.targetId } })
-          : await this.prisma.review.count({ where: { id: input.targetId } });
+          : input.targetType === "MARKET_POST"
+            ? await this.prisma.marketPost.count({ where: { id: input.targetId, status: { not: "REMOVED" } } })
+            : await this.prisma.review.count({ where: { id: input.targetId } });
     if (!exists) throw notFound("Reported item");
     const report = await this.prisma.report.create({
       data: { reporterId: user.id, targetType: input.targetType, targetId: input.targetId, reason: input.reason, details: input.details ?? null },
@@ -204,11 +206,13 @@ export class AdminService {
     const rows = await this.prisma.report.findMany({ where: { status }, include: { reporter: { select: { email: true } } }, orderBy: { createdAt: "desc" }, take: 200 });
     const listingIds = rows.filter((r) => r.targetType === "LISTING").map((r) => r.targetId);
     const providerIds = rows.filter((r) => r.targetType === "PROVIDER").map((r) => r.targetId);
-    const [listings, providers] = await Promise.all([
+    const postIds = rows.filter((r) => r.targetType === "MARKET_POST").map((r) => r.targetId);
+    const [listings, providers, posts] = await Promise.all([
       this.prisma.listing.findMany({ where: { id: { in: listingIds } }, select: { id: true, title: true } }),
       this.prisma.provider.findMany({ where: { id: { in: providerIds } }, select: { id: true, businessName: true } }),
+      this.prisma.marketPost.findMany({ where: { id: { in: postIds } }, select: { id: true, title: true } }),
     ]);
-    const titles = new Map<string, string>([...listings.map((l) => [l.id, l.title] as const), ...providers.map((p) => [p.id, p.businessName] as const)]);
+    const titles = new Map<string, string>([...listings.map((l) => [l.id, l.title] as const), ...providers.map((p) => [p.id, p.businessName] as const), ...posts.map((p) => [p.id, `Buy & sell: ${p.title}`] as const)]);
     return rows.map((r) => ({
       id: r.id, targetType: r.targetType, targetId: r.targetId, targetTitle: titles.get(r.targetId) ?? null, reason: r.reason,
       details: r.details, status: r.status, createdAt: r.createdAt.toISOString(), reporterEmail: r.reporter.email,
@@ -219,13 +223,15 @@ export class AdminService {
     const report = await this.prisma.report.findUnique({ where: { id } });
     if (!report) throw notFound("Report");
     if (report.status !== "OPEN") throw conflict("Report is already closed");
-    if (input.archiveTarget && report.targetType !== "LISTING") throw badRequest("Only listings can be archived from a report");
+    if (input.archiveTarget && report.targetType !== "LISTING" && report.targetType !== "MARKET_POST") throw badRequest("Only listings and buy & sell posts can be taken down from a report");
     await this.prisma.$transaction(async (tx) => {
       await tx.report.update({
         where: { id },
         data: { status: input.status, resolutionNote: input.resolutionNote ?? null, resolvedById: admin.id, resolvedAt: new Date() },
       });
-      if (input.archiveTarget) {
+      if (input.archiveTarget && report.targetType === "MARKET_POST") {
+        await tx.marketPost.update({ where: { id: report.targetId }, data: { status: "REMOVED" } });
+      } else if (input.archiveTarget) {
         await tx.listing.update({ where: { id: report.targetId }, data: { status: "ARCHIVED", archivedAt: new Date() } });
       }
       await this.audit.log(

@@ -1,20 +1,40 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Camera, ClipboardCheck, Flower2, Hand, Landmark, Music, PartyPopper, Sparkles, Utensils, Flame } from "lucide-react";
+import {
+  BedDouble, Bus, Cake, Camera, Car, ClipboardCheck, CupSoda, Drama, FileCheck2, Flame, Flower, Flower2, Footprints, Gem, Gift, Hand, Landmark,
+  Lightbulb, Mail, Music, PartyPopper, Plane, ShieldCheck, Shirt, Sparkles, Tent, UsersRound, Utensils, Video, Aperture, Sparkle, type LucideIcon,
+} from "lucide-react";
+import { WEDDING_CATEGORIES, WEDDING_EVENT_TYPES, WEDDING_NAV, weddingCategory } from "@desiconnect/contracts";
 import { ProSection, TONES, type ProSectionConfig } from "@/components/pro-section";
 
-export const metadata: Metadata = { title: "Event Management" };
+export const metadata: Metadata = {
+  title: "Wedding & Event Services",
+  description: "Indian wedding vendors near you: venues, caterers, mandap decorators, photographers, bridal makeup, mehendi, priests, DJs, baraat, rentals and more. Filter by Sangeet, Haldi, Pellikuthuru and every other event.",
+};
+
+const ICONS: Record<string, LucideIcon> = {
+  planning: ClipboardCheck, venues: Landmark, catering: Utensils, decor: Flower2, photography: Camera, videography: Video, makeup: Sparkles,
+  mehendi: Hand, religious: Flame, "puja-supplies": Sparkle, flowers: Flower, fashion: Shirt, jewelry: Gem, music: Music, entertainment: Drama,
+  choreography: Footprints, baraat: PartyPopper, transportation: Car, "lighting-av": Lightbulb, "photo-booths": Aperture, rentals: Tent,
+  invitations: Mail, gifts: Gift, sweets: Cake, beverages: CupSoda, accommodation: BedDouble, hospitality: UsersRound, support: ShieldCheck,
+  documentation: FileCheck2, travel: Plane,
+};
+const TONE_CYCLE = [TONES.haldi, TONES.kumkum, TONES.leaf, TONES.peacock];
+const tile = (key: string, i: number) => {
+  const w = weddingCategory(key)!;
+  return { key: w.key, label: w.name, category: w.category, hint: w.hint, icon: ICONS[w.key] ?? Bus, tone: TONE_CYCLE[i % TONE_CYCLE.length]! };
+};
 
 const CONFIG: ProSectionConfig = {
   path: "/event-management",
-  title: "Event Management",
+  title: "Wedding & Event Services",
   icon: PartyPopper,
-  blurb: "Everyone who makes a wedding, sangeet, puja or birthday happen: planners, decorators, caterers, DJs, photographers, mehndi artists, venues and priests.",
-  countNoun: "event vendors listed",
-  areaHeading: "What does your event need?",
-  areaLabel: "Event service",
-  aiPrompt: "Find a decorator and a DJ for a sangeet for 200 guests in {town}",
-  listCta: "List your business",
+  blurb: "Everything for a Desi wedding in {area}: venues, caterers, mandap decor, photographers, bridal makeup, mehendi, priests, DJs, baraat and more, from Nischitartham to the reception.",
+  countNoun: "wedding & event vendors listed",
+  areaHeading: "What does your wedding need?",
+  areaLabel: "Wedding service",
+  aiPrompt: "Find a mandap decorator and a Telugu DJ for a wedding with 300 guests in {town}",
+  listCta: "List your wedding business",
   alertTopic: "event-services",
   license: {
     default: {
@@ -25,17 +45,20 @@ const CONFIG: ProSectionConfig = {
     },
   },
   areas: [
-    { key: "", label: "All event services", category: "event-services,catering", hint: "Every vendor", icon: PartyPopper, tone: TONES.peacock },
-    { key: "event-planners", label: "Event planners", category: "event-planners", hint: "Full planning, day-of", icon: ClipboardCheck, tone: TONES.haldi },
-    { key: "decor", label: "Decor & mandap", category: "decor", hint: "Stage, flowers, rentals", icon: Flower2, tone: TONES.kumkum },
-    { key: "catering", label: "Catering", category: "catering", hint: "Menus, live stations", icon: Utensils, tone: TONES.leaf },
-    { key: "photo-video", label: "Photo & video", category: "photo-video", hint: "Photography, films", icon: Camera, tone: TONES.peacock },
-    { key: "djs-music", label: "DJs & music", category: "djs-music", hint: "DJ, dhol, live bands", icon: Music, tone: TONES.haldi },
-    { key: "mehndi", label: "Mehndi artists", category: "mehndi", hint: "Bridal, party henna", icon: Hand, tone: TONES.leaf },
-    { key: "bridal-makeup", label: "Bridal makeup", category: "bridal-makeup", hint: "Makeup, hair, draping", icon: Sparkles, tone: TONES.kumkum },
-    { key: "venues", label: "Venues", category: "venues", hint: "Banquet halls, outdoor", icon: Landmark, tone: TONES.peacock },
-    { key: "priests", label: "Priests & pandits", category: "priests", hint: "Pujas, weddings, havan", icon: Flame, tone: TONES.haldi },
+    { key: "", label: "All wedding services", category: "event-services,catering,sweets-bakery", hint: "Every vendor", icon: PartyPopper, tone: TONES.peacock },
+    ...WEDDING_NAV.map((k, i) => tile(k, i)),
   ],
+  moreAreas: WEDDING_CATEGORIES.filter((w) => !(WEDDING_NAV as readonly string[]).includes(w.key)).map((w, i) => tile(w.key, i)),
+  moreLabel: `All ${WEDDING_CATEGORIES.length} wedding categories`,
+  tagFilters: (key) => {
+    const w = weddingCategory(key);
+    return [
+      ...(w ? [{ title: `${w.name}: services`, tags: w.services }] : []),
+      { title: "Filter by event", tags: WEDDING_EVENT_TYPES },
+    ];
+  },
+  related: [{ href: "/rentals", label: "Party rentals by the day" }],
+  relatedLabel: "Also:",
 };
 
 export default function EventManagementPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

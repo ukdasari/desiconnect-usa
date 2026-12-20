@@ -42,6 +42,7 @@ export async function SearchView({ path, searchParams, fixed = {}, layout = "row
     zip: hasLocationParam ? p("zip") || undefined : savedLoc.zip,
     radiusMiles: p("radiusMiles") || "40",
     language: p("language") || undefined,
+    tag: p("tag") || undefined,
     verifiedOnly: p("verifiedOnly") || undefined,
     from: p("from") || undefined,
     to: p("to") || undefined,

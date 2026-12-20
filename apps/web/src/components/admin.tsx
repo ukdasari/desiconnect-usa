@@ -54,7 +54,7 @@ export function ResolveReportForm({ id, canArchive }: { id: string; canArchive: 
         <Input id={`rn-${id}`} name="resolutionNote" placeholder="Internal note" className="w-56" />
         <SubmitButton variant="secondary" pendingText="Saving…">Close report</SubmitButton>
       </div>
-      {canArchive ? <Checkbox name="archiveTarget" label="Also archive the listing" /> : null}
+      {canArchive ? <Checkbox name="archiveTarget" label="Also take down the listing or post" /> : null}
     </form>
   );
 }

@@ -10,3 +10,5 @@ export * from "./community-events";
 export * from "./compliance";
 export * from "./password";
 export * from "./rentals";
+export * from "./marketplace";
+export * from "./wedding";

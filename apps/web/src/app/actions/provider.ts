@@ -17,6 +17,7 @@ export async function onboardProvider(_prev: ActionState, fd: FormData): Promise
         phone: str(fd, "phone") ?? "",
         website: str(fd, "website") ?? "",
         categorySlugs: list(fd, "categorySlugs"),
+        services: list(fd, "services"),
         languages: list(fd, "languages"),
         addressLine: str(fd, "addressLine") ?? "",
         city: str(fd, "city") ?? "",
@@ -76,7 +77,7 @@ function listingBody(fd: FormData) {
     contactPhone: str(fd, "contactPhone") ?? "",
     website: str(fd, "website") ?? "",
     priceText: str(fd, "priceText") ?? "",
-    tags: (str(fd, "tags") ?? "").split(",").map((t) => t.trim()).filter(Boolean).slice(0, 10),
+    tags: [...new Set([...list(fd, "weddingTags"), ...(str(fd, "tags") ?? "").split(",").map((t) => t.trim()).filter(Boolean)].map((t) => t.slice(0, 40)))].slice(0, 40),
   };
   const zone = (local?: string) => (local ? localToIso(local, str(fd, "state")) : undefined);
   const extra =

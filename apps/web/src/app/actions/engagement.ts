@@ -94,11 +94,12 @@ export async function reportListing(_prev: ActionState, fd: FormData): Promise<A
   const back = str(fd, "back") ?? "/";
   await requireSignIn(back);
   try {
-    await api("/reports", { method: "POST", body: { targetType: "LISTING", targetId: str(fd, "listingId"), reason: str(fd, "reason") ?? "OTHER", details: str(fd, "details") ?? "" } });
+    const targetType = str(fd, "targetType") === "MARKET_POST" ? "MARKET_POST" : "LISTING";
+    await api("/reports", { method: "POST", body: { targetType, targetId: str(fd, "listingId"), reason: str(fd, "reason") ?? "OTHER", details: str(fd, "details") ?? "" } });
   } catch (err) {
     return fromError(err);
   }
-  return { ok: true, message: "Thanks. Our moderators will review this listing." };
+  return { ok: true, message: `Thanks. Our moderators will review this ${str(fd, "targetType") === "MARKET_POST" ? "post. You won't see this seller's posts any more" : "listing"}.` };
 }
 
 export async function submitReview(_prev: ActionState, fd: FormData): Promise<ActionState> {

@@ -205,6 +205,8 @@ export interface ProviderDto {
   verification: VerificationStatus;
   languages: string[];
   categories: { slug: string; name: string }[];
+  /** Wedding & event service slugs this business offers. */
+  services: string[];
   location: LocationDto | null;
   serviceRadiusMiles: number | null;
   credentials: CredentialDto[];
@@ -300,7 +302,7 @@ export interface RegistrationDto {
 
 export interface ReportDto {
   id: string;
-  targetType: "LISTING" | "PROVIDER" | "REVIEW";
+  targetType: "LISTING" | "PROVIDER" | "REVIEW" | "MARKET_POST";
   targetId: string;
   targetTitle: string | null;
   reason: ReportReason;

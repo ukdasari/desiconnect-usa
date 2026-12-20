@@ -146,6 +146,8 @@ export const searchQuerySchema = z.object({
   zip: optionalZip,
   radiusMiles: z.coerce.number().int().min(1).max(500).default(25),
   language: languageSchema.optional(),
+  /** Exact tag, e.g. a wedding service ("South Indian Catering") or event type ("Sangeet"). */
+  tag: optionalText(40),
   verifiedOnly: queryBool.optional(),
   // events
   from: z.coerce.date().optional(),
@@ -221,7 +223,7 @@ const listingBase = {
   contactPhone: optionalPhone,
   website: optionalUrl,
   priceText: optionalText(80),
-  tags: z.array(trimmed(1, 30)).max(10).default([]),
+  tags: z.array(trimmed(1, 40)).max(40).default([]),
 };
 
 export const createListingSchema = z.object({
@@ -247,7 +249,7 @@ export const updateListingSchema = z.object({
   contactPhone: listingBase.contactPhone,
   website: listingBase.website,
   priceText: listingBase.priceText,
-  tags: z.array(trimmed(1, 30)).max(10).optional(),
+  tags: z.array(trimmed(1, 40)).max(40).optional(),
   event: eventDetailsSchema.optional(),
   job: jobDetailsSchema.optional(),
   property: propertyDetailsSchema.optional(),
@@ -313,6 +315,8 @@ export const providerOnboardingSchema = z.object({
   /** Opt-in WhatsApp number; empty turns the button off. */
   whatsapp: z.union([z.literal(""), phoneSchema]).optional(),
   categorySlugs: z.array(slugSchema).min(1, "Choose at least one category").max(5),
+  /** Wedding & event services the business offers, so one profile shows under each (see WEDDING_CATEGORIES). */
+  services: z.array(slugSchema).max(30).optional(),
   languages: z.array(languageSchema).min(1, "Choose at least one language").max(8),
   addressLine: optionalText(160),
   city: trimmed(2, 80),
@@ -347,7 +351,7 @@ export const moderationDecisionSchema = z
 export type ModerationDecisionInput = z.input<typeof moderationDecisionSchema>;
 
 export const createReportSchema = z.object({
-  targetType: z.enum(["LISTING", "PROVIDER", "REVIEW"]),
+  targetType: z.enum(["LISTING", "PROVIDER", "REVIEW", "MARKET_POST"]),
   targetId: uuidSchema,
   reason: z.enum(REPORT_REASONS),
   details: optionalText(2000),

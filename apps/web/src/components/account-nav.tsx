@@ -6,6 +6,8 @@ const LINKS = [
   { href: "/account/profile", label: "Profile & security" },
   { href: "/account/requests", label: "My requests" },
   { href: "/account/rentals", label: "Rentals" },
+  { href: "/account/marketplace", label: "Buy & sell" },
+  { href: "/account/messages", label: "Messages" },
   { href: "/account/saved", label: "Saved" },
   { href: "/account/alerts", label: "Alerts" },
 ];

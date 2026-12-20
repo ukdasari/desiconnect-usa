@@ -23,6 +23,7 @@ import { initialState, type ActionState } from "@/lib/action-state-client";
 import { enumText } from "@/lib/format";
 import { FormMessage, SubmitButton } from "./forms";
 import { Alert, Checkbox, Field, Input, Select, Textarea } from "./ui";
+import { WEDDING_MANAGED_TAGS, WeddingListingTags, WeddingServicesPicker } from "./wedding";
 
 const e = (s: ActionState, k: string) => s.fieldErrors?.[k];
 const v = (s: ActionState, k: string, fallback = "") => s.values?.[k] ?? fallback;
@@ -81,6 +82,10 @@ export function OnboardingForm({ defaultEmail }: { defaultEmail: string }) {
           </div>
           {e(state, "categorySlugs") ? <p className="mt-1 text-sm font-medium text-kumkum">{e(state, "categorySlugs")?.join(" ")}</p> : null}
         </fieldset>
+        <details className="rounded-2xl border border-line p-4" open={state.values?.services !== undefined}>
+          <summary className="cursor-pointer text-sm font-semibold">Wedding or event vendor? Pick every service you offer</summary>
+          <div className="mt-3"><WeddingServicesPicker legend="Services you offer" /></div>
+        </details>
         <LanguagePicker name="languages" selected={["English"]} legend="Languages you serve customers in" />
         {e(state, "languages") ? <p className="text-sm font-medium text-kumkum">{e(state, "languages")?.join(" ")}</p> : null}
       </section>
@@ -323,9 +328,10 @@ export function ListingForm({ listing, defaultCategory, canPostServices }: { lis
             </Field>
           ) : null}
           <Field label="Search tags (comma separated)" htmlFor="lf-tags">
-            <Input id="lf-tags" name="tags" placeholder="H-1B, weekend appointments" defaultValue={v(state, "tags", listing?.tags.join(", "))} />
+            <Input id="lf-tags" name="tags" placeholder="H-1B, weekend appointments" defaultValue={v(state, "tags", listing?.tags.filter((t) => !WEDDING_MANAGED_TAGS.has(t.toLowerCase())).join(", "))} />
           </Field>
         </div>
+        <WeddingListingTags key={category} category={category} tags={listing?.tags ?? []} />
         <LanguagePicker name="languages" selected={listing?.languages ?? ["English"]} legend="Languages" />
       </section>
 

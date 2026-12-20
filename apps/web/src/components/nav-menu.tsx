@@ -44,7 +44,7 @@ export function NavMenu({ label, items }: { label: string; items: { href: string
         {label}
         <ChevronDown className="size-3.5 transition-transform group-open:rotate-180" aria-hidden />
       </summary>
-      <ul className="absolute left-0 top-full z-40 mt-2 w-64 rounded-2xl border border-line bg-surface p-2 shadow-[0_12px_40px_-12px_rgba(14,59,67,0.35)]">
+      <ul className={cn("absolute left-0 top-full z-40 mt-2 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-line bg-surface p-2 shadow-[0_12px_40px_-12px_rgba(14,59,67,0.35)]", items.length > 8 ? "grid w-[34rem] grid-cols-2 gap-x-1" : "w-64")}>
         {items.map((i) => (
           <li key={i.href}>
             <Link

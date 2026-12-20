@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import type { ProviderDashboardDto, ProviderDto } from "@desiconnect/contracts";
+import { WEDDING_SERVICE_SLUGS } from "@desiconnect/contracts";
 import { getCategory } from "@desiconnect/contracts";
 import type { z } from "zod";
 import type { credentialSubmissionSchema, providerOnboardingSchema, updateProviderSchema } from "@desiconnect/contracts";
@@ -11,6 +12,9 @@ import { listingSummaryInclude, providerInclude, toListingSummary, toProviderDto
 import { ListingsService } from "../listings/listings.service";
 import { GeoService } from "../search/geo.service";
 import { StaffAlertsService } from "../notifications/staff-alerts.service";
+
+/** Keeps only known wedding & event service slugs, without duplicates. */
+const cleanServices = (slugs: string[] | undefined) => [...new Set((slugs ?? []).filter((x) => WEDDING_SERVICE_SLUGS.includes(x)))];
 
 @Injectable()
 export class ProvidersService {
@@ -49,6 +53,7 @@ export class ProvidersService {
           website: input.website ?? null,
           whatsapp: input.whatsapp || null,
           languages: input.languages,
+          services: cleanServices(input.services),
           verification: "PENDING",
           categories: { create: categories.map((c) => ({ categoryId: c.id })) },
           locations: { create: [{ locationId: location.id, serviceRadiusMiles: input.serviceRadiusMiles, isPrimary: true }] },
@@ -76,7 +81,7 @@ export class ProvidersService {
       const renamed = fields.businessName && fields.businessName !== current.businessName;
       await tx.provider.update({
         where: { id: current.id },
-        data: { ...fields, website: fields.website ?? undefined, whatsapp: fields.whatsapp === undefined ? undefined : fields.whatsapp || null, verification: renamed && current.verification === "VERIFIED" ? "PENDING" : undefined },
+        data: { ...fields, services: fields.services === undefined ? undefined : cleanServices(fields.services), website: fields.website ?? undefined, whatsapp: fields.whatsapp === undefined ? undefined : fields.whatsapp || null, verification: renamed && current.verification === "VERIFIED" ? "PENDING" : undefined },
       });
       if (categorySlugs) {
         const cats = await tx.category.findMany({ where: { slug: { in: categorySlugs }, parentId: null, kind: "SERVICE" } });

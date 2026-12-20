@@ -49,6 +49,8 @@ export async function SiteFooter() {
             { href: "/provider/onboarding", label: "List your business" },
             { href: "/provider/listings/new", label: "Post an event, job or rental" },
             { href: "/rentals", label: "Party rentals" },
+            { href: "/marketplace", label: "Buy, sell & free" },
+            { href: "/weddings", label: "Wedding services" },
             { href: "/provider/rentals", label: "Rent out party gear" },
             { href: "/provider", label: "Provider dashboard" },
             { href: mh("/ai"), label: "Ask Desi AI" },

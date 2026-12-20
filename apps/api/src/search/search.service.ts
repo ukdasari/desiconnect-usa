@@ -35,7 +35,8 @@ export class SearchService {
     let kind = query.kind ?? null;
     if (query.category) {
       const slugs = query.category.split(",");
-      where.push(Prisma.sql`(c.slug IN (${Prisma.join(slugs)}) OR pc.slug IN (${Prisma.join(slugs)}))`);
+      // A business that offers several wedding services shows under each of them with one listing.
+      where.push(Prisma.sql`(c.slug IN (${Prisma.join(slugs)}) OR pc.slug IN (${Prisma.join(slugs)}) OR (l.kind = 'SERVICE' AND p.services && ARRAY[${Prisma.join(slugs)}]::text[]))`);
       const kinds = new Set(slugs.map((s) => getCategory(s)?.kind ?? null));
       if (kinds.size === 1) kind ??= [...kinds][0] ?? null;
     }
@@ -77,6 +78,7 @@ export class SearchService {
     if (query.language) {
       where.push(Prisma.sql`(${query.language} = ANY(l.languages) OR ${query.language} = ANY(p.languages))`);
     }
+    if (query.tag) where.push(Prisma.sql`EXISTS (SELECT 1 FROM unnest(l.tags) t WHERE lower(t) = lower(${query.tag}))`);
     if (query.verifiedOnly) where.push(Prisma.sql`p.verification = 'VERIFIED'`);
 
     if (kind === "EVENT" || query.from || query.to) {

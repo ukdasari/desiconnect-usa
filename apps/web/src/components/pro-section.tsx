@@ -46,6 +46,11 @@ export interface ProSectionConfig {
   license: { default: LicenseNote } & Partial<Record<string, LicenseNote>>;
   /** Shown before the general disclaimer (e.g. "For an emergency, call 911."). */
   notePrefix?: string;
+  /** Further areas, listed compactly under the main tiles (no counts). */
+  moreAreas?: ProArea[];
+  moreLabel?: string;
+  /** Tag filter chips for the chosen area (e.g. wedding services and event types). */
+  tagFilters?: (areaKey: string) => { title: string; tags: readonly string[] }[];
   /** Quick links to related pages elsewhere on the site, shown under the tiles. */
   related?: { href: string; label: string }[];
   relatedLabel?: string;
@@ -77,20 +82,23 @@ const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) 
 /** A professionals section (Attorneys, Realtors, Medical): banner, specialty tiles, license note and results. */
 export async function ProSection({ config: c, searchParams }: { config: ProSectionConfig; searchParams: Promise<Params> }) {
   const params = await searchParams;
-  const area = c.areas.find((a) => a.key === one(params.area)) ?? c.areas[0]!;
+  const allAreas = [...c.areas, ...(c.moreAreas ?? [])];
+  const area = allAreas.find((a) => a.key === one(params.area)) ?? c.areas[0]!;
+  const tag = one(params.tag)?.slice(0, 40) || undefined;
   const market = await getMarket();
   const counts = await Promise.all(c.areas.map((a) => countFor(a.category, market)));
   const license = c.license[market.state] ?? c.license.default;
   const Icon = c.icon;
   const headingId = `${c.path.slice(1)}-heading`;
 
-  const href = (key: string) => {
+  const href = (key: string, withTag?: string) => {
     const next = new URLSearchParams();
     for (const k of ["q", "city", "state", "zip", "radiusMiles", "language", "verifiedOnly", "sort"]) {
       const v = one(params[k]);
       if (v) next.set(k, v);
     }
     if (key) next.set("area", key);
+    if (withTag) next.set("tag", withTag);
     const s = next.toString();
     return s ? `${c.path}?${s}` : c.path;
   };
@@ -173,6 +181,37 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
           </nav>
         </section>
 
+        {c.moreAreas?.length ? (
+          <details className="mt-4 rounded-2xl border border-line bg-surface p-4" open={c.moreAreas.some((a) => a.key === area.key)}>
+            <summary className="cursor-pointer font-semibold">{c.moreLabel ?? "More categories"}</summary>
+            <nav aria-label={`More ${c.areaLabel.toLowerCase()} categories`} className="mt-3 flex flex-wrap gap-2">
+              {c.moreAreas.map((a) => (
+                <Link key={a.key} href={href(a.key)} aria-current={a.key === area.key ? "page" : undefined} className={cn("rounded-full border px-3 py-1.5 text-sm font-medium", a.key === area.key ? "border-peacock bg-peacock text-white" : "border-line hover:border-ink-2")}>
+                  {a.label}
+                </Link>
+              ))}
+            </nav>
+          </details>
+        ) : null}
+
+        {c.tagFilters
+          ? c.tagFilters(area.key).map((g) => (
+              <div key={g.title} className="mt-4">
+                <p className="text-sm font-semibold">{g.title}</p>
+                <div className="mt-2 flex gap-2 overflow-x-auto pb-1">
+                  {g.tags.map((t) => {
+                    const on = tag?.toLowerCase() === t.toLowerCase();
+                    return (
+                      <Link key={t} href={href(area.key, on ? undefined : t)} aria-current={on ? "true" : undefined} className={cn("shrink-0 rounded-full border px-3 py-1 text-sm", on ? "border-marigold bg-marigold/20 font-semibold" : "border-line bg-surface hover:border-ink-2")}>
+                        {t}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))
+          : null}
+
         {c.related?.length ? (
           <p className="mt-5 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-ink-2">{c.relatedLabel ?? "See also:"}</span>
@@ -207,7 +246,7 @@ export async function ProSection({ config: c, searchParams }: { config: ProSecti
             path={c.path}
             searchParams={params}
             fixed={{ kind: "SERVICE", category: area.category }}
-            keep={{ area: area.key }}
+            keep={tag ? { area: area.key, tag } : { area: area.key }}
           />
         </div>
       </div>

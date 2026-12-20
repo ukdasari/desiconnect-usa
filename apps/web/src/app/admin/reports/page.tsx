@@ -34,12 +34,12 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
                   <Badge>{enumText(r.targetType)}</Badge>
                 </div>
                 <p className="mt-2 font-semibold">
-                  {r.targetType === "LISTING" ? <Link href={`/admin/listing-redirect/${r.targetId}`} className="hover:underline">{r.targetTitle ?? r.targetId}</Link> : r.targetType === "PROVIDER" ? <Link href={`/providers/${r.targetId}`} className="hover:underline">{r.targetTitle ?? r.targetId}</Link> : r.targetId}
+                  {r.targetType === "LISTING" ? <Link href={`/admin/listing-redirect/${r.targetId}`} className="hover:underline">{r.targetTitle ?? r.targetId}</Link> : r.targetType === "PROVIDER" ? <Link href={`/providers/${r.targetId}`} className="hover:underline">{r.targetTitle ?? r.targetId}</Link> : r.targetType === "MARKET_POST" ? <Link href={`/marketplace/${r.targetId}`} className="hover:underline">{r.targetTitle ?? r.targetId}</Link> : r.targetId}
                 </p>
                 <p className="text-sm text-ink-2">Reported by {r.reporterEmail}, {relativeTime(r.createdAt)}</p>
                 {r.details ? <p className="mt-2 text-sm">{r.details}</p> : null}
               </div>
-              {r.status === "OPEN" ? <ResolveReportForm id={r.id} canArchive={r.targetType === "LISTING"} /> : <Badge>{enumText(r.status)}</Badge>}
+              {r.status === "OPEN" ? <ResolveReportForm id={r.id} canArchive={r.targetType === "LISTING" || r.targetType === "MARKET_POST"} /> : <Badge>{enumText(r.status)}</Badge>}
             </li>
           ))}
         </ul>

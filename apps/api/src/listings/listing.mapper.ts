@@ -164,6 +164,7 @@ export function toProviderDto(p: Prisma.ProviderGetPayload<{ include: typeof pro
     verification: p.verification,
     languages: p.languages,
     categories: p.categories.map((c) => ({ slug: c.category.slug, name: c.category.name })),
+    services: p.services ?? [],
     location: primary ? toLocationDto(primary.location) : null,
     serviceRadiusMiles: primary?.serviceRadiusMiles ?? null,
     credentials: p.credentials.map(toCredentialDto),
