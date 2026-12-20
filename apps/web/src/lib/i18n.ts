@@ -29,6 +29,8 @@ const STRINGS = {
   "nav.homeServices.hint": { en: "Roofing, plumbing, AC, remodeling, lawn", te: "పైకప్పు, ప్లంబింగ్, AC, పునర్నిర్మాణం, లాన్", hi: "छत, प्लंबिंग, AC, रीमॉडलिंग, लॉन" },
   "nav.auto": { en: "Auto services", te: "కార్ సేవలు", hi: "कार सेवाएं" },
   "nav.nriServices": { en: "India & NRI services", te: "ఇండియా & NRI సేవలు", hi: "भारत और NRI सेवाएं" },
+  "nav.rentals": { en: "Party rentals", te: "పార్టీ అద్దెలు", hi: "पार्टी रेंटल" },
+  "nav.rentals.hint": { en: "Chairs, tables, decor, stands, DJ and sound", te: "కుర్చీలు, టేబుళ్లు, అలంకరణ, స్టాండ్‌లు, DJ & సౌండ్", hi: "कुर्सियाँ, टेबल, सजावट, स्टैंड, DJ और साउंड" },
   "nav.parentsSeniors": { en: "Parents & seniors", te: "తల్లిదండ్రులు & వృద్ధులు", hi: "माता-पिता और वरिष्ठ" },
   "nav.nriServices.hint": { en: "OCI, passport renewal, PAN and Aadhaar help, NRI tax", te: "OCI, పాస్‌పోర్ట్ రెన్యూవల్, PAN, ఆధార్ సహాయం, NRI పన్ను", hi: "OCI, पासपोर्ट नवीनीकरण, PAN और आधार सहायता, NRI टैक्स" },
   "nav.parentsSeniors.hint": { en: "Travel companions, airport help, adult day care, caregivers", te: "ప్రయాణ సహచరులు, విమానాశ్రయ సహాయం, పెద్దల డే కేర్, సంరక్షకులు", hi: "यात्रा साथी, एयरपोर्ट सहायता, वयस्क डे केयर, देखभालकर्ता" },

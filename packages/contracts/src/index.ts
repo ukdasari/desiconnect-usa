@@ -9,3 +9,4 @@ export * from "./privacy";
 export * from "./community-events";
 export * from "./compliance";
 export * from "./password";
+export * from "./rentals";

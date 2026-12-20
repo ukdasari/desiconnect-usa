@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Camera, ClipboardCheck, Flower2, Hand, Landmark, Music, PartyPopper, Sparkles, Utensils, Flame } from "lucide-react";
 import { ProSection, TONES, type ProSectionConfig } from "@/components/pro-section";
@@ -38,5 +39,18 @@ const CONFIG: ProSectionConfig = {
 };
 
 export default function EventManagementPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  return <ProSection config={CONFIG} searchParams={searchParams} />;
+  return (
+    <>
+      <ProSection config={CONFIG} searchParams={searchParams} />
+      <div className="mx-auto max-w-6xl px-4 pb-10">
+        <Link href="/rentals" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-marigold/50 bg-marigold/10 p-5 hover:border-marigold">
+          <span>
+            <span className="block font-bold">Need chairs, tables, decor or a DJ setup?</span>
+            <span className="text-sm text-ink-2">Rent from local shops by the day. Pick dates, see what&apos;s free, request pickup or delivery.</span>
+          </span>
+          <span className="font-semibold text-peacock">Party rentals →</span>
+        </Link>
+      </div>
+    </>
+  );
 }

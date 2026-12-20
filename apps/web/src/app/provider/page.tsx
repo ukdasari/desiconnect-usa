@@ -50,6 +50,7 @@ export default async function ProviderDashboard({ searchParams }: { searchParams
         <ButtonLink href="/provider/inquiries" variant="secondary">Requests{stats.newInquiries ? ` (${stats.newInquiries} new)` : ""}</ButtonLink>
         {provider ? <ButtonLink href="/provider/appointments" variant="secondary">Bookings</ButtonLink> : null}
         {provider ? <ButtonLink href="/provider/whatsapp" variant="secondary">WhatsApp button</ButtonLink> : null}
+        {provider ? <ButtonLink href="/provider/rentals" variant="secondary">Rental shop</ButtonLink> : null}
         <ButtonLink href="/provider/listings/new"><Plus className="size-4" aria-hidden />New listing</ButtonLink>
       </PageHeader>
 

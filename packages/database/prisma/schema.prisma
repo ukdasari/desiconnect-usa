@@ -284,6 +284,7 @@ model User {
   reviewedClaims      ListingClaim[]       @relation("ClaimReviewer")
   alerts              Alert[]
   socialIdentities    SocialIdentity[]
+  rentalRequests      RentalRequest[]
 
   @@map("users")
 }
@@ -410,37 +411,51 @@ model Category {
 // ---------------------------------------------------------------- providers
 
 model Provider {
-  id               String             @id @default(uuid()) @db.Uuid
-  ownerId          String             @db.Uuid
-  businessName     String
-  description      String
-  email            String
-  phone            String
-  website          String?
+  id                     String             @id @default(uuid()) @db.Uuid
+  ownerId                String             @db.Uuid
+  businessName           String
+  description            String
+  email                  String
+  phone                  String
+  website                String?
   /// Opt-in: shown on listings as a "Chat on WhatsApp" button. Null = off.
-  whatsapp         String?
-  languages        String[]           @default([])
-  verification     VerificationStatus @default(UNVERIFIED)
-  verificationNote String?
-  verifiedAt       DateTime?          @db.Timestamptz(3)
-  isDemo           Boolean            @default(false)
+  whatsapp               String?
+  languages              String[]           @default([])
+  verification           VerificationStatus @default(UNVERIFIED)
+  verificationNote       String?
+  verifiedAt             DateTime?          @db.Timestamptz(3)
+  isDemo                 Boolean            @default(false)
   /// Online booking: customers pick a time from bookingHours (America/Chicago).
-  bookingEnabled   Boolean            @default(false)
+  bookingEnabled         Boolean            @default(false)
+  /// Party Rentals shop (chairs, tables, decor…): customers request dates and items, the business confirms.
+  rentalsEnabled         Boolean            @default(false)
+  rentalPickup           Boolean            @default(true)
+  rentalDelivery         Boolean            @default(false)
+  rentalDeliveryFeeCents Int?
+  rentalMinOrderCents    Int?
+  rentalLeadDays         Int                @default(2)
+  rentalPickupArea       String?
+  rentalNotes            String?
+  /// Metro the shop serves (from its primary location when rentals are turned on).
+  rentalMarket           String             @default("dfw")
   /// { mon: ["09:00","17:00"], tue: [...], ... }; a missing day means closed.
-  bookingHours     Json?
-  slotMinutes      Int                @default(30)
-  createdAt        DateTime           @default(now()) @db.Timestamptz(3)
-  updatedAt        DateTime           @updatedAt @db.Timestamptz(3)
-  deletedAt        DateTime?          @db.Timestamptz(3)
+  bookingHours           Json?
+  slotMinutes            Int                @default(30)
+  createdAt              DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt              DateTime           @updatedAt @db.Timestamptz(3)
+  deletedAt              DateTime?          @db.Timestamptz(3)
 
-  owner        User                 @relation(fields: [ownerId], references: [id])
-  categories   ProviderCategory[]
-  locations    ProviderLocation[]
-  credentials  ProviderCredential[]
-  listings     Listing[]
-  appointments Appointment[]
-  claims       ListingClaim[]
-  blockedBy    UserBlock[]
+  owner          User                 @relation(fields: [ownerId], references: [id])
+  categories     ProviderCategory[]
+  locations      ProviderLocation[]
+  credentials    ProviderCredential[]
+  listings       Listing[]
+  appointments   Appointment[]
+  claims         ListingClaim[]
+  rentalItems    RentalItem[]
+  rentalPackages RentalPackage[]
+  rentalRequests RentalRequest[]
+  blockedBy      UserBlock[]
 
   /// One business profile per owner for the MVP.
   @@unique([ownerId])
@@ -551,7 +566,8 @@ model Listing {
   featuredUntil DateTime?     @db.Timestamptz(3)
   stats         ListingStat[]
 
-  blockedBy      ListingBlock[]
+  blockedBy ListingBlock[]
+
   @@index([categoryId, status])
   @@index([status, kind, publishedAt])
   @@index([ownerId])
@@ -1020,14 +1036,14 @@ model ListingStat {
 
 /// Back-and-forth messages on a request, after the first message.
 model InquiryMessage {
-  id        String   @id @default(uuid()) @db.Uuid
-  inquiryId String   @db.Uuid
-  authorId  String   @db.Uuid
-  body      String
+  id          String   @id @default(uuid()) @db.Uuid
+  inquiryId   String   @db.Uuid
+  authorId    String   @db.Uuid
+  body        String
   /// A price quote from the business, in cents, and how it is charged (TOTAL, HOUR, ...).
   amountCents Int?
   priceUnit   String?
-  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
 
   inquiry Inquiry @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
 
@@ -1077,4 +1093,115 @@ model PartnerAd {
   @@index([status, endsAt])
   @@index([market, status])
   @@map("partner_ads")
+}
+
+enum RentalRequestStatus {
+  REQUESTED
+  CONFIRMED
+  DECLINED
+  CANCELLED
+  COMPLETED
+}
+
+/// Something a business rents out: 200 white chairs, 20 round tables, a DJ setup.
+model RentalItem {
+  id           String   @id @default(uuid()) @db.Uuid
+  providerId   String   @db.Uuid
+  name         String
+  description  String   @default("")
+  category     String
+  priceCents   Int
+  depositCents Int?
+  /// How many the business owns; confirmed requests hold some of them on their dates.
+  quantity     Int
+  photoKey     String?
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  provider Provider            @relation(fields: [providerId], references: [id])
+  packages RentalPackageItem[]
+  lines    RentalRequestLine[]
+
+  @@index([providerId, active])
+  @@index([category])
+  @@map("rental_items")
+}
+
+/// A bundle priced together, e.g. "Sangeet package: 50 chairs, 6 tables, stage, DJ".
+model RentalPackage {
+  id          String   @id @default(uuid()) @db.Uuid
+  providerId  String   @db.Uuid
+  name        String
+  description String   @default("")
+  priceCents  Int
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+
+  provider Provider            @relation(fields: [providerId], references: [id])
+  items    RentalPackageItem[]
+  lines    RentalRequestLine[]
+
+  @@index([providerId, active])
+  @@map("rental_packages")
+}
+
+model RentalPackageItem {
+  packageId String @db.Uuid
+  itemId    String @db.Uuid
+  quantity  Int
+
+  package RentalPackage @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  item    RentalItem    @relation(fields: [itemId], references: [id])
+
+  @@id([packageId, itemId])
+  @@map("rental_package_items")
+}
+
+/// A customer's request for items on dates; the business confirms or declines it and takes payment directly.
+model RentalRequest {
+  id               String              @id @default(uuid()) @db.Uuid
+  providerId       String              @db.Uuid
+  requesterId      String              @db.Uuid
+  startDate        DateTime            @db.Date
+  endDate          DateTime            @db.Date
+  fulfillment      String
+  address          String?
+  eventType        String?
+  notes            String?
+  phone            String?
+  status           RentalRequestStatus @default(REQUESTED)
+  subtotalCents    Int
+  deliveryFeeCents Int                 @default(0)
+  totalCents       Int
+  sellerNote       String?
+  createdAt        DateTime            @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime            @default(now()) @updatedAt @db.Timestamptz(3)
+
+  provider  Provider            @relation(fields: [providerId], references: [id])
+  requester User                @relation(fields: [requesterId], references: [id])
+  lines     RentalRequestLine[]
+
+  @@index([providerId, startDate])
+  @@index([requesterId, createdAt])
+  @@map("rental_requests")
+}
+
+model RentalRequestLine {
+  id                   String  @id @default(uuid()) @db.Uuid
+  requestId            String  @db.Uuid
+  itemId               String? @db.Uuid
+  packageId            String? @db.Uuid
+  name                 String
+  quantity             Int
+  unitPricePerDayCents Int
+  lineTotalCents       Int
+
+  request RentalRequest  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  item    RentalItem?    @relation(fields: [itemId], references: [id])
+  package RentalPackage? @relation(fields: [packageId], references: [id])
+
+  @@index([requestId])
+  @@map("rental_request_lines")
 }

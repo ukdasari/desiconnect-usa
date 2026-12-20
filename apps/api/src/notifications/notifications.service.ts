@@ -32,6 +32,10 @@ export interface NotificationJob {
     | "appointment.confirmed"
     | "appointment.cancelled"
     | "appointment.cancelled_by_customer"
+    | "rental.requested"
+    | "rental.confirmed"
+    | "rental.declined"
+    | "rental.cancelled_by_customer"
     | "review.request"
     | "partner_ad.review"
     | "partner_ad.approved"
@@ -56,6 +60,10 @@ const LINKS: Record<string, { path: string; label: string }> = {
   "partner_ad.approved": { path: "/provider/partner", label: "See your partner ad" },
   "partner_ad.rejected": { path: "/provider/partner", label: "See your partner ad" },
   "appointment.requested": { path: "/provider/appointments", label: "Confirm the booking" },
+  "rental.requested": { path: "/provider/rentals/requests", label: "Confirm or decline" },
+  "rental.confirmed": { path: "/account/rentals", label: "See your rental" },
+  "rental.declined": { path: "/rentals", label: "Browse Party Rentals" },
+  "rental.cancelled_by_customer": { path: "/provider/rentals/requests", label: "See your requests" },
   "appointment.confirmed": { path: "/account", label: "See your bookings" },
   "appointment.cancelled": { path: "/account", label: "Open your dashboard" },
   "appointment.cancelled_by_customer": { path: "/provider/appointments", label: "See your bookings" },

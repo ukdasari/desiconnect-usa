@@ -5,6 +5,7 @@ const LINKS = [
   { href: "/account", label: "Dashboard" },
   { href: "/account/profile", label: "Profile & security" },
   { href: "/account/requests", label: "My requests" },
+  { href: "/account/rentals", label: "Rentals" },
   { href: "/account/saved", label: "Saved" },
   { href: "/account/alerts", label: "Alerts" },
 ];

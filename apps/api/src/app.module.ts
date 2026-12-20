@@ -6,6 +6,7 @@ import { LoggerModule } from "nestjs-pino";
 import { randomUUID } from "node:crypto";
 import { AiModule } from "./ai/ai.controller";
 import { BookingModule } from "./booking/booking.controller";
+import { RentalsModule } from "./rentals/rentals.controller";
 import { PaymentsModule } from "./payments/payments.controller";
 import { AuditModule } from "./audit/audit.service";
 import { AuthModule } from "./auth/auth.module";
@@ -59,6 +60,7 @@ const env = loadEnv();
     ClaimsModule,
     AlertsModule,
     BookingModule,
+    RentalsModule,
     CommunityEventsModule,
     PaymentsModule,
     AiModule,
