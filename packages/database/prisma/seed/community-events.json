@@ -819,26 +819,6 @@
     "source": "https://events.sulekha.com/new-year-s-eve_event-in_lawrence-township-nj_403100"
   },
   {
-    "title": "Vaikunta Ekadashi 2026 at Radha Krishna Temple",
-    "organizer": "Radha Krishna Temple of Dallas",
-    "sub": "religious",
-    "city": "Allen",
-    "state": "TX",
-    "venue": "Radha Krishna Temple of Dallas",
-    "address": "1450 N. Watters Road",
-    "startAt": "2026-12-20T06:00:00-06:00",
-    "isFree": false,
-    "priceText": "Sevas from $51",
-    "languages": [
-      "Sanskrit",
-      "Telugu",
-      "Tamil",
-      "English"
-    ],
-    "about": "The temple opens the Vaikunta Dwaram for early-morning darshan, followed by Vishnu Sahasranama chanting and an evening Swarna Pushparchana. A Seven Doors activity is planned for children.",
-    "source": "https://www.radhakrishnatemple.net/dhanurmas-puja"
-  },
-  {
     "title": "Sri Goda Devi Kalyanotsavam 2027",
     "organizer": "Radha Krishna Temple of Dallas",
     "sub": "religious",
@@ -1165,5 +1145,117 @@
     ],
     "about": "An annual Christmas gathering for Indian Christian families and churches across Dallas–Fort Worth, with worship, carols, fellowship and activities for kids.",
     "source": "https://www.eknazar.com/dallas/Events/mviewevent-id-168597/dfw-united-indian-christmas-2026-collin-college-frisco-campus-frisco-tx.htm"
+  },
+  {
+    "title": "Ardra Darshanam 2026 – Dhanu Masa Thiruvathira",
+    "organizer": "Sri Ganesha Temple Plano",
+    "sub": "religious",
+    "city": "Plano",
+    "state": "TX",
+    "venue": "Sri Ganesha Temple Plano",
+    "startAt": "2026-12-24T16:00:00-06:00",
+    "isFree": false,
+    "priceText": "Contact the temple for seva details",
+    "languages": [
+      "Sanskrit",
+      "Tamil",
+      "English"
+    ],
+    "about": "The temple observes Ardra Darshanam, the Thiruvathira festival of Lord Nataraja in the month of Dhanu. Devotees can join the evening observances at the Plano temple.",
+    "source": "https://desi.net/dallas/events/1152448"
+  },
+  {
+    "title": "Maha Mandala Puja 2026 – Mandala Masa Samarpanam",
+    "organizer": "Sri Ganesha Temple Plano",
+    "sub": "religious",
+    "city": "Plano",
+    "state": "TX",
+    "venue": "Sri Ganesha Temple Plano",
+    "startAt": "2026-12-26T13:00:00-06:00",
+    "isFree": false,
+    "priceText": "Contact the temple for seva details",
+    "languages": [
+      "Sanskrit",
+      "Malayalam",
+      "Tamil",
+      "English"
+    ],
+    "about": "The temple marks the close of the Mandala season with the Maha Mandala Puja. Devotees can attend the afternoon puja in Plano.",
+    "source": "https://desi.net/dallas/events/898098"
+  },
+  {
+    "title": "DMA Family Xmas/New Year Event",
+    "organizer": "Dallas Malayalee Association",
+    "sub": "kids-family",
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Venue to be announced",
+    "startAt": "2026-12-29T18:00:00-06:00",
+    "endAt": "2026-12-29T21:00:00-06:00",
+    "isFree": false,
+    "priceText": "See the organizer for tickets",
+    "languages": [
+      "Malayalam",
+      "English"
+    ],
+    "about": "The Dallas Malayalee Association hosts a family evening to celebrate Christmas and the New Year. The venue is still to be announced.",
+    "source": "https://desi.net/dallas/events/450"
+  },
+  {
+    "title": "Shree Satyanarayan Pooja",
+    "organizer": "JayMahadev",
+    "sub": "religious",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Golden Era Adult Day Care, Unit 2",
+    "address": "23 Nevsky St",
+    "startAt": "2027-01-09T15:30:00-05:00",
+    "endAt": "2027-01-09T20:00:00-05:00",
+    "isFree": true,
+    "languages": [
+      "Hindi",
+      "Gujarati",
+      "Sanskrit"
+    ],
+    "about": "A community Satyanarayan pooja with aarti, live bhajans and a prasad meal, open to families. Attendance is free but organizers ask guests to register ahead.",
+    "source": "https://allevents.in/edison/shree-satyarayan-pooja/200031324858148"
+  },
+  {
+    "title": "Unmasked: Breaking Stigma, Building Support",
+    "organizer": "Roshni Council",
+    "sub": "networking",
+    "city": "Richardson",
+    "state": "TX",
+    "venue": "Venue to be announced",
+    "address": "1900 Jay Ell Dr",
+    "startAt": "2027-01-29T08:30:00-06:00",
+    "endAt": "2027-01-29T15:30:00-06:00",
+    "isFree": false,
+    "priceText": "From $50",
+    "languages": [
+      "English"
+    ],
+    "about": "A one-day conference on South Asian mental health with sessions, networking, community resources and lunch. Licensed professionals can earn continuing education hours, and proceeds support Roshni Council.",
+    "source": "https://www.zeffy.com/en-US/ticketing/unmasked-breaking-stigma-building-support"
+  },
+  {
+    "title": "Sri Bhadrachala Ramadasu Jayanthi 2027",
+    "organizer": "Karya Siddhi Hanuman Temple",
+    "sub": "religious",
+    "city": "Frisco",
+    "state": "TX",
+    "venue": "Karya Siddhi Hanuman Temple – Main Hall",
+    "address": "12030 Independence Pkwy",
+    "startAt": "2027-01-31T15:00:00-06:00",
+    "endAt": "2027-01-31T17:00:00-06:00",
+    "isFree": false,
+    "priceText": "Contact the temple for details",
+    "languages": [
+      "Telugu",
+      "Sanskrit",
+      "English"
+    ],
+    "about": "The temple's annual celebration of Bhakta Ramadasu with group renditions of his kirtanas by vocalists and instrumentalists. Participation is open to all through registration by January 17.",
+    "source": "https://dallashanuman.org/cultural-programs/ramadasu-jayanti-2027"
   }
 ]
