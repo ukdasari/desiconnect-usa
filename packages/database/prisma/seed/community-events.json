@@ -1,41 +1,5 @@
 [
   {
-    "title": "Bhai Please by Jittin – Standup Comedy",
-    "organizer": "Komic Karma Entertainment LLC",
-    "sub": "concerts",
-    "city": "North Brunswick",
-    "state": "NJ",
-    "venue": "Komic Karma Club",
-    "address": "774 Shoppes Boulevard",
-    "startAt": "2026-12-19T20:30:00-05:00",
-    "isFree": false,
-    "priceText": "From $25",
-    "languages": [
-      "Hindi",
-      "English"
-    ],
-    "about": "Comedian Jittin performs his stand-up set Bhai Please at North Brunswick's Komic Karma Club.",
-    "source": "https://simplydesi.us/event/bhai-please-by-jittin-standup-comedy-in-new-jersey-new-jersey"
-  },
-  {
-    "title": "Inder Sahani Live Stand-Up Comedy",
-    "organizer": "The Cosmic Events",
-    "sub": "concerts",
-    "city": "Coppell",
-    "state": "TX",
-    "venue": "Coppell High School",
-    "address": "185 W Parkway Blvd",
-    "startAt": "2026-12-19T20:00:00-06:00",
-    "endAt": "2026-12-19T21:30:00-06:00",
-    "isFree": false,
-    "priceText": "From $25",
-    "languages": [
-      "Hindi"
-    ],
-    "about": "An evening of Hindi stand-up comedy with Inder Sahani in the Dallas–Fort Worth area. Doors open an hour before the show.",
-    "source": "https://events.sulekha.com/inder-sahani-live-stand-up-comedy-in-tx_event-in_coppell-tx_403191"
-  },
-  {
     "title": "Bollywood Night – Jingle Jhatka 3.0",
     "organizer": "Bollywood Bash",
     "sub": "concerts",
@@ -1183,5 +1147,23 @@
     ],
     "about": "A collective Sri Satyanarayana pooja held on the full-moon day at the Shri Krishna Vrundavana temple in Edison. Devotees and families can take part in the evening worship.",
     "source": "https://www.krishnavrunda.org/events.php"
+  },
+  {
+    "title": "DFW United Indian Christmas 2026",
+    "organizer": "ICD Dallas Team",
+    "sub": "religious",
+    "city": "Frisco",
+    "state": "TX",
+    "venue": "Collin College Frisco Campus",
+    "address": "9700 Wade Boulevard",
+    "startAt": "2026-12-23T17:00:00-06:00",
+    "endAt": "2026-12-23T22:00:00-06:00",
+    "isFree": false,
+    "priceText": "Tickets and registration via the listing",
+    "languages": [
+      "English"
+    ],
+    "about": "An annual Christmas gathering for Indian Christian families and churches across Dallas–Fort Worth, with worship, carols, fellowship and activities for kids.",
+    "source": "https://www.eknazar.com/dallas/Events/mviewevent-id-168597/dfw-united-indian-christmas-2026-collin-college-frisco-campus-frisco-tx.htm"
   }
 ]
