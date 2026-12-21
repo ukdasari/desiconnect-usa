@@ -838,23 +838,6 @@
     "source": "https://www.radhakrishnatemple.net/dhanurmas-puja"
   },
   {
-    "title": "Inder Sahani Live in New Jersey – Hindi Stand-Up Comedy Show",
-    "organizer": "Event organizer on Sulekha Events",
-    "sub": "concerts",
-    "city": "North Brunswick",
-    "state": "NJ",
-    "venue": "Komic Karma Club",
-    "address": "774 Shoppes Boulevard",
-    "startAt": "2026-12-20T19:00:00-05:00",
-    "isFree": false,
-    "priceText": "From $39",
-    "languages": [
-      "Hindi"
-    ],
-    "about": "Comedian Inder Sahani brings his Hindi stand-up show to the Komic Karma Club in North Brunswick.",
-    "source": "https://events.sulekha.com/new-jersey-area"
-  },
-  {
     "title": "Desi Rumba – Indo Latin Party",
     "organizer": "TRANZ Music Events",
     "sub": "concerts",
@@ -1257,5 +1240,22 @@
     ],
     "about": "The temple's annual celebration of Bhakta Ramadasu with group renditions of his kirtanas by vocalists and instrumentalists. Participation is open to all through registration by January 17.",
     "source": "https://dallashanuman.org/cultural-programs/ramadasu-jayanti-2027"
+  },
+  {
+    "title": "Dallas Comedy Club Presents: BK Sharad",
+    "organizer": "Dallas Comedy Club",
+    "sub": "concerts",
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Dallas Comedy Club",
+    "address": "3036 Elm Street",
+    "startAt": "2027-02-20T19:30:00-06:00",
+    "isFree": false,
+    "priceText": "See listing for ticket prices",
+    "languages": [
+      "English"
+    ],
+    "about": "Stand-up from Boulder-based comic BK Sharad, whose material draws on growing up as a first-generation Indian American millennial. A second show follows the same night at 9:30 PM.",
+    "source": "https://www.eknazar.com/dallas/Events/mviewevent-id-168490/dallas-comedy-club-presents-bk-sharad-730-pm-dallas-comedy-club-dallas-tx.htm"
   }
 ]
