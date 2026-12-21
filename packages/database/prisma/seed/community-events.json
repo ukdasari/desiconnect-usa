@@ -1257,5 +1257,59 @@
     ],
     "about": "Stand-up from Boulder-based comic BK Sharad, whose material draws on growing up as a first-generation Indian American millennial. A second show follows the same night at 9:30 PM.",
     "source": "https://www.eknazar.com/dallas/Events/mviewevent-id-168490/dallas-comedy-club-presents-bk-sharad-730-pm-dallas-comedy-club-dallas-tx.htm"
+  },
+  {
+    "title": "Rasoi NYE 2027 Grand Celebration",
+    "organizer": "Rinku Saggar",
+    "sub": "festivals",
+    "city": "Monmouth Junction",
+    "state": "NJ",
+    "venue": "Rasoi III",
+    "address": "620 Georges Road",
+    "startAt": "2026-12-31T19:00:00-05:00",
+    "endAt": "2027-01-01T01:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $80",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A New Year's Eve dinner party with live Indian food stations, a DJ and a belly dance performance. Kids get face painting, games and balloon twisting.",
+    "source": "https://simplydesi.us/event/rasoi-nye-2027-grand-celebration-live-dj-belly-dance-foods-kids-entertainment-new-jersey-new-jersey"
+  },
+  {
+    "title": "Sham-e-Ghazal with Sankumani – Valentine's Dinner Concert",
+    "organizer": "Treat For Your Soul",
+    "sub": "concerts",
+    "city": "Franklin Park",
+    "state": "NJ",
+    "venue": "Spice Rack Indian Fusion",
+    "address": "3079 State Route 27",
+    "startAt": "2027-02-13T18:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $120",
+    "languages": [
+      "Hindi",
+      "Urdu"
+    ],
+    "about": "A Valentine's evening of ghazals sung by Sankumani, served alongside dinner. Tickets are non-refundable unless the show is cancelled.",
+    "source": "https://simplydesi.us/event/shameghazal-with-sankumani-valentines-dinner-concert-new-jersey"
+  },
+  {
+    "title": "Shubha Mudgal Live at NJPAC",
+    "organizer": "New Jersey Performing Arts Center",
+    "sub": "concerts",
+    "city": "Newark",
+    "state": "NJ",
+    "venue": "New Jersey Performing Arts Center",
+    "address": "One Center Street",
+    "startAt": "2027-03-26T20:00:00-04:00",
+    "isFree": false,
+    "priceText": "See listing for ticket prices",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "Padma Shri vocalist Shubha Mudgal performs Hindustani classical khayal and thumri along with some of her pop and fusion work. Tickets are sold through NJPAC and Ticketmaster.",
+    "source": "https://www.newjerseystage.com/articles3/2026/12/19/acclaimed-indian-vocalist-shubha-mudgal-to-bring-the-rich-musical-traditions-of-india-to-njpac/"
   }
 ]
