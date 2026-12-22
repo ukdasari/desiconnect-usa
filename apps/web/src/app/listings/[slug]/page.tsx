@@ -67,7 +67,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
   const structured = !l.isDemo && l.status === "PUBLISHED" ? listingStructuredData(l, `${siteUrl()}${back}`) : null;
 
   return (
-    <div className="container-page py-10">
+    <div className="container-page py-5 md:py-8">
       {structured ? <JsonLd data={structured} /> : null}
       {!isOwner && l.status === "PUBLISHED" && !l.isDemo ? <TrackView listingId={l.id} /> : null}
       {l.isBlocked ? (
@@ -102,7 +102,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
         </Alert>
       ) : null}
 
-      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem]">
         <article>
           <div className="flex items-start gap-4">
             <CategoryIcon icon={l.category.icon} slug={l.category.slug} size="lg" />
@@ -112,7 +112,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
                 {l.featured ? <FeaturedBadge /> : null}
           {l.isDemo ? <DemoBadge /> : null}
               </div>
-              <h1 className="mt-2 text-3xl font-bold md:text-4xl">{l.title}</h1>
+              <h1 className="mt-1.5 text-2xl font-bold leading-tight md:text-[2rem]">{l.title}</h1>
               {l.provider ? (
                 <p className="mt-2 text-ink-2">
                   by <Link href={`/providers/${l.provider.id}`} className="font-semibold text-ink hover:underline">{l.provider.businessName}</Link>
@@ -123,13 +123,42 @@ export default async function ListingPage({ params, searchParams }: Props) {
             </div>
             <FavoriteButton listing={l} back={back} signedIn={!!me} />
           </div>
+          {l.kind === "SERVICE" && (l.contactPhone || l.website || waHref || l.location.addressLine) ? (
+            <div className="mt-4 flex flex-wrap gap-2">
+              {l.contactPhone ? (
+                <ContactLink listingId={l.id} href={`tel:${l.contactPhone}`} className="inline-flex h-10 items-center gap-2 rounded-full bg-peacock px-4 text-sm font-semibold text-white hover:bg-peacock-2">
+                  <Phone className="size-4" aria-hidden /> Call
+                </ContactLink>
+              ) : null}
+              {l.location.addressLine ? (
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([l.title, l.location.addressLine, l.location.city, l.location.state].join(", "))}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold hover:border-peacock-2"
+                >
+                  <MapPin className="size-4" aria-hidden /> Directions
+                </a>
+              ) : null}
+              {l.website ? (
+                <ContactLink listingId={l.id} href={l.website} rel="noopener noreferrer nofollow" target="_blank" className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold hover:border-peacock-2">
+                  <Globe className="size-4" aria-hidden /> Website
+                </ContactLink>
+              ) : null}
+              {waHref ? (
+                <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-surface px-4 text-sm font-semibold hover:border-peacock-2">
+                  WhatsApp
+                </a>
+              ) : null}
+            </div>
+          ) : null}
           {l.status === "PUBLISHED" ? (
-            <div className="mt-4">
+            <div className="mt-3">
               <ShareButtons listingId={l.isDemo ? undefined : l.id} title={l.title} url={`${siteUrl()}${back}`} />
             </div>
           ) : null}
 
-          <dl className="mt-8 grid grid-cols-1 gap-x-8 gap-y-4 rounded-3xl border border-line bg-surface p-6 sm:grid-cols-2">
+          <dl className="mt-5 grid grid-cols-1 gap-x-6 gap-y-3 rounded-2xl border border-line bg-surface p-4 sm:grid-cols-2 md:p-5">
             {l.event ? (
               <>
                 <Fact icon={CalendarDays} label="When">{formatEventWhen(l.event.startAt, l.event.endAt, l.location?.state)}</Fact>
@@ -186,7 +215,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
             {l.languages.length ? <Fact icon={Languages} label="Languages">{l.languages.join(", ")}</Fact> : null}
           </dl>
 
-          <section className="mt-8">
+          <section className="mt-6">
             <h2 className="text-xl font-bold">About</h2>
             <p className="prose-measure mt-3 whitespace-pre-line leading-relaxed">{l.description}</p>
             {l.job?.skills.length || l.tags.length ? (
@@ -254,7 +283,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
 
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           {l.kind === "JOB" && !isOwner ? (
-            <div className="rounded-3xl border border-line bg-surface p-6">
+            <div className="rounded-2xl border border-line bg-surface p-5">
               <h2 className="text-lg font-bold">Apply for this job</h2>
               <p className="mt-1 text-sm text-ink-2">Upload your resume and an optional note. You&rsquo;ll see status updates under My requests.</p>
               <ButtonLink href={me ? `/listings/${l.slug}/apply` : `/login?next=${encodeURIComponent(`/listings/${l.slug}/apply`)}`} className="mt-4 w-full">
@@ -263,7 +292,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
             </div>
           ) : null}
           {l.kind === "EVENT" && !isOwner && l.status === "PUBLISHED" ? (
-            <div className="rounded-3xl border border-line bg-surface p-6">
+            <div className="rounded-2xl border border-line bg-surface p-5">
               <h2 className="text-lg font-bold">{full ? "This event is full" : l.event?.ticketsEnabled ? "Get tickets" : "Save your spot"}</h2>
               {l.event?.ticketUrl ? (
                 <p className="mt-1 text-sm text-ink-2">Tickets are sold by the organizer. <a href={l.event.ticketUrl} rel="noopener noreferrer nofollow" target="_blank" className="font-semibold text-ink underline">Buy tickets</a></p>
@@ -279,7 +308,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
           ) : null}
 
           {unclaimed ? (
-            <div className="rounded-3xl border border-line bg-surface p-6">
+            <div className="rounded-2xl border border-line bg-surface p-5">
               <h2 className="text-lg font-bold">Not claimed yet</h2>
               <p className="mt-1 text-sm text-ink-2">
                 We listed this business from public information. It hasn&apos;t claimed its listing, so requests can&apos;t be sent through 1StopDesi yet.
@@ -295,7 +324,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
           ) : null}
 
           {slots ? (
-            <div className="rounded-3xl border border-line bg-surface p-6">
+            <div className="rounded-2xl border border-line bg-surface p-5">
               <h2 className="text-lg font-bold">Book a time</h2>
               <p className="mt-1 text-sm text-ink-2">Pick a time that works. {l.provider?.businessName} confirms it by email.</p>
               <div className="mt-4"><BookingPicker listingId={l.id} slots={slots} back={back} signedIn={!!me} /></div>
@@ -303,7 +332,7 @@ export default async function ListingPage({ params, searchParams }: Props) {
           ) : null}
 
           {!isOwner && !unclaimed && l.status === "PUBLISHED" ? (
-            <div className="rounded-3xl border border-line bg-surface p-6">
+            <div className="rounded-2xl border border-line bg-surface p-5">
               <h2 className="text-lg font-bold">{cta.heading}</h2>
               <p className="mt-1 flex items-start gap-1.5 text-sm text-ink-2">
                 <ShieldCheck className="mt-0.5 size-4 shrink-0 text-leaf" aria-hidden />

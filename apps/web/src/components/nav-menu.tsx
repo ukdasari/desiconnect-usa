@@ -12,7 +12,11 @@ export function NavMenu({ label, items }: { label: string; items: { href: string
   const pathname = usePathname();
   const active = items.some((i) => pathname === i.href);
 
+  // Close after navigating, but not on first hydration: a click made while the page loads must stay open.
+  const lastPath = useRef(pathname);
   useEffect(() => {
+    if (lastPath.current === pathname) return;
+    lastPath.current = pathname;
     if (ref.current) ref.current.open = false;
   }, [pathname]);
 

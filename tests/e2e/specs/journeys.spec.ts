@@ -20,11 +20,15 @@ test.describe("discovery", () => {
     await expect(rows.first()).toContainText("Telugu");
   });
 
-  test("all 25 categories are reachable from the homepage", async ({ page }) => {
+  test("every category is reachable from the homepage", async ({ page }) => {
     await page.goto("/dfw");
     const index = page.locator("section", { has: page.getByRole("heading", { name: "Browse by what you need" }) });
-    await expect(index.getByRole("listitem")).toHaveCount(25);
-    await index.getByRole("link", { name: /Home Services/ }).click();
+    // The busiest categories show as tiles; the rest open under "More categories".
+    await index.getByText("More categories").click();
+    // 24 tiles here; Emergency has its own strip (911 / 988) further down the page.
+    await expect(index.getByRole("listitem").filter({ visible: true })).toHaveCount(24);
+    await expect(page.getByRole("link", { name: "More help" })).toBeVisible();
+    await index.getByRole("link", { name: /Home Services/ }).filter({ visible: true }).click();
     await expect(page.getByRole("heading", { level: 1, name: "Home Repair & Services" })).toBeVisible();
     await page.getByRole("link", { name: /AC & heating/ }).click();
     await expect(page.getByRole("region", { name: "Results" }).getByRole("article").first()).toContainText(/AC repair/);

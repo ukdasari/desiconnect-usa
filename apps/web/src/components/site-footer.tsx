@@ -13,8 +13,8 @@ export async function SiteFooter() {
   const mh = (href: string) => marketHref(market, href);
   const half = Math.ceil(CATEGORIES.length / 2);
   return (
-    <footer className="mt-24 border-t border-line bg-surface">
-      <div className="container-page grid grid-cols-1 gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_minmax(0,1fr)]">
+    <footer className="mt-12 border-t border-line bg-surface md:mt-16">
+      <div className="container-page grid grid-cols-1 gap-6 py-8 md:grid-cols-[1.4fr_1fr_1fr_minmax(0,1fr)] md:gap-10 md:py-10">
         <div className="space-y-3">
           <Logo />
           <p className="max-w-xs text-sm text-ink-2">
@@ -79,16 +79,29 @@ export async function SiteFooter() {
 }
 
 function FooterList({ title, items }: { title: string; items: { href: string; label: string }[] }) {
+  const list = (
+    <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-ink-2 md:grid-cols-1">
+      {items.map((i) => (
+        <li key={i.href}>
+          <Link href={i.href} className="hover:text-ink hover:underline">{i.label}</Link>
+        </li>
+      ))}
+    </ul>
+  );
   return (
-    <div>
-      <h2 className="font-display text-base font-semibold">{title}</h2>
-      <ul className="mt-3 space-y-1.5 text-sm text-ink-2">
-        {items.map((i) => (
-          <li key={i.href}>
-            <Link href={i.href} className="hover:text-ink hover:underline">{i.label}</Link>
-          </li>
-        ))}
-      </ul>
+    <div className="border-t border-line pt-3 md:border-0 md:pt-0">
+      {/* Phones: each group folds away so the footer stays short. */}
+      <details className="group md:hidden">
+        <summary className="flex cursor-pointer list-none items-center justify-between font-display text-base font-semibold">
+          {title}
+          <span aria-hidden className="text-ink-2 transition group-open:rotate-45">+</span>
+        </summary>
+        {list}
+      </details>
+      <div className="hidden md:block">
+        <h2 className="font-display text-base font-semibold">{title}</h2>
+        {list}
+      </div>
     </div>
   );
 }

@@ -8,6 +8,9 @@ import { getLang, HTML_LANG } from "@/lib/i18n";
 import { getMarket } from "@/lib/market";
 import { PartnerRail } from "@/components/partner-rail";
 import { SiteHeader } from "@/components/site-header";
+import { MobileTabBar } from "@/components/mobile-tab-bar";
+import { marketHref } from "@/lib/market-path";
+import { getToken } from "@/lib/session";
 import { ThemeProvider } from "@/components/theme";
 import "./globals.css";
 
@@ -39,9 +42,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const market = await getMarket();
   const extra = await partnerAds(market.slug);
   const city = { slug: market.slug, name: market.name };
+  const signedIn = Boolean(await getToken());
   return (
     <html lang={HTML_LANG[await getLang()]} suppressHydrationWarning>
-      <body className="min-h-dvh">
+      <body className="min-h-dvh pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
         <ThemeProvider>
           <SiteHeader />
           <div className="page-with-rail">
@@ -50,6 +54,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           </div>
           <PartnerRail variant="strip" extra={extra} market={city} />
           <SiteFooter />
+          <MobileTabBar home={marketHref(market, "/")} signedIn={signedIn} />
         </ThemeProvider>
         <Analytics />
       </body>
