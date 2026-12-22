@@ -16,6 +16,8 @@ ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 WORKDIR /app
 COPY --from=build /repo/apps/web/.next/standalone ./
 COPY --from=build /repo/apps/web/.next/static ./apps/web/.next/static
+# Static files served from /, e.g. homepage photos in public/home (standalone output leaves public/ out).
+COPY --from=build /repo/apps/web/public ./apps/web/public
 RUN useradd --system --uid 1001 desi
 USER desi
 EXPOSE 3000
