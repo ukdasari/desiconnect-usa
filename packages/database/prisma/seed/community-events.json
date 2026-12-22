@@ -1331,5 +1331,60 @@
     ],
     "about": "A 21+ Bollywood and Bhangra New Year's Eve dance party in downtown New Brunswick with a midnight balloon drop. VIP table packages with bottle service are available.",
     "source": "https://events.sulekha.com/jersey-bollywood-nye-2027-at-panash-nightclub_event-in_new-brunswick-nj_402693"
+  },
+  {
+    "title": "2027 MTS Pongal",
+    "organizer": "Metroplex Tamil Sangam (MTS)",
+    "sub": "festivals",
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Mar Thoma Event Center",
+    "startAt": "2027-01-09T11:00:00-06:00",
+    "endAt": "2027-01-09T20:00:00-06:00",
+    "isFree": false,
+    "priceText": "See the organizer for tickets",
+    "languages": [
+      "Tamil",
+      "English"
+    ],
+    "about": "Metroplex Tamil Sangam celebrates the Tamil harvest festival of Pongal with the DFW community in an all-day gathering.",
+    "source": "https://dfwmts.org/event/2027-mts-pongal/"
+  },
+  {
+    "title": "NJTA Pongal Kondaattam 2027",
+    "organizer": "NJ Tamil Association (NJTA)",
+    "sub": "festivals",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Venue to be announced",
+    "address": "35 Roosevelt Dr",
+    "startAt": "2027-01-23T10:30:00-05:00",
+    "endAt": "2027-01-23T20:30:00-05:00",
+    "isFree": false,
+    "priceText": "$5 members, $10 non-members",
+    "languages": [
+      "Tamil",
+      "English"
+    ],
+    "about": "The NJ Tamil Association hosts its annual Pongal celebration of Tamil culture and heritage. Proceeds support the association.",
+    "source": "https://www.zeffy.com/en-US/ticketing/pongal-function-celebration-on-jan-23--2027"
+  },
+  {
+    "title": "Mithoon & Palak – Timeless Musical Tribute to Indian Cinema",
+    "organizer": "Shri Balaji Entertainment Inc",
+    "sub": "concerts",
+    "city": "Garland",
+    "state": "TX",
+    "venue": "Curtis Culwell Center",
+    "address": "4999 Naaman Forest Blvd",
+    "startAt": "2027-05-07T20:00:00-05:00",
+    "endAt": "2027-05-07T23:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $49",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "Composer Mithoon and singer Palak Muchhal perform a live evening of Hindi film music in Garland.",
+    "source": "https://events.sulekha.com/mithoon-palak-timeless-musical-tribute-to-indian-cinema_event-in_garland-tx_403368"
   }
 ]
