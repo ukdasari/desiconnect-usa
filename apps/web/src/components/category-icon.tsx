@@ -167,11 +167,67 @@ const SUB_ICONS: Record<string, LucideIcon> = {
   "cricket-academies": Sparkles,
 };
 
+/** Realistic category artwork (public/categories/*.webp, 256px, transparent). Category slug -> file. */
+const PHOTOS: Record<string, string> = {
+  events: "events",
+  "event-services": "weddings",
+  jobs: "jobs",
+  "real-estate": "real-estate",
+  realtors: "real-estate",
+  insurance: "insurance",
+  lawyers: "legal",
+  immigration: "legal",
+  shopping: "shopping",
+  emergency: "emergency",
+  healthcare: "healthcare",
+  food: "restaurants",
+  travel: "travel",
+  education: "education",
+  "home-services": "home-services",
+  auto: "automotive",
+  beauty: "beauty-wellness",
+  "tech-services": "technology",
+  pets: "pets",
+  "finance-taxes": "financial-services",
+  community: "community",
+};
+
+/** Subcategories with artwork of their own (a grocery store shows groceries, not a shopping bag). */
+const SUB_PHOTOS: Record<string, string> = {
+  grocery: "indian-grocery",
+  restaurants: "restaurants",
+  temples: "temples",
+  "yoga-fitness": "fitness",
+  "djs-music": "entertainment",
+  entertainment: "entertainment",
+  "event-rentals": "weddings",
+};
+
+export function categoryPhoto(slug: string, sub?: string | null): string | null {
+  const file = (sub ? SUB_PHOTOS[sub] : undefined) ?? PHOTOS[slug];
+  return file ? `/categories/${file}.webp` : null;
+}
+
 export function CategoryIcon({ icon, slug, sub, size = "md", className }: { icon: string; slug: string; sub?: string | null; size?: "sm" | "md" | "lg" | "xl"; className?: string }) {
   const Icon = (sub ? SUB_ICONS[sub] : undefined) ?? ICONS[icon] ?? Circle;
   const color = categoryAccent[slug] ?? "#15525c";
   const box = { sm: "size-8 rounded-lg", md: "size-11 rounded-xl", lg: "size-14 rounded-2xl", xl: "size-16 rounded-2xl" }[size];
   const glyph = { sm: "size-4", md: "size-5", lg: "size-7", xl: "size-8" }[size];
+  // Artwork reads well from 44px up; tiny badges keep the line icon.
+  const photo = size === "sm" ? null : categoryPhoto(slug, sub);
+  if (photo) {
+    // Artwork needs a little more room than a line glyph to read clearly.
+    const photoBox = { sm: box, md: "size-12 rounded-xl", lg: "size-16 rounded-2xl", xl: "size-20 rounded-2xl" }[size];
+    return (
+      <span
+        className={cn("inline-flex shrink-0 items-center justify-center overflow-hidden", photoBox, className)}
+        style={{ backgroundColor: `color-mix(in srgb, ${color} 10%, transparent)` }}
+        aria-hidden
+      >
+        <img src={photo} alt="" width={256} height={256} loading="lazy" decoding="async" className="size-[88%] object-contain" />
+      </span>
+    );
+  }
   return (
     <span
       className={cn("inline-flex shrink-0 items-center justify-center", box, className)}

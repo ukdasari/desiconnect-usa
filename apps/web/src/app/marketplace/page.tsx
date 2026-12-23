@@ -37,9 +37,10 @@ export default async function MarketplacePage({ searchParams }: { searchParams: 
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <section className="rounded-3xl bg-gradient-to-br from-leaf/15 via-surface to-marigold/20 p-6 sm:p-10">
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-leaf/15 via-surface to-marigold/20 p-6 sm:p-10">
+        <img src="/categories/classifieds.webp" alt="" aria-hidden width={256} height={256} className="pointer-events-none absolute right-6 top-4 hidden size-32 object-contain md:block lg:size-40" />
         <p className="text-sm font-bold uppercase tracking-wide text-ink-2">Buy, sell &amp; free · {market.name}</p>
-        <h1 className="mt-2 font-display text-3xl font-bold sm:text-4xl">Pass it on to a Desi family nearby</h1>
+        <h1 className="mt-2 max-w-2xl font-display text-3xl font-bold sm:text-4xl">Pass it on to a Desi family nearby</h1>
         <p className="mt-2 max-w-2xl text-ink-2">Furniture, kids&apos; things, lehengas, cars and more. Message sellers privately; your phone and email stay hidden.</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <form action="/marketplace" className="flex flex-1 gap-2">
