@@ -1065,24 +1065,6 @@
     "state": "NJ",
     "venue": "Shri Krishna Vrundavana",
     "address": "215 May Street",
-    "startAt": "2026-12-23T17:30:00-05:00",
-    "isFree": false,
-    "priceText": "Contact the temple for seva details",
-    "languages": [
-      "Sanskrit",
-      "English"
-    ],
-    "about": "A collective Sri Satyanarayana pooja held on the full-moon day at the Shri Krishna Vrundavana temple in Edison. Devotees and families can take part in the evening worship.",
-    "source": "https://www.krishnavrunda.org/events.php"
-  },
-  {
-    "title": "Poornima Saamohika Sri Satyanarayana Pooja",
-    "organizer": "Shri Krishna Vrundavana",
-    "sub": "religious",
-    "city": "Edison",
-    "state": "NJ",
-    "venue": "Shri Krishna Vrundavana",
-    "address": "215 May Street",
     "startAt": "2027-01-22T17:30:00-05:00",
     "isFree": false,
     "priceText": "Contact the temple for seva details",
@@ -1405,5 +1387,23 @@
     ],
     "about": "A family New Year's Eve party with a large international buffet, kids' activities, a DJ playing Bollywood and Top 40 hits, and a midnight countdown.",
     "source": "https://events.sulekha.com/ember-new-years-eve_event-in_monmouth-junction-nj_403248"
+  },
+  {
+    "title": "Jayateerth Mevundi Live at NJPAC",
+    "organizer": "New Jersey Performing Arts Center",
+    "sub": "concerts",
+    "city": "Newark",
+    "state": "NJ",
+    "venue": "Victoria Theater, New Jersey Performing Arts Center",
+    "address": "One Center Street",
+    "startAt": "2027-03-27T20:00:00-04:00",
+    "isFree": false,
+    "priceText": "See listing for ticket prices",
+    "languages": [
+      "Hindi",
+      "Kannada"
+    ],
+    "about": "Hindustani classical vocalist Pandit Jayateerth Mevundi of the Kirana gharana gives an evening concert in NJPAC's Victoria Theater.",
+    "source": "https://new-york.events/event/jayateerth-mevundi/"
   }
 ]
