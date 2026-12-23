@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, type ImageSourcePropType, Pressable, StyleSheet, Text, View } from "react-native";
 import type { ListingSummaryDto } from "@desiconnect/contracts";
 import { categoryAccent } from "@desiconnect/ui";
 import { api } from "@/lib/api";
@@ -38,8 +38,48 @@ export const CATEGORY_ICONS: Record<string, IconName> = {
   "building-2": "business-outline",
 };
 
+/** Realistic category artwork (assets/categories), same set as the website. */
+const PHOTOS: Record<string, ImageSourcePropType> = {
+  events: require("../../assets/categories/events.png"),
+  "event-services": require("../../assets/categories/weddings.png"),
+  jobs: require("../../assets/categories/jobs.png"),
+  "real-estate": require("../../assets/categories/real-estate.png"),
+  realtors: require("../../assets/categories/real-estate.png"),
+  insurance: require("../../assets/categories/insurance.png"),
+  lawyers: require("../../assets/categories/legal.png"),
+  immigration: require("../../assets/categories/legal.png"),
+  shopping: require("../../assets/categories/shopping.png"),
+  emergency: require("../../assets/categories/emergency.png"),
+  healthcare: require("../../assets/categories/healthcare.png"),
+  food: require("../../assets/categories/restaurants.png"),
+  travel: require("../../assets/categories/travel.png"),
+  education: require("../../assets/categories/education.png"),
+  "home-services": require("../../assets/categories/home-services.png"),
+  auto: require("../../assets/categories/automotive.png"),
+  beauty: require("../../assets/categories/beauty-wellness.png"),
+  "tech-services": require("../../assets/categories/technology.png"),
+  pets: require("../../assets/categories/pets.png"),
+  "finance-taxes": require("../../assets/categories/financial-services.png"),
+  community: require("../../assets/categories/community.png"),
+  // Not categories, used by the new sections.
+  marketplace: require("../../assets/categories/classifieds.png"),
+  rentals: require("../../assets/categories/entertainment.png"),
+};
+
+export function categoryPhoto(slug: string): ImageSourcePropType | undefined {
+  return PHOTOS[slug];
+}
+
 export function CategoryIcon({ icon, slug, size = 44 }: { icon: string; slug: string; size?: number }) {
   const color = categoryAccent[slug] ?? "#15525c";
+  const photo = PHOTOS[slug];
+  if (photo) {
+    return (
+      <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: `${color}14`, alignItems: "center", justifyContent: "center" }} accessibilityElementsHidden importantForAccessibility="no">
+        <Image source={photo} style={{ width: size * 0.9, height: size * 0.9 }} resizeMode="contain" />
+      </View>
+    );
+  }
   return (
     <View style={{ width: size, height: size, borderRadius: size * 0.3, backgroundColor: `${color}22`, alignItems: "center", justifyContent: "center" }} accessibilityElementsHidden importantForAccessibility="no">
       <Ionicons name={CATEGORY_ICONS[icon] ?? "ellipse-outline"} size={size * 0.48} color={color} />

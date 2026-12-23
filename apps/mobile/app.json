@@ -3,7 +3,7 @@
     "name": "1StopDesi",
     "slug": "onestopdesi",
     "scheme": "onestopdesi",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -52,6 +52,14 @@
         "expo-document-picker",
         {
           "iCloudContainerEnvironment": "Production"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "1StopDesi uses your photos only when you choose pictures to add to an item you're posting in Buy, sell & free.",
+          "cameraPermission": "1StopDesi uses the camera only when you take a picture of an item you're posting in Buy, sell & free.",
+          "microphonePermission": false
         }
       ]
     ],

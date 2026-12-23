@@ -1,10 +1,10 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Image, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { CategoryDto, ListingSummaryDto } from "@desiconnect/contracts";
-import { CategoryIcon, ListingCard } from "@/components/listing-card";
+import { CategoryIcon, categoryPhoto, ListingCard } from "@/components/listing-card";
 import { Body, Button, EmptyState, H2 } from "@/components/ui";
 import { locationQuery, useLocation } from "@/lib/location";
 import { space, useTheme } from "@/lib/theme";
@@ -57,6 +57,29 @@ export default function HomeScreen() {
           <Ionicons name="sparkles" size={16} color={c.primary} />
           <Text style={{ color: "#fff", fontWeight: "600" }}>Or ask Desi AI in your own words</Text>
         </Pressable>
+      </View>
+
+      <View style={{ paddingHorizontal: space.lg, gap: space.sm }}>
+        {[
+          { key: "marketplace", title: "Buy, sell & free", body: "Furniture, kids' things, lehengas from Desi families nearby", href: "/marketplace" },
+          { key: "event-services", title: "Wedding & event services", body: "Venues, caterers, decor, priests, DJs, mehendi and more", href: "/weddings" },
+          { key: "rentals", title: "Party rentals", body: "Chairs, tables, decor and DJ setups by the day", href: "/rentals" },
+        ].map((f) => (
+          <Pressable
+            key={f.key}
+            accessibilityRole="button"
+            accessibilityLabel={`${f.title}. ${f.body}`}
+            onPress={() => router.push(f.href as never)}
+            style={({ pressed }) => [styles.feature, { backgroundColor: c.surface, borderColor: c.border, opacity: pressed ? 0.85 : 1 }]}
+          >
+            {categoryPhoto(f.key) ? <Image source={categoryPhoto(f.key)!} style={{ width: 52, height: 52 }} resizeMode="contain" /> : null}
+            <View style={{ flex: 1 }}>
+              <Text style={{ color: c.text, fontWeight: "800", fontSize: 16 }}>{f.title}</Text>
+              <Text style={{ color: c.textMuted, fontSize: 13 }} numberOfLines={2}>{f.body}</Text>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
+          </Pressable>
+        ))}
       </View>
 
       <View style={{ paddingHorizontal: space.lg, gap: space.md }}>
@@ -115,5 +138,6 @@ const styles = StyleSheet.create({
   aiLink: { flexDirection: "row", alignItems: "center", gap: 8, minHeight: 36 },
   grid: { flexDirection: "row", flexWrap: "wrap", rowGap: space.lg },
   tile: { width: "20%", alignItems: "center", gap: 6, minHeight: 88 },
+  feature: { flexDirection: "row", alignItems: "center", gap: 12, borderWidth: 1, borderRadius: 16, padding: 12 },
   emergency: { marginHorizontal: space.lg, flexDirection: "row", gap: 12, alignItems: "center", borderWidth: 1, borderRadius: 16, padding: 16 },
 });

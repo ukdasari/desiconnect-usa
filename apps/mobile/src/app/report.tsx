@@ -8,7 +8,7 @@ import { enumText } from "@/lib/format";
 import { space } from "@/lib/theme";
 
 export default function Report() {
-  const { listingId } = useLocalSearchParams<{ listingId: string }>();
+  const { listingId, targetType = "LISTING" } = useLocalSearchParams<{ listingId: string; targetType?: "LISTING" | "MARKET_POST" }>();
   const router = useRouter();
   const [reason, setReason] = useState<(typeof REPORT_REASONS)[number]>("MISLEADING");
   const [details, setDetails] = useState("");
@@ -28,7 +28,7 @@ export default function Report() {
       <Button title="Send report" loading={busy} onPress={async () => {
         setBusy(true);
         try {
-          await api("/reports", { method: "POST", body: { targetType: "LISTING", targetId: listingId, reason, details } });
+          await api("/reports", { method: "POST", body: { targetType: targetType === "MARKET_POST" ? "MARKET_POST" : "LISTING", targetId: listingId, reason, details } });
           setSent(true);
         } catch (e) {
           setError(errorMessage(e));

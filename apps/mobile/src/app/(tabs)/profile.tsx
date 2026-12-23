@@ -49,6 +49,9 @@ export default function Profile() {
 
       <View>
         <ListRow title="My requests" subtitle="Service requests, applications and RSVPs" icon="list-outline" onPress={() => router.push("/requests")} />
+        <ListRow title="Messages" subtitle="Buy, sell & free conversations" icon="chatbubbles-outline" onPress={() => router.push("/messages")} />
+        <ListRow title="My items" subtitle="Things you're selling or giving away" icon="pricetag-outline" onPress={() => router.push("/marketplace/mine")} />
+        <ListRow title="My rentals" subtitle="Party rental requests" icon="receipt-outline" onPress={() => router.push("/rentals/requests")} />
         <ListRow title="Updates" subtitle="Replies and status changes" icon="notifications-outline" onPress={() => router.push("/notifications")} />
         <ListRow title="Alerts" subtitle="New events, jobs and places near you" icon="megaphone-outline" onPress={() => router.push("/alerts")} />
         <ListRow title="Edit profile" subtitle="Name, phone, city, languages" icon="person-circle-outline" onPress={() => router.push("/edit-profile")} />
