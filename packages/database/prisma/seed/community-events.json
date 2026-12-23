@@ -1313,26 +1313,6 @@
     "source": "https://www.newjerseystage.com/articles3/2026/12/19/acclaimed-indian-vocalist-shubha-mudgal-to-bring-the-rich-musical-traditions-of-india-to-njpac/"
   },
   {
-    "title": "Jersey Bollywood NYE 2027 at Panash Nightclub",
-    "organizer": "Tamasha Nights",
-    "sub": "festivals",
-    "city": "New Brunswick",
-    "state": "NJ",
-    "venue": "Panash Nightclub",
-    "address": "13 Paterson Street",
-    "startAt": "2026-12-31T21:00:00-05:00",
-    "isFree": false,
-    "priceText": "From $34.99",
-    "languages": [
-      "Hindi",
-      "Punjabi",
-      "Telugu",
-      "English"
-    ],
-    "about": "A 21+ Bollywood and Bhangra New Year's Eve dance party in downtown New Brunswick with a midnight balloon drop. VIP table packages with bottle service are available.",
-    "source": "https://events.sulekha.com/jersey-bollywood-nye-2027-at-panash-nightclub_event-in_new-brunswick-nj_402693"
-  },
-  {
     "title": "2027 MTS Pongal",
     "organizer": "Metroplex Tamil Sangam (MTS)",
     "sub": "festivals",
@@ -1386,5 +1366,44 @@
     ],
     "about": "Composer Mithoon and singer Palak Muchhal perform a live evening of Hindi film music in Garland.",
     "source": "https://events.sulekha.com/mithoon-palak-timeless-musical-tribute-to-indian-cinema_event-in_garland-tx_403368"
+  },
+  {
+    "title": "Bismil ki Mehfil – Dastaan Tour Live in New Jersey",
+    "organizer": "World Star Entertainment",
+    "sub": "concerts",
+    "city": "Elizabeth",
+    "state": "NJ",
+    "venue": "Ritz Theatre & Performing Arts Center",
+    "address": "1148 E Jersey St",
+    "startAt": "2027-04-03T20:00:00-04:00",
+    "isFree": false,
+    "priceText": "From $59",
+    "languages": [
+      "Hindi",
+      "Urdu"
+    ],
+    "about": "Singer Bismil brings his Dastaan tour to Elizabeth for an evening of Sufi and Hindi-Urdu music. Doors open at 7 PM.",
+    "source": "https://events.sulekha.com/bismil-ki-mehfil-dastaan-tour-live-in-new-jersey_event-in_elizabeth-nj_403359"
+  },
+  {
+    "title": "Ember New Year's Eve 2027",
+    "organizer": "Dushyant",
+    "sub": "festivals",
+    "city": "Monmouth Junction",
+    "state": "NJ",
+    "venue": "Ember Banquets (former Chutney Mary)",
+    "address": "3793 US Highway 1 South",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $50",
+    "languages": [
+      "Hindi",
+      "Telugu",
+      "Tamil",
+      "Gujarati",
+      "English"
+    ],
+    "about": "A family New Year's Eve party with a large international buffet, kids' activities, a DJ playing Bollywood and Top 40 hits, and a midnight countdown.",
+    "source": "https://events.sulekha.com/ember-new-years-eve_event-in_monmouth-junction-nj_403248"
   }
 ]
