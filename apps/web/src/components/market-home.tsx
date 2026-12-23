@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle, Phone, Search, Sparkles, Store } from "lucide-react";
 import { LIVE_MARKETS, WEDDING_NAV, weddingCategory, type CategoryDto, type ListingSummaryDto, type MarketStatsDto } from "@desiconnect/contracts";
 import { smartSearch } from "@/app/actions/engagement";
-import { CategoryIcon } from "@/components/category-icon";
+import { CategoryIcon, categoryPhoto } from "@/components/category-icon";
 import { ListingCard, ListingMini } from "@/components/listing";
 import { RestaurantCard } from "@/components/restaurant-card";
 import { ButtonLink } from "@/components/ui";
@@ -192,7 +192,14 @@ export async function MarketHome() {
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {[...shown.slice(8).map((c) => ({ c, phoneOnly: true })), ...more.map((c) => ({ c, phoneOnly: false }))].map(({ c, phoneOnly }) => (
                     <li key={c.slug} className={phoneOnly ? "sm:hidden" : undefined}>
-                      <Link href={mh(SECTION_PAGES[c.slug] ?? `/c/${c.slug}`)} className="inline-flex rounded-full border border-line bg-surface px-3 py-1.5 text-sm hover:border-ink-2">{c.name}</Link>
+                      <Link href={mh(SECTION_PAGES[c.slug] ?? `/c/${c.slug}`)} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3.5 text-sm hover:border-ink-2">
+                        {categoryPhoto(c.slug) ? (
+                          <img src={categoryPhoto(c.slug)!} alt="" aria-hidden width={256} height={256} loading="lazy" className="size-8 shrink-0 rounded-full bg-surface-2 object-contain p-0.5" />
+                        ) : (
+                          <CategoryIcon icon={c.icon} slug={c.slug} size="sm" className="rounded-full" />
+                        )}
+                        {c.name}
+                      </Link>
                     </li>
                   ))}
                 </ul>
