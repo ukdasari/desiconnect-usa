@@ -1094,24 +1094,6 @@
     "source": "https://www.krishnavrunda.org/events.php"
   },
   {
-    "title": "Ardra Darshanam 2026 – Dhanu Masa Thiruvathira",
-    "organizer": "Sri Ganesha Temple Plano",
-    "sub": "religious",
-    "city": "Plano",
-    "state": "TX",
-    "venue": "Sri Ganesha Temple Plano",
-    "startAt": "2026-12-24T16:00:00-06:00",
-    "isFree": false,
-    "priceText": "Contact the temple for seva details",
-    "languages": [
-      "Sanskrit",
-      "Tamil",
-      "English"
-    ],
-    "about": "The temple observes Ardra Darshanam, the Thiruvathira festival of Lord Nataraja in the month of Dhanu. Devotees can join the evening observances at the Plano temple.",
-    "source": "https://desi.net/dallas/events/1152448"
-  },
-  {
     "title": "Maha Mandala Puja 2026 – Mandala Masa Samarpanam",
     "organizer": "Sri Ganesha Temple Plano",
     "sub": "religious",
@@ -1405,5 +1387,42 @@
     ],
     "about": "An adults-only New Year's Eve party at an Indian restaurant lounge in Franklin Park, with dinner, drinks and dancing to ring in 2027. Early-bird individual and couple tickets are offered.",
     "source": "https://simplydesi.us/event/a-new-years-eve-celebration-at-the-room-by-andaaz-new-jersey"
+  },
+  {
+    "title": "Brunswick Bollywood NYE 2027 at Easton Pub",
+    "organizer": "Tamasha Nights",
+    "sub": "festivals",
+    "city": "New Brunswick",
+    "state": "NJ",
+    "venue": "Easton Pub",
+    "address": "12 Easton Avenue",
+    "startAt": "2026-12-31T21:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $50",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A Bollywood-themed New Year’s Eve night at a downtown New Brunswick pub. Ring in 2027 with Desi dance music and a midnight countdown.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_new-brunswick-nj"
+  },
+  {
+    "title": "New Year Eve Bash 2027 – Masti Junction",
+    "organizer": "Masti Junction",
+    "sub": "festivals",
+    "city": "Martinsville",
+    "state": "NJ",
+    "venue": "Martinsville Gardens",
+    "address": "1801 Washington Valley Rd",
+    "startAt": "2026-12-31T19:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $110",
+    "languages": [
+      "Hindi",
+      "Punjabi",
+      "English"
+    ],
+    "about": "An all-ages New Year’s Eve party with a live DJ, dhol drummers, dinner and a midnight countdown. Guests 21 and over get a champagne toast.",
+    "source": "https://events.sulekha.com/new-year-eve-bash-2027_event-in_martinsville-nj_403247"
   }
 ]
