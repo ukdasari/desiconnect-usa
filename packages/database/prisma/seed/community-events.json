@@ -1094,24 +1094,6 @@
     "source": "https://www.krishnavrunda.org/events.php"
   },
   {
-    "title": "DFW United Indian Christmas 2026",
-    "organizer": "ICD Dallas Team",
-    "sub": "religious",
-    "city": "Frisco",
-    "state": "TX",
-    "venue": "Collin College Frisco Campus",
-    "address": "9700 Wade Boulevard",
-    "startAt": "2026-12-23T17:00:00-06:00",
-    "endAt": "2026-12-23T22:00:00-06:00",
-    "isFree": false,
-    "priceText": "Tickets and registration via the listing",
-    "languages": [
-      "English"
-    ],
-    "about": "An annual Christmas gathering for Indian Christian families and churches across Dallas–Fort Worth, with worship, carols, fellowship and activities for kids.",
-    "source": "https://www.eknazar.com/dallas/Events/mviewevent-id-168597/dfw-united-indian-christmas-2026-collin-college-frisco-campus-frisco-tx.htm"
-  },
-  {
     "title": "Ardra Darshanam 2026 – Dhanu Masa Thiruvathira",
     "organizer": "Sri Ganesha Temple Plano",
     "sub": "religious",
@@ -1405,5 +1387,23 @@
     ],
     "about": "Hindustani classical vocalist Pandit Jayateerth Mevundi of the Kirana gharana gives an evening concert in NJPAC's Victoria Theater.",
     "source": "https://new-york.events/event/jayateerth-mevundi/"
+  },
+  {
+    "title": "A New Year's Eve Celebration at The ROOM by Andaaz",
+    "organizer": "The ROOM by Andaaz",
+    "sub": "festivals",
+    "city": "Franklin Park",
+    "state": "NJ",
+    "venue": "The ROOM by Andaaz",
+    "address": "3059 NJ-27, Unit 103",
+    "startAt": "2026-12-31T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $150",
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "about": "An adults-only New Year's Eve party at an Indian restaurant lounge in Franklin Park, with dinner, drinks and dancing to ring in 2027. Early-bird individual and couple tickets are offered.",
+    "source": "https://simplydesi.us/event/a-new-years-eve-celebration-at-the-room-by-andaaz-new-jersey"
   }
 ]
