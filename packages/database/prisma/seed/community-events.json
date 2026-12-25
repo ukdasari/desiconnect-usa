@@ -1,22 +1,5 @@
 [
   {
-    "title": "Bollywood Night – Jingle Jhatka 3.0",
-    "organizer": "Bollywood Bash",
-    "sub": "concerts",
-    "city": "Hoboken",
-    "state": "NJ",
-    "venue": "Madd Hatter Hoboken",
-    "address": "221 Washington Street",
-    "startAt": "2026-12-24T21:00:00-05:00",
-    "isFree": false,
-    "priceText": "From $20",
-    "languages": [
-      "Hindi"
-    ],
-    "about": "A Christmas Eve Bollywood dance night with DJs at the Madd Hatter in Hoboken.",
-    "source": "https://simplydesi.us/event/bollywood-night-jingle-jhatka-30madd-hatter-hoboken-new-jersey"
-  },
-  {
     "title": "Tamasha's Bollywood Xmas at Palomino Ranch",
     "organizer": "Event organizer on Sulekha Events",
     "sub": "concerts",
@@ -1424,5 +1407,44 @@
     ],
     "about": "An all-ages New Year’s Eve party with a live DJ, dhol drummers, dinner and a midnight countdown. Guests 21 and over get a champagne toast.",
     "source": "https://events.sulekha.com/new-year-eve-bash-2027_event-in_martinsville-nj_403247"
+  },
+  {
+    "title": "New Year Bash 2027 – Elegance Ballroom",
+    "organizer": "Elegance Events",
+    "sub": "festivals",
+    "city": "Plano",
+    "state": "TX",
+    "venue": "Elegance Ballroom & Event Center",
+    "address": "8740 Ohio Dr, Suite A1",
+    "startAt": "2026-12-31T20:00:00-06:00",
+    "endAt": "2027-01-01T01:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $25",
+    "languages": [
+      "Telugu",
+      "Tamil",
+      "Kannada"
+    ],
+    "about": "A family-friendly New Year's Eve party in Plano with dinner served until midnight, a DJ and dance floor, games and a photo booth. Adult and kids' tickets are available, and children under five get in free.",
+    "source": "https://events.sulekha.com/new-year-bash-2027-elegance-ballroom_event-in_plano-tx_403385"
+  },
+  {
+    "title": "Frisco Festival of Colors 2027",
+    "organizer": "City of Frisco",
+    "sub": "festivals",
+    "city": "Frisco",
+    "state": "TX",
+    "venue": "Independence Parkway Practice Field",
+    "address": "11955 Independence Parkway",
+    "startAt": "2027-03-20T14:00:00-05:00",
+    "endAt": "2027-03-20T17:00:00-05:00",
+    "isFree": true,
+    "priceText": "Free entry; color bags $5",
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "about": "The City of Frisco's free Holi-inspired outdoor celebration, where families throw colored powder and enjoy music together. Color packets and water shooters are sold on site, with a rain date of March 21.",
+    "source": "https://www.friscotexas.gov/festivalofcolors"
   }
 ]
