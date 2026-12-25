@@ -940,14 +940,15 @@
     "state": "TX",
     "venue": "Karya Siddhi Hanuman Temple",
     "address": "12030 Independence Pkwy",
-    "startAt": "2027-01-08T18:00:00-06:00",
+    "startAt": "2027-01-09T09:00:00-06:00",
     "isFree": false,
     "priceText": "Participant fees from $35",
     "languages": [
       "English"
     ],
-    "about": "A three-day temple competition for young singers and dancers aged 8 to 20, with prelims on Friday and Saturday and finals on Sunday, January 10.",
-    "source": "https://nada-dfw.org/concerts/ksht-spandana-2027-01-08/"
+    "about": "A two-day temple competition for young singers and dancers, with preliminary rounds on Saturday and semifinals and finals on Sunday, January 10.",
+    "source": "https://dallashanuman.org/cultural-programs/spandana-competitions-2027",
+    "endAt": "2027-01-10T18:00:00-06:00"
   },
   {
     "title": "Nada Pratibha 2027",
@@ -1446,5 +1447,62 @@
     ],
     "about": "The City of Frisco's free Holi-inspired outdoor celebration, where families throw colored powder and enjoy music together. Color packets and water shooters are sold on site, with a rain date of March 21.",
     "source": "https://www.friscotexas.gov/festivalofcolors"
+  },
+  {
+    "title": "Bhakti Diwas 2027 – New Year Celebration",
+    "organizer": "Radha Krishna Temple of Dallas",
+    "sub": "religious",
+    "city": "Allen",
+    "state": "TX",
+    "venue": "Radha Krishna Temple of Dallas",
+    "address": "1450 N. Watters Road",
+    "startAt": "2026-12-31T17:30:00-06:00",
+    "endAt": "2027-01-01T20:00:00-06:00",
+    "isFree": true,
+    "priceText": "Free; optional seva sponsorships",
+    "languages": [
+      "Hindi",
+      "Sanskrit",
+      "English"
+    ],
+    "about": "The temple welcomes 2027 with an evening of chanting, abhishek and a midnight aarti on New Year’s Eve, followed by a full day of pujas, kirtans and mahaprasad on January 1.",
+    "source": "https://www.radhakrishnatemple.net/new-year-2027"
+  },
+  {
+    "title": "On the Road with The Thayir Sadam Project",
+    "organizer": "Karya Siddhi Hanuman Temple with SGS Ragasagara",
+    "sub": "concerts",
+    "city": "Frisco",
+    "state": "TX",
+    "venue": "Karya Siddhi Hanuman Temple – Main Hall",
+    "address": "12030 Independence Pkwy",
+    "startAt": "2027-02-28T16:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $15",
+    "languages": [
+      "Tamil",
+      "Telugu",
+      "English"
+    ],
+    "about": "Ambi and Bindu Subramaniam bring their Carnatic-rooted music project to the temple with fellow artists, joined by local young musicians chosen through auditions.",
+    "source": "https://dallashanuman.org/cultural-programs/thayir-sadam-project-2027"
+  },
+  {
+    "title": "Timeless Musical Treasures – A Journey from Khayal to Ghazal",
+    "organizer": "Event organizer on Sulekha Events",
+    "sub": "concerts",
+    "city": "Franklin Park",
+    "state": "NJ",
+    "venue": "Six Mile Run Reformed Church",
+    "startAt": "2027-05-01T16:00:00-04:00",
+    "endAt": "2027-05-01T18:30:00-04:00",
+    "isFree": false,
+    "priceText": "From $39",
+    "languages": [
+      "Hindi",
+      "Urdu"
+    ],
+    "about": "An afternoon concert tracing Hindustani vocal music from classical khayal through to ghazals.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_new-brunswick-nj"
   }
 ]
