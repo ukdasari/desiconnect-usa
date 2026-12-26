@@ -1078,25 +1078,6 @@
     "source": "https://www.krishnavrunda.org/events.php"
   },
   {
-    "title": "Maha Mandala Puja 2026 – Mandala Masa Samarpanam",
-    "organizer": "Sri Ganesha Temple Plano",
-    "sub": "religious",
-    "city": "Plano",
-    "state": "TX",
-    "venue": "Sri Ganesha Temple Plano",
-    "startAt": "2026-12-26T13:00:00-06:00",
-    "isFree": false,
-    "priceText": "Contact the temple for seva details",
-    "languages": [
-      "Sanskrit",
-      "Malayalam",
-      "Tamil",
-      "English"
-    ],
-    "about": "The temple marks the close of the Mandala season with the Maha Mandala Puja. Devotees can attend the afternoon puja in Plano.",
-    "source": "https://desi.net/dallas/events/898098"
-  },
-  {
     "title": "DMA Family Xmas/New Year Event",
     "organizer": "Dallas Malayalee Association",
     "sub": "kids-family",
@@ -1523,5 +1504,24 @@
     ],
     "about": "The temple observes Maha Shivaratri with an evening of Shiva abhishek, pooja and havan, followed by bhajans and a spiritual talk.",
     "source": "https://allevents.in/dallas/nthm-maha-shivaraatri-2027/200031369561612"
+  },
+  {
+    "title": "Press Meet & Meet and Greet with Raja Kumari",
+    "organizer": "Ultra Entertainments",
+    "sub": "networking",
+    "city": "Irving",
+    "state": "TX",
+    "venue": "Bharat Bhavan Irving",
+    "address": "530 W Lyndon B Johnson Fwy",
+    "startAt": "2026-12-30T19:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $50",
+    "languages": [
+      "English",
+      "Telugu",
+      "Tamil"
+    ],
+    "about": "An evening press meet and fan meet-and-greet with Raja Kumari in Irving ahead of New Year's Eve. Admission includes a photo with the artist and food.",
+    "source": "https://events.sulekha.com/press-meet-meet-and-greet-with-rajakumari_event-in_irving-tx_403389"
   }
 ]
