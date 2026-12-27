@@ -2,7 +2,9 @@
 // Each partner shows on one city's pages (`market`, Dallas–Fort Worth by default).
 // To add a logo: put the file in src/assets/partners/, import it here and set `logo`. Without a logo the
 // panel shows the business name. Leave `href` out until the website address is confirmed.
+import { LIVE_MARKETS } from "@desiconnect/contracts";
 import agFintax from "@/assets/partners/agfintax.png";
+import somireddyLaw from "@/assets/partners/somireddy-law.png";
 import farm2cook from "@/assets/partners/farm2cook.png";
 import baseraGrand from "@/assets/partners/basera-grand.png";
 import earlyDmv from "@/assets/partners/earlydmv.png";
@@ -37,13 +39,18 @@ export const PARTNERS_HEADING = "Proudly supported by";
 /** City pages in Texas, for partners that serve the whole state. */
 const TEXAS_MARKETS = ["dfw", "houston", "austin", "san-antonio"];
 
+/** Every live city page, for partners shown nationwide. */
+const ALL_MARKETS = LIVE_MARKETS.map((m) => m.slug);
+
 export const PARTNERS: Partner[] = [
+  // Nationwide: shown on every city's pages (and each city's card on 1stopdesi.com).
+  ...ALL_MARKETS.map((market) => ({ name: "Somireddy Law Group", kind: "Law firm", href: "https://somireddylaw.com/", logo: somireddyLaw, market })),
+  ...ALL_MARKETS.map((market) => ({ name: "AG FinTax", kind: "Financial & tax services", href: "https://www.agfintax.com/", logo: agFintax, tall: true, market })),
   { name: "Vinessa Events", kind: "Weddings, events & catering, Plano", href: "https://vinessaevents.com/", logo: vinessaEvents, tall: true },
   { name: "Basera Grand Kitchen + Bar", kind: "Indian kitchen + bar", href: "https://baseragrand.com/", logo: baseraGrand, tile: "#0d0d0d", tall: true },
   { name: "Visitors Guru", kind: "Visitor insurance", logo: visitorsGuru, dark: true },
   { name: "Insuguru Insurance Services", kind: "Insurance", logo: insuguru },
   { name: "Rotate Social", kind: "Indian culinary lounge", href: "https://rotatesocial.com/", logo: rotateSocial, tile: "#4a1d0b", tall: true },
-  { name: "AG FinTax", kind: "Financial & tax services", href: "https://www.agfintax.com/", logo: agFintax, tall: true },
   { name: "Jatara Indian Kitchen", kind: "Indian kitchen", href: "https://jataratx.com/", logo: jatara, tile: "#0a0a0a", tall: true },
   { name: "Farm2Cook", kind: "Fresh halal meat store, Frisco & Plano", href: "https://farm2cook.com/", logo: farm2cook, tall: true },
   { name: "Ruchira Indian Cuisine", kind: "Indian restaurant", href: "https://www.ruchiraindiancuisine.com/", logo: ruchira },

@@ -69,6 +69,31 @@ export function PartnerRail({ variant, extra = [], market }: { variant: "rail" |
     );
   }
 
+  // A short list would show its repeat in the endless loop, so few partners sit still, followed by the sponsor tile.
+  if (PARTNERS.length < 5) {
+    return variant === "rail" ? (
+      <aside aria-label={PARTNERS_HEADING} className="hidden w-52 shrink-0 self-stretch py-10 xl:block">
+        <div className="sticky top-24">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-2">{PARTNERS_HEADING}</h2>
+          <ul className="mt-3">
+            {PARTNERS.map((p) => <li key={p.name} className="pb-3"><Tile p={p} /></li>)}
+            <li><BecomeSponsor city={market.name} /></li>
+          </ul>
+        </div>
+      </aside>
+    ) : (
+      <section aria-label={PARTNERS_HEADING} className="border-t border-line py-6 xl:hidden">
+        <div className="container-page">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-2">{PARTNERS_HEADING}</h2>
+          <ul className="mt-3 flex gap-3 overflow-x-auto pb-2">
+            {PARTNERS.map((p) => <li key={p.name}><Tile p={p} compact /></li>)}
+            <li><BecomeSponsor city={market.name} compact /></li>
+          </ul>
+        </div>
+      </section>
+    );
+  }
+
   if (variant === "rail") {
     return (
       <aside aria-label={PARTNERS_HEADING} className="hidden w-52 shrink-0 self-stretch py-10 xl:block">
