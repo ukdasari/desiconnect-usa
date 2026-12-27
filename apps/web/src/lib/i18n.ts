@@ -109,7 +109,7 @@ const STRINGS = {
   "home.byCitySub": { en: "{count} cities, each with its own listings and events", te: "{count} నగరాలు, ప్రతి దానికి సొంత జాబితాలు మరియు ఈవెంట్లు", hi: "{count} शहर, हर एक की अपनी लिस्टिंग और कार्यक्रम" },
   "home.allCities": { en: "All cities", te: "అన్ని నగరాలు", hi: "सभी शहर" },
   "home.media": { en: "Media partners", te: "మీడియా భాగస్వాములు", hi: "मीडिया पार्टनर" },
-  "home.mediaSub": { en: "News, radio and community media that cover 1StopDesi", te: "1StopDesi గురించి ప్రచారం చేసే వార్తా, రేడియో మరియు కమ్యూనిటీ మీడియా", hi: "1StopDesi को कवर करने वाले समाचार, रेडियो और सामुदायिक मीडिया" },
+  "home.mediaSub": { en: "News channels partnering with 1StopDesi", te: "1StopDesiతో భాగస్వామ్యం ఉన్న వార్తా ఛానెళ్లు", hi: "1StopDesi के साथ साझेदारी करने वाले न्यूज़ चैनल" },
   "home.getMore": { en: "Get more from 1StopDesi", te: "1StopDesi నుండి మరిన్ని పొందండి", hi: "1StopDesi से और पाएं" },
   "home.bizTitle": { en: "Run a Desi business?", te: "దేశీ వ్యాపారం నడుపుతున్నారా?", hi: "देसी व्यवसाय चलाते हैं?" },
   "home.bizSub": { en: "Create a free profile, get verified, and receive requests from people looking for you.", te: "ఉచిత ప్రొఫైల్ సృష్టించండి, ధృవీకరణ పొందండి, మీ కోసం వెతుకుతున్నవారి నుండి అభ్యర్థనలు అందుకోండి.", hi: "मुफ़्त प्रोफ़ाइल बनाएं, सत्यापित हों, और आपको खोज रहे लोगों से अनुरोध पाएं।" },

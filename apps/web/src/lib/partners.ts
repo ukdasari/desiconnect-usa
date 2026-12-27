@@ -64,4 +64,9 @@ export interface MediaPartner extends Omit<Partner, "market" | "tall"> {
   market?: string;
 }
 
-export const MEDIA_PARTNERS: MediaPartner[] = [];
+export const MEDIA_PARTNERS: MediaPartner[] = [
+  { name: "TV9 Telugu", kind: "Telugu news channel", href: "https://tv9telugu.com/" },
+  { name: "Mahaa News", kind: "Telugu news channel" },
+  { name: "ABN Andhra Jyothy", kind: "Telugu news channel", href: "https://www.andhrajyothy.com/" },
+  { name: "NTV Telugu", kind: "Telugu news channel", href: "https://ntvtelugu.com/" },
+];
