@@ -53,3 +53,15 @@ export const PARTNERS: Partner[] = [
 ];
 
 export const imageSrc = (img: ImageSource) => (typeof img === "string" ? img : img.src);
+
+/**
+ * Media partners (newspapers, magazines, radio, TV, YouTube channels and community media) shown in their
+ * own section near the bottom of each city's home page. The section stays hidden while this list is empty.
+ * Leave `market` out to show a partner on every city, or set it to a city slug ("dfw", "nj", ...).
+ * Logos go in src/assets/partners/ like the business partners above.
+ */
+export interface MediaPartner extends Omit<Partner, "market" | "tall"> {
+  market?: string;
+}
+
+export const MEDIA_PARTNERS: MediaPartner[] = [];

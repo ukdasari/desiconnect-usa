@@ -1,4 +1,5 @@
 import { AppStoreLink } from "./app-store-link";
+import { MediaPartners } from "@/components/media-partners";
 import { SOCIAL_SAME_AS } from "@/lib/social-links";
 import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle, Phone, Search, Sparkles, Store } from "lucide-react";
@@ -323,6 +324,8 @@ export async function MarketHome() {
       </section>
 
       {/* Business, app and Desi AI */}
+      <MediaPartners market={market.slug} title={t("home.media")} sub={t("home.mediaSub")} />
+
       <section className="container-page mt-10 grid grid-cols-1 gap-3 md:grid-cols-3" aria-label={t("home.getMore")}>
         <div className="relative overflow-hidden rounded-3xl bg-ink text-white">
           <img src="/home/owner.webp" alt="A smiling Desi restaurant owner at his door" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45" />
