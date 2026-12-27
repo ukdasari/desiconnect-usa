@@ -108,7 +108,7 @@ export async function MarketHome() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3 py-1 font-semibold">
                 <MapPin className="size-3.5" aria-hidden /> {market.name}
               </span>
-              <a href="/" className="text-white/75 underline-offset-2 hover:text-white hover:underline">Change city</a>
+              <a href="/" className="text-white/75 underline-offset-2 hover:text-white hover:underline">{t("home.changeCity")}</a>
             </p>
             <h1 id="home-title" className="mt-3 text-[1.55rem] font-bold leading-[1.12] sm:text-[1.9rem] lg:text-[2.2rem]">{t("home.title")}</h1>
             <p className="mt-2 line-clamp-2 max-w-2xl text-[0.95rem] text-white/80 sm:line-clamp-none">{t("home.subtitle")}</p>
@@ -123,7 +123,7 @@ export async function MarketHome() {
                     maxLength={160}
                     placeholder={t("home.needPlaceholder")}
                     className="h-10 w-full bg-transparent text-base font-medium placeholder:text-ink-2/60 focus:outline-none"
-                    aria-label="What do you need?"
+                    aria-label={t("home.whatNeed")}
                   />
                 </label>
                 <span className="hidden h-7 w-px bg-line sm:block" aria-hidden />
@@ -135,7 +135,7 @@ export async function MarketHome() {
                     defaultValue={loc.zip ?? loc.city ?? ""}
                     placeholder={market.slug === "nj" ? "Edison or 08820" : market.slug === "dfw" ? "Frisco or 75034" : market.center.city}
                     className="h-10 w-full bg-transparent text-base font-medium placeholder:text-ink-2/60 focus:outline-none"
-                    aria-label="Near which city or ZIP code?"
+                    aria-label={t("home.whichCity")}
                   />
                 </label>
                 <button className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-marigold px-6 text-base font-bold text-[#1b1206] hover:bg-marigold-strong hover:text-white">
@@ -177,7 +177,7 @@ export async function MarketHome() {
                   <Link href={mh(SECTION_PAGES[c.slug] ?? `/c/${c.slug}`)} className="group flex h-full items-center gap-3 rounded-2xl border border-line bg-surface px-3 py-2.5 transition hover:border-peacock-2/50 hover:shadow-[0_10px_24px_-18px_rgba(14,59,67,0.5)]">
                     <CategoryIcon icon={c.icon} slug={c.slug} />
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold group-hover:underline">{c.name}</span>
+                      <span className="block text-sm font-semibold leading-snug [overflow-wrap:anywhere] group-hover:underline">{t.cat(c.slug, c.name)}</span>
                       <span className="block text-xs text-ink-2">{c.listingCount} {t("home.listed")}</span>
                     </span>
                   </Link>
@@ -187,7 +187,7 @@ export async function MarketHome() {
             {more.length || shown.length > 8 ? (
               <details className="group mt-2">
                 <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded-full px-1 py-1 text-sm font-semibold text-peacock-2 hover:underline dark:text-marigold">
-                  More categories <span aria-hidden className="transition group-open:rotate-90">›</span>
+                  {t("home.moreCategories")} <span aria-hidden className="transition group-open:rotate-90">›</span>
                 </summary>
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {[...shown.slice(8).map((c) => ({ c, phoneOnly: true })), ...more.map((c) => ({ c, phoneOnly: false }))].map(({ c, phoneOnly }) => (
@@ -198,7 +198,7 @@ export async function MarketHome() {
                         ) : (
                           <CategoryIcon icon={c.icon} slug={c.slug} size="sm" className="rounded-full" />
                         )}
-                        {c.name}
+                        {t.cat(c.slug, c.name)}
                       </Link>
                     </li>
                   ))}
@@ -207,7 +207,7 @@ export async function MarketHome() {
             ) : null}
           </>
         ) : (
-          <p className="mt-4 text-ink-2">Categories are unavailable right now. Search and the emergency page still work.</p>
+          <p className="mt-4 text-ink-2">{t("home.catsDown")}</p>
         )}
       </section>
 
@@ -232,7 +232,7 @@ export async function MarketHome() {
       {/* Events */}
       {events?.length ? (
         <section className="container-page mt-10" aria-labelledby="events-heading">
-          <SectionHead id="events-heading" title={`Coming up near ${loc.label}`} href={mh("/events")} link="All events" />
+          <SectionHead id="events-heading" title={t("home.comingUp", { place: loc.label })} href={mh("/events")} link={t("home.allEvents")} />
           <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {events.map((e) => <ListingCard key={e.id} listing={e} back="/" signedIn={signedIn} />)}
           </div>
@@ -242,7 +242,7 @@ export async function MarketHome() {
       {/* Restaurants */}
       {restaurants?.length ? (
         <section className="container-page mt-10" aria-labelledby="food-heading">
-          <SectionHead id="food-heading" title={`Desi restaurants in ${market.name}`} sub="Featured places first, then the best matches near you" href={mh("/restaurants")} link="All restaurants" />
+          <SectionHead id="food-heading" title={t("home.restaurantsIn", { place: market.name })} sub={t("home.restaurantsSub")} href={mh("/restaurants")} link={t("home.allRestaurants")} />
           <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
             {restaurants.map((l, i) => (
               <div key={l.id} className={i >= 4 ? "hidden md:contents" : "contents"}>
@@ -258,9 +258,9 @@ export async function MarketHome() {
         <div className="grid grid-cols-1 overflow-hidden rounded-3xl border border-line bg-surface md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)]">
           <img src="/home/wedding.webp" alt="A bride and groom laughing at their wedding celebration" loading="lazy" className="h-44 w-full object-cover object-[50%_30%] md:h-full" />
           <div className="p-5 md:p-7">
-            <p className="text-sm font-semibold text-kumkum">Weddings &amp; events</p>
-            <h2 id="wedding-heading" className="mt-1 text-xl font-bold md:text-2xl">Plan the whole wedding in one place</h2>
-            <p className="mt-1 text-sm text-ink-2">From Nischitartham to the reception: vendors for every ritual, filtered by the event you&rsquo;re planning.</p>
+            <p className="text-sm font-semibold text-kumkum">{t("home.weddingsKicker")}</p>
+            <h2 id="wedding-heading" className="mt-1 text-xl font-bold md:text-2xl">{t("home.weddingsTitle")}</h2>
+            <p className="mt-1 text-sm text-ink-2">{t("home.weddingsSub")}</p>
             <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {WEDDING_NAV.map((k) => {
                 const w = weddingCategory(k)!;
@@ -274,38 +274,38 @@ export async function MarketHome() {
               })}
             </ul>
             <div className="mt-4 flex flex-wrap gap-2">
-              <ButtonLink href={mh("/weddings")} size="sm">See all 30 wedding services</ButtonLink>
-              <ButtonLink href="/rentals" variant="secondary" size="sm">Party rentals</ButtonLink>
+              <ButtonLink href={mh("/weddings")} size="sm">{t("home.allWedding")}</ButtonLink>
+              <ButtonLink href="/rentals" variant="secondary" size="sm">{t("nav.rentals")}</ButtonLink>
             </div>
           </div>
         </div>
       </section>
 
       {/* Recently added + jobs + homes */}
-      <section className="container-page mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3" aria-label="New on 1StopDesi">
+      <section className="container-page mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3" aria-label={t("home.newOn")}>
         {recent?.length ? (
           <div>
-            <SectionHead id="recent-heading" title="Recently added" href={mh("/search?sort=newest")} link="See more" />
+            <SectionHead id="recent-heading" title={t("home.recent")} href={mh("/search?sort=newest")} link={t("home.seeMore")} />
             <div className="mt-3 space-y-1">{recent.slice(0, 4).map((l) => <ListingMini key={l.id} listing={l} />)}</div>
           </div>
         ) : null}
         <div>
-          <SectionHead id="jobs-heading" title="New jobs" href={mh("/jobs")} link="All jobs" />
+          <SectionHead id="jobs-heading" title={t("home.newJobs")} href={mh("/jobs")} link={t("home.allJobs")} />
           <div className="mt-3 space-y-1">
-            {jobs?.length ? jobs.map((j) => <ListingMini key={j.id} listing={j} />) : <p className="text-sm text-ink-2">No jobs posted near you yet. <Link href="/provider/listings/new?category=jobs" className="font-semibold underline">Post a job</Link></p>}
+            {jobs?.length ? jobs.map((j) => <ListingMini key={j.id} listing={j} />) : <p className="text-sm text-ink-2">{t("home.noJobs")} <Link href="/provider/listings/new?category=jobs" className="font-semibold underline">{t("home.postJob")}</Link></p>}
           </div>
         </div>
         <div>
-          <SectionHead id="homes-heading" title="Homes and rooms" href={mh("/real-estate")} link="All listings" />
+          <SectionHead id="homes-heading" title={t("home.homes")} href={mh("/real-estate")} link={t("home.allListings")} />
           <div className="mt-3 space-y-1">
-            {homes?.length ? homes.map((h) => <ListingMini key={h.id} listing={h} />) : <p className="text-sm text-ink-2">No homes listed near you yet.</p>}
+            {homes?.length ? homes.map((h) => <ListingMini key={h.id} listing={h} />) : <p className="text-sm text-ink-2">{t("home.noHomes")}</p>}
           </div>
         </div>
       </section>
 
       {/* Explore by city */}
       <section className="container-page mt-10" aria-labelledby="cities-heading">
-        <SectionHead id="cities-heading" title="Explore by city" sub={`${LIVE_MARKETS.length} cities, each with its own listings and events`} href="/" link="All cities" />
+        <SectionHead id="cities-heading" title={t("home.byCity")} sub={t("home.byCitySub", { count: LIVE_MARKETS.length })} href="/" link={t("home.allCities")} />
         <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] md:flex-wrap md:overflow-visible">
           {cities.map(({ m, total }) => (
             <li key={m.slug} className="shrink-0">
@@ -323,30 +323,30 @@ export async function MarketHome() {
       </section>
 
       {/* Business, app and Desi AI */}
-      <section className="container-page mt-10 grid grid-cols-1 gap-3 md:grid-cols-3" aria-label="Get more from 1StopDesi">
+      <section className="container-page mt-10 grid grid-cols-1 gap-3 md:grid-cols-3" aria-label={t("home.getMore")}>
         <div className="relative overflow-hidden rounded-3xl bg-ink text-white">
           <img src="/home/owner.webp" alt="A smiling Desi restaurant owner at his door" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-45" />
           <div className="relative flex h-full flex-col p-5">
             <Store className="size-6 text-marigold" aria-hidden />
-            <h2 className="mt-2 text-lg font-bold">Run a Desi business?</h2>
-            <p className="mt-1 text-sm text-white/85">Create a free profile, get verified, and receive requests from people looking for you.</p>
-            <ButtonLink href="/provider/onboarding" size="sm" className="mt-4 self-start">List your business</ButtonLink>
+            <h2 className="mt-2 text-lg font-bold">{t("home.bizTitle")}</h2>
+            <p className="mt-1 text-sm text-white/85">{t("home.bizSub")}</p>
+            <ButtonLink href="/provider/onboarding" size="sm" className="mt-4 self-start">{t("home.listBiz")}</ButtonLink>
           </div>
         </div>
         <div className="relative overflow-hidden rounded-3xl bg-peacock text-white">
           <img src="/home/phone.webp" alt="A woman smiling at the 1StopDesi app on her phone" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-35" />
           <div className="relative flex h-full flex-col p-5">
             <Sparkles className="size-6 text-marigold" aria-hidden />
-            <h2 className="mt-2 text-lg font-bold">1StopDesi on your phone</h2>
-            <p className="mt-1 text-sm text-white/85">Saved places, event reminders and messages, everywhere you go. Free on the App Store.</p>
+            <h2 className="mt-2 text-lg font-bold">{t("home.appTitle")}</h2>
+            <p className="mt-1 text-sm text-white/85">{t("home.appSub")}</p>
             <AppStoreLink tone="dark" className="mt-4 self-start" />
           </div>
         </div>
         <div className="flex flex-col rounded-3xl border border-line bg-surface p-5">
           <MessageCircle className="size-6 text-peacock-2 dark:text-marigold" aria-hidden />
-          <h2 className="mt-2 text-lg font-bold">Ask Desi AI</h2>
-          <p className="mt-1 text-sm text-ink-2">Describe what you need in your own words, like &ldquo;a pediatrician near {town} who speaks Tamil.&rdquo; Answers come only from 1StopDesi listings.</p>
-          <ButtonLink href={mh("/ai")} variant="secondary" size="sm" className="mt-4 self-start">Ask Desi AI</ButtonLink>
+          <h2 className="mt-2 text-lg font-bold">{t("home.askAi")}</h2>
+          <p className="mt-1 text-sm text-ink-2">{t("home.aiSub", { town })}</p>
+          <ButtonLink href={mh("/ai")} variant="secondary" size="sm" className="mt-4 self-start">{t("home.askAi")}</ButtonLink>
         </div>
       </section>
 
@@ -354,12 +354,12 @@ export async function MarketHome() {
       <section className="container-page mt-6" aria-labelledby="emergency-heading">
         <div className="flex flex-col gap-3 rounded-2xl border border-kumkum/30 bg-kumkum-soft px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm">
-            <strong id="emergency-heading">If someone is in danger, call 911.</strong> <span className="text-ink-2">Emotional distress or suicidal thoughts: call or text 988, free and 24/7.</span>
+            <strong id="emergency-heading">{t("home.danger")}</strong> <span className="text-ink-2">{t("home.distress")}</span>
           </p>
           <div className="flex shrink-0 gap-2">
             <a href="tel:911" className="inline-flex h-9 items-center gap-1.5 rounded-full bg-kumkum px-4 text-sm font-bold text-white"><Phone className="size-4" aria-hidden />911</a>
             <a href="tel:988" className="inline-flex h-9 items-center gap-1.5 rounded-full border border-kumkum px-4 text-sm font-bold text-kumkum"><Phone className="size-4" aria-hidden />988</a>
-            <Link href={mh("/emergency")} className="inline-flex h-9 items-center px-2 text-sm font-semibold underline">More help</Link>
+            <Link href={mh("/emergency")} className="inline-flex h-9 items-center px-2 text-sm font-semibold underline">{t("home.moreHelp")}</Link>
           </div>
         </div>
       </section>

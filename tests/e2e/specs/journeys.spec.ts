@@ -38,9 +38,13 @@ test.describe("discovery", () => {
     await page.goto("/real-estate?transactionType=RENT&maxPrice=2500&city=Prosper&state=TX&radiusMiles=10");
     const rows = page.getByRole("region", { name: "Results" }).getByRole("article");
     await expect(rows.first()).toContainText("Prosper");
-    await page.goto("/search?q=zzznomatchzzz&anywhere=1");
+    await page.goto("/search?q=zzznomatchzzz&city=Prosper&state=TX");
     await expect(page.getByText("Nothing here yet")).toBeVisible();
     await expect(page.getByRole("link", { name: "Search the whole USA" })).toBeVisible();
+    // Already searching nationwide: offer to clear keywords instead of "Search the whole USA" again.
+    await page.goto("/search?q=zzznomatchzzz&anywhere=1");
+    await expect(page.getByRole("link", { name: "Search the whole USA" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Clear keywords" })).toBeVisible();
   });
 
   test("regulated categories show the license disclaimer", async ({ page }) => {
@@ -569,7 +573,8 @@ test.describe("payments, partners and community", () => {
 
 test.describe("languages, markets and the real directory", () => {
   test("switching to Telugu translates the menu and home page, and switching back restores English", async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
+    // Telugu and Hindi menus are longer, so the full desktop menu shows from 1536px.
+    await page.setViewportSize({ width: 1600, height: 900 });
     await page.goto("/dfw");
     await page.getByRole("banner").getByLabel("Language").first().selectOption("te");
     await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "ఈవెంట్లు" })).toBeVisible();

@@ -60,7 +60,8 @@ export async function SiteHeader() {
       </a>
       <div className="container-page flex h-16 items-center gap-2 sm:gap-3">
         <Logo href={`/${market.path}`} />
-        <nav aria-label="Main" className="ml-2 hidden items-center gap-0.5 xl:flex">
+        {/* Telugu and Hindi labels run longer, so the full menu needs a wider screen. */}
+        <nav aria-label="Main" className={`ml-2 hidden items-center gap-0.5 ${t.lang === "en" ? "xl:flex" : "2xl:flex"}`}>
           {NAV_BEFORE.map((n) => <TopLink key={n.href} {...label(n)} />)}
           <NavMenu label={t("nav.services")} items={services} />
           {NAV_AFTER.map((n) => <TopLink key={n.href} {...label(n)} />)}
@@ -75,7 +76,7 @@ export async function SiteHeader() {
           <details className="group relative [&:not([open])>:not(summary)]:hidden">
             <summary className="flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-sm font-medium sm:px-3 [&::-webkit-details-marker]:hidden">
               <MapPin className="size-4 text-marigold-strong" aria-hidden />
-              <span className="hidden max-w-32 truncate sm:inline xl:hidden 2xl:inline">{loc.label}</span>
+              <span className={`hidden max-w-32 truncate sm:inline xl:hidden ${t.lang === "en" ? "2xl:inline" : ""}`}>{loc.label}</span>
               <ChevronDown className="size-3.5 text-ink-2 transition-transform group-open:rotate-180" aria-hidden />
               <span className="sr-only">Change location</span>
             </summary>
@@ -131,7 +132,7 @@ export async function SiteHeader() {
             </Link>
           )}
 
-          <details className="relative xl:hidden [&:not([open])>:not(summary)]:hidden">
+          <details className={`relative ${t.lang === "en" ? "xl:hidden" : "2xl:hidden"} [&:not([open])>:not(summary)]:hidden`}>
             <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-full hover:bg-surface-2 [&::-webkit-details-marker]:hidden" aria-label="Open menu">
               <Menu className="size-5" aria-hidden />
             </summary>

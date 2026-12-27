@@ -312,8 +312,31 @@ export default async function ListingPage({ params, searchParams }: Props) {
               <h2 className="text-lg font-bold">Not claimed yet</h2>
               <p className="mt-1 text-sm text-ink-2">
                 We listed this business from public information. It hasn&apos;t claimed its listing, so requests can&apos;t be sent through 1StopDesi yet.
-                {l.contactPhone ? " Call them directly using the number below." : " Contact them directly."}
+                {l.contactPhone
+                  ? " Call them directly using the number on this page."
+                  : l.website
+                    ? " Reach them through their website, linked on this page."
+                    : l.location.addressLine
+                      ? " We don't have a phone number or website for them yet, so visit them at the address on this page."
+                      : " We don't have their phone number, website or street address yet."}
               </p>
+              {l.location.addressLine && !l.contactPhone && !l.website ? (
+                <p className="mt-3 text-sm">
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([l.title, l.location.addressLine, l.location.city, l.location.state].join(", "))}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold underline"
+                  >
+                    Get directions
+                  </a>
+                </p>
+              ) : null}
+              {!l.contactPhone && !l.website ? (
+                <p className="mt-2 text-sm text-ink-2">
+                  Know their number or website? <Link href={`/business-removal?listing=${encodeURIComponent(l.slug)}`} className="font-semibold underline">Send us the details</Link> and we&apos;ll add them after checking.
+                </p>
+              ) : null}
               <p className="mt-3 text-sm">
                 Own this business? <Link href={`/listings/${l.slug}/claim`} className="font-semibold underline">Claim this listing</Link> to manage it and receive requests.
               </p>

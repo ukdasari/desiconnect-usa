@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RENTAL_CATEGORIES, type RentalItemDto, type RentalShopSummaryDto } from "@desiconnect/contracts";
-import { Badge, ButtonLink, EmptyState, Input } from "@/components/ui";
+import { Alert, Badge, ButtonLink, EmptyState, Input } from "@/components/ui";
 import { api } from "@/lib/api";
 import { getMarket } from "@/lib/market";
 import { categoryIcon, datesQuery, isDate, money } from "@/lib/rentals";
@@ -17,8 +17,15 @@ type Search = { category?: string; q?: string; start?: string; end?: string };
 export default async function RentalsPage({ searchParams }: { searchParams: Promise<Search> }) {
   const sp = await searchParams;
   const market = await getMarket();
-  const start = isDate(sp.start) ? sp.start : undefined;
-  const end = isDate(sp.end) ? sp.end : start;
+  // Dates in the user's market (US Central is close enough for a date picker floor).
+  const today = new Date(Date.now() - 6 * 3600_000).toISOString().slice(0, 10);
+  let start = isDate(sp.start) ? sp.start : undefined;
+  let end = isDate(sp.end) ? sp.end : start;
+  let dateError: string | null = null;
+  if (start && start < today) dateError = "The start date has already passed. Pick today or a later date.";
+  else if (start && end && end < start) dateError = "The return date is before the start date. Pick a return date on or after the start.";
+  else if (!start && end) dateError = "Pick a start date as well as a return date.";
+  if (dateError) { start = undefined; end = undefined; }
   const category = RENTAL_CATEGORIES.some((c) => c.slug === sp.category) ? sp.category : undefined;
   const q = sp.q?.trim().slice(0, 80) || undefined;
   const { shops, items } = (
@@ -46,11 +53,12 @@ export default async function RentalsPage({ searchParams }: { searchParams: Prom
           <label className="sr-only" htmlFor="rq">Search rentals</label>
           <Input id="rq" name="q" defaultValue={q} placeholder="Chiavari chairs, mandap, backdrop, DJ…" />
           <label className="sr-only" htmlFor="rs">Start date</label>
-          <Input id="rs" name="start" type="date" defaultValue={start} aria-label="Start date" />
+          <Input id="rs" name="start" type="date" min={today} defaultValue={dateError ? sp.start : start} aria-label="Start date" aria-invalid={dateError ? true : undefined} />
           <label className="sr-only" htmlFor="re">Return date</label>
-          <Input id="re" name="end" type="date" defaultValue={end} aria-label="Return date" />
+          <Input id="re" name="end" type="date" min={start ?? today} defaultValue={dateError ? sp.end : end} aria-label="Return date" aria-invalid={dateError ? true : undefined} />
           <button className="min-h-11 rounded-full bg-marigold px-6 font-semibold text-[#1b1206]">Search</button>
         </form>
+        {dateError ? <div className="mt-3"><Alert tone="danger" title="Check your dates">{dateError}</Alert></div> : null}
       </section>
 
       <nav aria-label="Rental categories" className="mt-6 flex gap-2 overflow-x-auto pb-1">

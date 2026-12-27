@@ -21,6 +21,7 @@ import { buttonClass } from "@/components/ui";
 import { api } from "@/lib/api";
 import { marketTowns, type Market } from "@desiconnect/contracts";
 import { getMarket, marketQuery } from "@/lib/market";
+import { marketHref } from "@/lib/market-path";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = { title: "Desi restaurants" };
@@ -92,7 +93,7 @@ export default async function RestaurantsPage({ searchParams }: { searchParams: 
       else next.delete(k);
     }
     const s = next.toString();
-    return s ? `/restaurants?${s}` : "/restaurants";
+    return marketHref(market, s ? `/restaurants?${s}` : "/restaurants");
   };
 
   const stats = [

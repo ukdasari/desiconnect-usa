@@ -147,7 +147,8 @@ export class AiService {
     const intent = parseIntent(text, { knownCities, defaultLocation: location ?? null });
     const params = new URLSearchParams();
     const set = (k: string, v: string | number | null | undefined) => v !== null && v !== undefined && v !== "" && params.set(k, String(v));
-    set("q", intent.categorySlug ? (topLevelOf(intent.categorySlug) === "jobs" ? intent.query : null) : text.trim().slice(0, 120));
+    // With a category, keep the parsed keyword (job title, dish or cuisine such as "Biryani") so results match it.
+    set("q", intent.categorySlug ? intent.query : text.trim().slice(0, 120));
     set("category", intent.categorySlug);
     set("city", intent.city);
     set("state", intent.state);
