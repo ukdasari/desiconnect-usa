@@ -1559,5 +1559,24 @@
     ],
     "about": "A Lohri night in the Jamesburg area with a buffet dinner and dancing to celebrate the Punjabi harvest festival.",
     "source": "https://events.sulekha.com/lohri-buffet-dinner-and-dancing-at-thumkaa-jamesburg-nj_event-in_monroe-township-nj_403399"
+  },
+  {
+    "title": "Vocal Concert – Sikkil Gurucharan",
+    "organizer": "Indian Fine Arts Academy (IFAA DFW)",
+    "sub": "concerts",
+    "city": "Frisco",
+    "state": "TX",
+    "venue": "Collin College Frisco Conference Center",
+    "startAt": "2027-05-01T17:00:00-05:00",
+    "endAt": "2027-05-01T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "Free for IFAA members",
+    "languages": [
+      "Telugu",
+      "Sanskrit",
+      "Tamil"
+    ],
+    "about": "Carnatic vocalist Sikkil Gurucharan performs an evening concert of South Indian classical music presented by IFAA.",
+    "source": "https://nada-dfw.org/concerts/ifaa-sikkil-gurucharan-2027-05-01/"
   }
 ]
