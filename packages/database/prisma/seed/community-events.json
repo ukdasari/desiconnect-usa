@@ -1523,5 +1523,41 @@
     ],
     "about": "Veteran Bollywood playback singer Udit Narayan shares the stage with his son Aditya for an evening of film songs spanning decades. Tickets are sold through NJPAC.",
     "source": "https://www.njpac.org/tickets-events/"
+  },
+  {
+    "title": "2027 Board and Trustee Installation",
+    "organizer": "India Association of North Texas (IANT)",
+    "sub": "networking",
+    "city": "Fairview",
+    "state": "TX",
+    "venue": "The Meridian",
+    "address": "351 Southwind Ln",
+    "startAt": "2027-01-10T10:00:00-06:00",
+    "endAt": "2027-01-10T14:00:00-06:00",
+    "isFree": false,
+    "priceText": "See listing for details",
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "about": "IANT swears in its 2027 board and trustees with an oath ceremony, thanks to the outgoing board, a cultural program and time for community networking. The association invites all community members.",
+    "source": "https://iant.org/v1/event.php?eid=92"
+  },
+  {
+    "title": "Lohri Buffet Dinner and Dancing at Thumkaa",
+    "organizer": "Thumkaa Bar and Kitchen",
+    "sub": "festivals",
+    "city": "Monroe Township",
+    "state": "NJ",
+    "venue": "Thumkaa Bar and Kitchen",
+    "startAt": "2027-01-16T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $30",
+    "languages": [
+      "Punjabi",
+      "Hindi"
+    ],
+    "about": "A Lohri night in the Jamesburg area with a buffet dinner and dancing to celebrate the Punjabi harvest festival.",
+    "source": "https://events.sulekha.com/lohri-buffet-dinner-and-dancing-at-thumkaa-jamesburg-nj_event-in_monroe-township-nj_403399"
   }
 ]
