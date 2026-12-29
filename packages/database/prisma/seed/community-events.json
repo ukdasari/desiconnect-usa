@@ -1612,5 +1612,22 @@
     ],
     "about": "An all-ages Holi color celebration held outdoors on a farm in Hillsborough, with free parking on site.",
     "source": "https://melaa.co/events/holi-in-the-farm-new-jersey-s-festival-of-colors-fh8zni"
+  },
+  {
+    "title": "Explore: Holi",
+    "organizer": "Plano Public Library",
+    "sub": "kids-family",
+    "city": "Plano",
+    "state": "TX",
+    "venue": "Davis Library",
+    "address": "7501 Independence Parkway",
+    "startAt": "2027-03-20T15:00:00-05:00",
+    "endAt": "2027-03-20T16:30:00-05:00",
+    "isFree": true,
+    "languages": [
+      "English"
+    ],
+    "about": "A free all-ages library program where families learn about the Holi festival and South Asian culture through hands-on activities.",
+    "source": "https://oazis.app/en/event/explore-holi"
   }
 ]
