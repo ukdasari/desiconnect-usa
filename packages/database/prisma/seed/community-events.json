@@ -1578,5 +1578,39 @@
     ],
     "about": "Carnatic vocalist Sikkil Gurucharan performs an evening concert of South Indian classical music presented by IFAA.",
     "source": "https://nada-dfw.org/concerts/ifaa-sikkil-gurucharan-2027-05-01/"
+  },
+  {
+    "title": "Dallas Festival of Colors: Holi Mela 17 Year Celebration",
+    "organizer": "Mystic Mandala",
+    "sub": "festivals",
+    "city": "McKinney",
+    "state": "TX",
+    "venue": "Myers Park & Event Center",
+    "address": "7117 County Road 166",
+    "startAt": "2027-03-06T11:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $10.83",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "The 17th edition of the long-running Dallas Festival of Colors, an outdoor Holi mela with color play, music and festivities for all ages. Children 10 and under get in free.",
+    "source": "https://melaa.co/events/dallas-festival-of-colors-holi-mela-17-year-celebration-rjh9iu"
+  },
+  {
+    "title": "Holi in the Farm: New Jersey's Festival of Colors",
+    "organizer": "E4U x Bollywood Nights",
+    "sub": "festivals",
+    "city": "Hillsborough",
+    "state": "NJ",
+    "venue": "Bajwa Stud Farms",
+    "address": "656 River Road",
+    "startAt": "2027-04-17T12:00:00-04:00",
+    "isFree": false,
+    "priceText": "From $12.50",
+    "languages": [
+      "Hindi"
+    ],
+    "about": "An all-ages Holi color celebration held outdoors on a farm in Hillsborough, with free parking on site.",
+    "source": "https://melaa.co/events/holi-in-the-farm-new-jersey-s-festival-of-colors-fh8zni"
   }
 ]
