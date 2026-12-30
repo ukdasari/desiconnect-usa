@@ -1611,5 +1611,97 @@
     ],
     "about": "A free all-ages library program where families learn about the Holi festival and South Asian culture through hands-on activities.",
     "source": "https://oazis.app/en/event/explore-holi"
+  },
+  {
+    "title": "Dallas Bollywood NYE 2027 at Johnny Cabron's",
+    "organizer": "Organizer not listed",
+    "sub": "festivals",
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Johnny Cabron's",
+    "startAt": "2026-12-31T22:00:00-06:00",
+    "endAt": "2027-01-01T02:00:00-06:00",
+    "isFree": false,
+    "priceText": "From $20",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A late-night Bollywood New Year's Eve party in Dallas with Desi dance music through the midnight countdown into 2027.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_irving-tx"
+  },
+  {
+    "title": "Brunswick Bollywood NYE – Raat Baki at Tavern on the George",
+    "organizer": "Organizer not listed",
+    "sub": "festivals",
+    "city": "New Brunswick",
+    "state": "NJ",
+    "venue": "Tavern on the George",
+    "startAt": "2026-12-31T21:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $30",
+    "languages": [
+      "Hindi",
+      "English"
+    ],
+    "about": "A Bollywood New Year's Eve night at a New Brunswick tavern, with Desi music and dancing to welcome 2027.",
+    "source": "https://simplydesi.us/new-jersey/events"
+  },
+  {
+    "title": "Eid Bazaar 2027 in Somerset",
+    "organizer": "Organizer not listed",
+    "sub": "festivals",
+    "city": "Somerset",
+    "state": "NJ",
+    "venue": "Clarion Hotel",
+    "startAt": "2027-02-20T12:00:00-05:00",
+    "endAt": "2027-02-20T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $5",
+    "languages": [
+      "Urdu",
+      "Hindi",
+      "English"
+    ],
+    "about": "A one-day shopping bazaar ahead of Eid with vendors selling South Asian clothing, jewelry and festive goods.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "Grand Eid Bazaar 2027 – Edison, NJ",
+    "organizer": "Organizer not listed",
+    "sub": "festivals",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Akbar Banquet",
+    "startAt": "2027-02-21T12:00:00-05:00",
+    "endAt": "2027-02-21T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $5",
+    "languages": [
+      "Urdu",
+      "Hindi",
+      "English"
+    ],
+    "about": "An afternoon-to-evening Eid shopping bazaar in Edison featuring South Asian fashion, accessories and food vendors.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
+  },
+  {
+    "title": "The Ultimate Eid Bazaar 2027 – Edison",
+    "organizer": "Organizer not listed",
+    "sub": "festivals",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Akbar Banquet",
+    "startAt": "2027-02-28T12:00:00-05:00",
+    "endAt": "2027-02-28T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $5",
+    "languages": [
+      "Urdu",
+      "Hindi",
+      "English"
+    ],
+    "about": "A pre-Eid bazaar at Akbar Banquet where shoppers can browse festive outfits, jewelry and gifts from local vendors.",
+    "source": "https://events.sulekha.com/event-tickets_in-and-near_edison-nj"
   }
 ]
