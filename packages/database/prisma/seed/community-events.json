@@ -1023,5 +1023,40 @@
     ],
     "about": "Gujarati performers Manan Desai and Chirayu Mistry headline an evening of Lavari, a traditional style of humorous storytelling and folk banter.",
     "source": "https://events.sulekha.com/the-grand-lavari-show-in-new-jersey_event-in_elizabeth-nj_403347"
+  },
+  {
+    "title": "Biswa Kalyan Rath Live in Richardson, TX",
+    "organizer": "Organizer not listed",
+    "sub": "concerts",
+    "city": "Richardson",
+    "state": "TX",
+    "venue": "Eisemann Center Theatre",
+    "startAt": "2027-03-28T18:30:00-05:00",
+    "endAt": "2027-03-28T20:00:00-05:00",
+    "isFree": false,
+    "priceText": "From $42",
+    "languages": [
+      "English",
+      "Hindi"
+    ],
+    "about": "Indian stand-up comedian Biswa Kalyan Rath brings his live show to the Eisemann Center for an evening of observational comedy.",
+    "source": "https://events.sulekha.com/biswa-kalyan-rath-live-in-richardson-tx_event-in_richardson-tx_403421"
+  },
+  {
+    "title": "The Grand Lavari Show in Dallas",
+    "organizer": "Organizer not listed",
+    "sub": "concerts",
+    "city": "Dallas",
+    "state": "TX",
+    "venue": "Unity of Dallas",
+    "startAt": "2027-04-03T19:00:00-05:00",
+    "endAt": "2027-04-03T21:30:00-05:00",
+    "isFree": false,
+    "priceText": "From $35",
+    "languages": [
+      "Gujarati"
+    ],
+    "about": "Manan Desai, Chirayu Mistry, Om Bhatt and Deep Vaidya bring their Gujarati Lavari comedy and folk storytelling tour to Dallas.",
+    "source": "https://events.sulekha.com/the-grand-lavari-show-in-dallas_event-in_dallas-tx_403343"
   }
 ]
