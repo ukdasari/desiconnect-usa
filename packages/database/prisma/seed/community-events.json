@@ -752,26 +752,6 @@
     "source": "https://www.friscotexas.gov/festivalofcolors"
   },
   {
-    "title": "Bhakti Diwas 2027 – New Year Celebration",
-    "organizer": "Radha Krishna Temple of Dallas",
-    "sub": "religious",
-    "city": "Allen",
-    "state": "TX",
-    "venue": "Radha Krishna Temple of Dallas",
-    "address": "1450 N. Watters Road",
-    "startAt": "2026-12-31T17:30:00-06:00",
-    "endAt": "2027-01-01T20:00:00-06:00",
-    "isFree": true,
-    "priceText": "Free; optional seva sponsorships",
-    "languages": [
-      "Hindi",
-      "Sanskrit",
-      "English"
-    ],
-    "about": "The temple welcomes 2027 with an evening of chanting, abhishek and a midnight aarti on New Year’s Eve, followed by a full day of pujas, kirtans and mahaprasad on January 1.",
-    "source": "https://www.radhakrishnatemple.net/new-year-2027"
-  },
-  {
     "title": "On the Road with The Thayir Sadam Project",
     "organizer": "Karya Siddhi Hanuman Temple with SGS Ragasagara",
     "sub": "concerts",
@@ -1058,5 +1038,23 @@
     ],
     "about": "Manan Desai, Chirayu Mistry, Om Bhatt and Deep Vaidya bring their Gujarati Lavari comedy and folk storytelling tour to Dallas.",
     "source": "https://events.sulekha.com/the-grand-lavari-show-in-dallas_event-in_dallas-tx_403343"
+  },
+  {
+    "title": "Poornima Saamohika Sri Satyanarayana Pooja",
+    "organizer": "Shri Krishna Vrundavana",
+    "sub": "religious",
+    "city": "Edison",
+    "state": "NJ",
+    "venue": "Shri Krishna Vrundavana",
+    "address": "215 May Street",
+    "startAt": "2027-03-21T17:30:00-04:00",
+    "isFree": false,
+    "priceText": "Contact the temple for seva details",
+    "languages": [
+      "Sanskrit",
+      "English"
+    ],
+    "about": "The temple holds a group Sri Satyanarayana pooja on the full-moon day, and families are welcome to join the evening worship.",
+    "source": "https://krishnavrunda.org/event-info.php?qp=bmV3c2l0ZW09NDQw"
   }
 ]
